@@ -18,7 +18,7 @@
         "file": "bellas-artes-q92.jpg",
         "bytes": 300113,
         "kb": 293.1,
-        "codec": "DCT 8×8 (Lossy)",
+        "codec": "DCT 8×8",
         "subsampling": "4:4:4",
         "alpha": false
       },
@@ -41,19 +41,19 @@
         "alpha": true
       },
       "gif256": {
-        "label": "GIF (256 colores)",
+        "label": "GIF (Paleta indexada)",
         "file": "bellas-artes-256.gif",
-        "bytes": 436604,
-        "kb": 426.4,
+        "bytes": 424131,
+        "kb": 414.2,
         "codec": "LZW indexado (8-bit)",
-        "subsampling": "Paleta 256 + dithering",
+        "subsampling": "Paleta limitada + banding",
         "alpha": true
       },
-      "jpg22": {
-        "label": "JPEG Agresivo (Q22)",
-        "file": "bellas-artes-q22.jpg",
-        "bytes": 43969,
-        "kb": 42.9,
+      "jpg12": {
+        "label": "JPEG Agresivo (Q12)",
+        "file": "bellas-artes-q12.jpg",
+        "bytes": 27763,
+        "kb": 27.1,
         "codec": "DCT 8×8 fuerte",
         "subsampling": "4:2:0",
         "alpha": false
@@ -63,7 +63,7 @@
   "vector": {
     "width": 960,
     "height": 640,
-    "credit": "Espécimen técnico UPII: geometría de curvas de Bézier, retícula óptica y tipografía renderizados en SVG vectorial vs. mapa de bits de 320 × 213 px.",
+    "credit": "Espécimen técnico UPII: geometría de curvas de Bézier y tipografía en SVG vectorial frente a mapa de bits de 240 × 160 px.",
     "variants": {
       "svg": {
         "label": "SVG (Vectorial)",
@@ -75,28 +75,28 @@
         "alpha": true
       },
       "png": {
-        "label": "PNG Raster (320 px)",
+        "label": "PNG Raster (240 px)",
         "file": "specimen-raster-png.png",
-        "bytes": 32608,
-        "kb": 31.8,
+        "bytes": 21807,
+        "kb": 21.3,
         "codec": "DEFLATE (Mapa de bits)",
         "subsampling": "RGB 24-bit fijo",
         "alpha": true
       },
       "webp": {
-        "label": "WebP Raster (320 px)",
+        "label": "WebP Raster (240 px)",
         "file": "specimen-raster-webp.webp",
-        "bytes": 7124,
-        "kb": 7,
+        "bytes": 4374,
+        "kb": 4.3,
         "codec": "VP8 (Mapa de bits)",
         "subsampling": "4:2:0 fijo",
         "alpha": true
       },
-      "jpg28": {
-        "label": "JPEG Q28 (320 px)",
+      "jpg18": {
+        "label": "JPEG Q18 (240 px)",
         "file": "specimen-raster-jpg.jpg",
-        "bytes": 5647,
-        "kb": 5.5,
+        "bytes": 2760,
+        "kb": 2.7,
         "codec": "DCT 8×8 + ruido mosquito",
         "subsampling": "4:2:0 fijo",
         "alpha": false

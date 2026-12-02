@@ -31,10 +31,10 @@ Para observar directamente cómo responde cada formato real ante bordes finos, d
 <ImageFormatLab />
 
 :::tip[Guía de observación rápida en el laboratorio]
-1. **Fotografía real (`PNG` vs. `JPEG Agresivo Q22` a `8×`):** Pulsa **Bordes y degradado 8×** y desliza la cortina sobre la herrería y el muro amarillo para detectar los macrobloques cuadrados `8 × 8` de la `DCT` y la pérdida de nitidez cromática del submuestreo `4:2:0`.
-2. **Eficiencia moderna (`AVIF Q45` vs. `JPEG Q22`):** Selecciona `AVIF (Q45)` en Formato A y `JPEG Agresivo (Q22)` en Formato B: observarás que **AVIF pesa menos bytes** (`36.6 KB` frente a `42.9 KB`) y aun así preserva bordes y degradados mucho más limpios.
-3. **Paleta indexada (`PNG` vs. `GIF 256 colores`):** Amplía a `6×` sobre los degradados cálidos del vitral para ver el tramado de puntos (*dithering*) que `GIF` utiliza para compensar su límite de 256 colores.
-4. **Vectorial vs. Mapa de bits:** Cambia a la escena **Vector (SVG) vs. Raster**, enfoca **Cúpula / Tipografía 5×** y compara `SVG (5 KB)` contra `PNG Raster` (escalonamiento de píxeles o *aliasing*) y `JPEG Q28` (halos o *mosquito noise* alrededor de letras y líneas diagonales).
+1. **Fotografía real (`PNG` vs. `JPEG Agresivo Q12` a `4×`–`8×`):** Desliza directamente sobre el vitral o pulsa **Herrería y muro** para evidenciar los macrobloques cuadrados `8 × 8` de la `DCT` y el sangrado de color del submuestreo `4:2:0` frente al original sin pérdida.
+2. **Eficiencia moderna (`AVIF Q45` vs. `JPEG Q12`):** Selecciona `AVIF (Q45)` a la izquierda y `JPEG Agresivo (Q12)` a la derecha: con un peso comparable (`36.6 KB` vs. `27.1 KB`), **AVIF** preserva bordes y degradados con una nitidez muy superior.
+3. **Paleta indexada (`PNG` vs. `GIF`):** Amplía a `6×` sobre la cúpula para ver el escalonamiento de tonos (*banding*) y tramado que produce la paleta indexada de `GIF`.
+4. **Vectorial vs. Mapa de bits:** Cambia a **Vector SVG vs. Raster**, desliza sobre **Tipografía UPII** o **Curva Bézier** a `4×`–`8×` y compara `SVG (5 KB)` contra `PNG Raster` (escalonamiento de píxeles) y `JPEG Q18` (halos o *mosquito noise* alrededor de letras y líneas diagonales).
 :::
 
 ## Anatomía de los Formatos de Imagen, Audio, Video (Contenedor vs. Códec) y Texto
