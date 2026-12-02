@@ -21,8 +21,8 @@
 | **8. Identidad visual `UPII` y mascota** | 🐍 Marca | 4 | 0 | 0 |
 | **9. Carrusel acumulativo RA/RV (Unidad III)** | 🎠 Inmersivo | 4 | 0 | 0 |
 | **10. Ampliación de contenido y laboratorios interactivos** | 📚 Editorial | 2 | 0 | 2 |
-| **11. Rediseño editorial dinámico (texto + imagen integrados)** | 🧩 Maquetación | 3 | 0 | 0 |
-| **Total** | — | **15** | **0** | **36** |
+| **11. Rediseño editorial dinámico (texto + imagen integrados)** | 🧩 Maquetación | 1 | 0 | 2 |
+| **Total** | — | **13** | **0** | **38** |
 
 **Leyenda de estados:** `[ ]` Pendiente · `[-]` En progreso · `[!]` Bloqueado / requiere decisión o hardware · `[x]` Completado
 
@@ -297,13 +297,13 @@ Al retomar este proyecto en una nueva sesión o al abrir este archivo, seguir es
 
 > **Concepto rector:** Romper la monotonía vertical de «párrafo → imagen debajo → párrafo» adoptando un sistema editorial moderno tipo revista técnica/académica con **CSS Grid y Container Queries (`@container`)**, donde fotografías, notas técnicas y texto comparten el espacio horizontal en escritorio y se apilan con limpieza en tablet/móvil.
 
-- [ ] **LAY-01 — Sistema CSS de módulos editoriales integrados (`content.css`)**
+- [x] **LAY-01 — Sistema CSS de módulos editoriales integrados (`content.css`)**
   - **Ubicación:** `src/styles/content.css`
-  - **Objetivo:** Definir utilidades editoriales sobrias basadas en `container-type: inline-size` y CSS Grid (`.editorial-split` texto + figura 55/45 alternando izquierda/derecha, `.editorial-split--sticky` figura fija acompañando listas largas, `.media-pair` comparativa lado a lado de dos figuras con pies alineados y `.editorial-aside-figure` figura compacta integrada), 100 % adaptables a modo claro/oscuro y colapso limpio a 1 columna en contenedores `< 680px`.
+  - **Resuelto:** Implementado contenedor con nombre (`container: editorial-flow / inline-size`) y módulos CSS Grid `55 % / 45 %` (`minmax(0, 1.22fr) minmax(0, 1fr)`): `.editorial-split`, `.editorial-split--reverse` (con `grid-template-areas` preservando orden DOM), `.editorial-split--sticky` (figura fija al desplazar listas) y `.media-pair` (dos figuras alineadas con `subgrid` + fallback en cascada), con colapso limpio a 1 columna bajo `680px`/`640px`.
 
-- [ ] **LAY-02 — Piloto editorial dinámico en Unidad I (13 temas)**
+- [x] **LAY-02 — Despliegue editorial dinámico en toda la Unidad I (13 temas)**
   - **Ubicación:** `src/content/docs/es/unidad-1/*.{md,mdx}`
-  - **Objetivo:** Aplicar el nuevo ritmo editorial en los 13 temas de la Unidad I (combinando bloques `.editorial-split`, pares visuales `.media-pair`, líneas del tiempo y tablas), validando equilibrio de lectura, cero desbordamientos y fluidez en escritorio y móvil antes de replicar el patrón.
+  - **Resuelto:** Reestructurados los 13 temas de la Unidad I alternando bloques `.editorial-split` / `.editorial-split--reverse`, figuras *sticky* acompañando listas largas y líneas del tiempo, y pares visuales `.media-pair` en `1-3-1` (lámina estática vs. video de Muybridge) y `1-3-2` (Stop-Motion físico vs. clip 3D CGI de Blender).
 
 - [ ] **LAY-03 — Adopción del sistema editorial dinámico en Unidades II y III (`CONT-03` y `CONT-04`)**
   - **Ubicación:** `src/content/docs/es/unidad-2/*.{md,mdx}`, `src/content/docs/es/unidad-3/*.{md,mdx}`
@@ -321,10 +321,7 @@ Al retomar este proyecto en una nueva sesión o al abrir este archivo, seguir es
   1. **Mapeo de `3.3`:** Hoy la Unidad III tiene `3.1` (`3-1-1`, `3-1-2`), `3.2` (`3-2-1`, `3-2-2`, `3-2-3`) y `3-2-bis-etapas-planeacion` (+ Cuestionario); definir si `3.3` agrupará *Etapas de Planeación* (y/o el acceso al cuestionario RA/RV).
   2. **Comportamiento del desplegable en sidebar:** ¿al hacer clic en `Unidad III` en la barra lateral entra directo al carrusel ocultando barras laterales, o muestra también un acceso rápido para lista tradicional?
   3. **Contenido concreto de cada capa:** tipo de textura para `3.1` (p. ej. retícula/material táctil sutil), atmósfera de audio para `3.2` (sintetizado procedimental en Web Audio API o pista ligera) y tipo de experiencia RA/RV en `3.3` (objeto 3D interactivo + botón activar cámara RA / modo VR).
-- **Bloque 11 (`LAY-01`..`LAY-03` — estructura editorial dinámica):** Antes de remaquetar los temas, definir:
-  1. **Proporción texto/imagen en escritorio:** ¿`55% / 45%` equilibrado (recomendado) o `60% / 40%` priorizando lectura de texto?
-  2. **Estilo de integración:** ¿bloques alternados texto-izquierda/imagen-derecha + figuras fijas (*sticky*) junto a listas largas + pares de figuras lado a lado (`.media-pair`), o incluir también imágenes flotantes compactas tipo revista?
-  3. **Ritmo de despliegue:** ¿probar primero en 2–3 temas piloto de Unidad I para validar visualmente antes de aplicarlo a las 3 unidades?
+- **Bloque 11 (`LAY-03` — Unidades II y III):** Tras revisar el despliegue completo de la Unidad I (`55/45` alternado + *sticky* + `.media-pair`), confirmar si se replica tal cual durante `CONT-03` y `CONT-04` o si se ajusta algún detalle visual.
 - **`UX-04` (barras superior e inferior):** Antes de implementar, confirmar el grado de transparencia/difuminado deseado, la dirección cromática de los degradados en modo claro y oscuro, y qué elementos de la nueva identidad visual de **UPII** (Bloque 8) se añadirán en ambas barras.
 - **`RV-06`:** Prueba física en visor VR real cuando se disponga de hardware.
 
@@ -394,4 +391,6 @@ Al retomar este proyecto en una nueva sesión o al abrir este archivo, seguir es
 - **Bloque 10 (`CONT-01` y `CONT-02` — Unidad I ampliada + laboratorios interactivos de imagen y audio):**
   - `CONT-01`: implementado `src/components/labs/ImageFormatLab.astro` e integrado en `src/content/docs/es/unidad-1/1-1-4-formatos.mdx` con comparativa en vivo (`1×–8×`, cortina deslizable / lado a lado, paneo, `pixelated` en raster y nitidez nativa en `SVG`) sobre 6 codificaciones reales del Palacio de Bellas Artes CDMX (`PNG`, `JPEG Q92/Q22`, `WebP Q75`, `AVIF Q45`, `GIF 256`) y espécimen `SVG` vs. raster.
   - `CONT-02`: ampliados los 13 temas de Unidad I con 14 tablas comparativas responsivas accesibles, 10 nuevas fotografías/capturas verificadas (40 archivos AVIF/WebP en `public/images/temas/u1/`), laboratorio auditivo real `AudioSampleLab.astro` con 4 muestras de piano en `1-2-4-audio.mdx`, 2 clips de video libre con `loading="lazy"` (`Muybridge` en `1-3-1` y `Big Buck Bunny` en `1-3-2`) y referencias a estándares W3C, ISO/IEC, IETF y Khronos. Pendientes `CONT-03` (Unidad II) y `CONT-04` (Unidad III).
-- **Refinamiento de `CONT-01` y planificación de Bloque 11 (`LAY-01`..`LAY-03`):** simplificado `ImageFormatLab.astro` con deslizador directo sobre toda el área de la imagen, zoom rápido `1×–8×` iniciando en `4×`, y muestras de mayor contraste visual (`JPEG Q12` en fotografía y rasters `240×160` en escena vectorial vs. `SVG`); registrado Bloque 11 para migrar la maquetación vertical hacia bloques editoriales dinámicos texto + multimedia compartiendo espacio.
+- **Refinamiento de `CONT-01` (`3bcde48`) y Bloque 11 (`LAY-01` y `LAY-02` — estructura editorial `55/45` en Unidad I):**
+  - `3bcde48`: simplificado `ImageFormatLab.astro` con deslizador directo sobre toda el área de la imagen, zoom rápido `1×–8×` iniciando en `4×` y muestras de mayor contraste visual (`JPEG Q12` y rasters `240×160` vs. `SVG`).
+  - `LAY-01` y `LAY-02`: creado sistema editorial dinámico `55 % / 45 %` en `src/styles/content.css` (`@container editorial-flow`, `.editorial-split`, `--reverse`, `--sticky` y `.media-pair` con `subgrid`) y aplicado en los 13 temas de Unidad I.

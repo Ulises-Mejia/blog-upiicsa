@@ -9,19 +9,26 @@ Para el ojo humano, una fotografía es un recuerdo lleno de significado, colores
 
 ## Fundamentos Matemáticos: Digitalización, Muestreo, Cuantificación y Espacios de Color
 
+<div class="editorial-split">
+<div class="editorial-split__body">
+
 Como establecen González y Woods (2017, Cap. 2) y Martínez Nistal (2010, Cap. 3), una escena óptica continua se describe mediante una función bidimensional de intensidad luminosa *f*(*x*, *y*). Para convertirla en una matriz digital discreta se aplican dos procesos complementarios:
 
 * **Muestreo Espacial (*Sampling*):** Discretiza las coordenadas espaciales (*x*, *y*) dividiendo la imagen en una rejilla de *M* filas por *N* columnas de píxeles. Determina la resolución espacial o geométrica de la imagen (por ejemplo, `1920 × 1080 = 2,073,600` píxeles).
 * **Cuantificación de Intensidad (*Quantization*):** Discretiza la amplitud luminosa asignando a cada píxel un valor discreto dentro de *L* = 2<sup>*k*</sup> niveles de gris o color, donde *k* es la profundidad de bits (1 bit para imágenes binarias, 8 bits para 256 niveles en escala de grises, 24 bits para 16.7 millones de colores en **`RGB`**, y 30/36 bits en flujos **`HDR`** de 10/12 bits por canal para evitar escalonamiento o *banding*).
 
+</div>
+<div class="editorial-split__media">
 <figure class="media-container topic-figure">
   <picture>
-    <source type="image/avif" srcset="../../../images/temas/u1/1-2-3-subpixeles-rgb-lcd-480.avif 480w, ../../../images/temas/u1/1-2-3-subpixeles-rgb-lcd-960.avif 960w" sizes="(max-width: 640px) 100vw, 860px" />
-    <source type="image/webp" srcset="../../../images/temas/u1/1-2-3-subpixeles-rgb-lcd-480.webp 480w, ../../../images/temas/u1/1-2-3-subpixeles-rgb-lcd-960.webp 960w" sizes="(max-width: 640px) 100vw, 860px" />
+    <source type="image/avif" srcset="../../../images/temas/u1/1-2-3-subpixeles-rgb-lcd-480.avif 480w, ../../../images/temas/u1/1-2-3-subpixeles-rgb-lcd-960.avif 960w" sizes="(max-width: 680px) 100vw, 420px" />
+    <source type="image/webp" srcset="../../../images/temas/u1/1-2-3-subpixeles-rgb-lcd-480.webp 480w, ../../../images/temas/u1/1-2-3-subpixeles-rgb-lcd-960.webp 960w" sizes="(max-width: 680px) 100vw, 420px" />
     <img src="../../../images/temas/u1/1-2-3-subpixeles-rgb-lcd-960.webp" alt="Macrofotografía real de la matriz física de una pantalla LCD revelando las tríadas individuales de subpíxeles emisores rojo, verde y azul (RGB) que conforman cada píxel digital." width="960" height="640" loading="lazy" decoding="async" />
   </picture>
   <figcaption><strong>Figura 1.12.</strong> Macrofotografía de una pantalla <code>LCD</code> mostrando la rejilla física de tríadas de subpíxeles <code>R</code>, <code>G</code> y <code>B</code>: la síntesis aditiva de luz convierte tres valores numéricos por celda en millones de colores percibidos.<span class="topic-figure__credit">Fotografía: Politelyinsulting / Wikimedia Commons (CC BY-SA 3.0).</span></figcaption>
 </figure>
+</div>
+</div>
 
 ### Espacios de Color y Operaciones de Convolución Espacial
 
@@ -79,16 +86,23 @@ Elegir el espacio cromático adecuado simplifica drásticamente tanto el anális
   </table>
 </div>
 
-Sobre la matriz digital se aplican además **operaciones puntuales** (ajuste de brillo, contraste, corrección gamma y ecualización de histograma), **operaciones de vecindad por convolución** y **operaciones morfológicas** (erosión, dilatación, apertura y cierre para depurar máscaras binarias en visión artificial) (González & Woods, 2017; Guzmán et al., 2020).
+<div class="editorial-split editorial-split--reverse">
+<div class="editorial-split__body">
 
+Sobre la matriz digital se aplican además **operaciones puntuales** (ajuste de brillo, contraste, corrección gamma y ecualización de histograma), **operaciones de vecindad por convolución** (como suavizado gaussiano y operadores de gradiente para detectar bordes) y **operaciones morfológicas** (erosión, dilatación, apertura y cierre para depurar máscaras binarias en visión artificial) (González & Woods, 2017; Guzmán et al., 2020).
+
+</div>
+<div class="editorial-split__media">
 <figure class="media-container topic-figure">
   <picture>
-    <source type="image/avif" srcset="../../../images/temas/u1/1-2-3-gradiente-canny-480.avif 480w, ../../../images/temas/u1/1-2-3-gradiente-canny-960.avif 800w" sizes="(max-width: 640px) 100vw, 800px" />
-    <source type="image/webp" srcset="../../../images/temas/u1/1-2-3-gradiente-canny-480.webp 480w, ../../../images/temas/u1/1-2-3-gradiente-canny-960.webp 800w" sizes="(max-width: 640px) 100vw, 800px" />
+    <source type="image/avif" srcset="../../../images/temas/u1/1-2-3-gradiente-canny-480.avif 480w, ../../../images/temas/u1/1-2-3-gradiente-canny-960.avif 800w" sizes="(max-width: 680px) 100vw, 420px" />
+    <source type="image/webp" srcset="../../../images/temas/u1/1-2-3-gradiente-canny-480.webp 480w, ../../../images/temas/u1/1-2-3-gradiente-canny-960.webp 800w" sizes="(max-width: 680px) 100vw, 420px" />
     <img src="../../../images/temas/u1/1-2-3-gradiente-canny-960.webp" alt="Mapa de magnitud del gradiente de intensidad obtenido mediante convolución espacial en el algoritmo de detección de bordes Canny sobre una fotografía de reptil, resaltando contornos en blanco sobre fondo negro." width="800" height="565" loading="lazy" decoding="async" />
   </picture>
   <figcaption><strong>Figura 1.13.</strong> Detección de contornos por magnitud de gradiente de intensidad (etapa de convolución espacial del operador <em>Canny</em>) sobre una matriz de píxeles en escala de grises.<span class="topic-figure__credit">Imagen técnica: Babujayan / Wikimedia Commons (CC BY 3.0).</span></figcaption>
 </figure>
+</div>
+</div>
 
 ## Lenguaje Visual, Leyes de Composición y Semiótica de la Imagen
 

@@ -9,6 +9,9 @@ En una sala de cine tradicional, puedes girar la cabeza hacia la izquierda o lev
 
 ## De la Animación Lineal Prerenderizada a la Simulación Interactiva en Tiempo Real
 
+<div class="editorial-split editorial-split--sticky">
+<div class="editorial-split__body">
+
 Como analizan Otero y Flores (2011), Marschner y Shirley (2016) y LaValle (2023), la diferencia esencial entre el cine de animación (renderizado *offline*) y la Realidad Virtual (renderizado *real-time*) radica en **quién gobierna el tiempo y la cámara**:
 
 * **Animación Lineal Prerenderizada (*Offline*):** Cada fotograma puede tardar minutos u horas en calcularse en una granja de servidores mediante *Path Tracing*; el resultado es una secuencia fija donde el espectador es pasivo.
@@ -18,14 +21,18 @@ Como analizan Otero y Flores (2011), Marschner y Shirley (2016) y LaValle (2023)
   3. **Transformación Matricial Modelo-Vista-Proyección (*M*<sub>MVP</sub> = *M*<sub>proj</sub> · *M*<sub>view</sub> · *M*<sub>model</sub>):** Proyección de los vértices 3D hacia **dos cámaras virtuales** separadas por la distancia interpupilar (`IPD` ≈ `63 mm`) para generar visión estereoscópica binocular.
   4. **Rasterización, corrección óptica y envío al panel:** Renderizado de ambos ojos, compensación de distorsión de barril de las lentes Fresnel/Pancake y envío sincronizado al visor.
 
+</div>
+<div class="editorial-split__media">
 <figure class="media-container topic-figure topic-figure--bright-bg">
   <picture>
-    <source type="image/avif" srcset="../../../images/temas/u1/1-4-2-visor-rv-6dof-480.avif 480w, ../../../images/temas/u1/1-4-2-visor-rv-6dof-960.avif 960w" sizes="(max-width: 640px) 100vw, 860px" />
-    <source type="image/webp" srcset="../../../images/temas/u1/1-4-2-visor-rv-6dof-480.webp 480w, ../../../images/temas/u1/1-4-2-visor-rv-6dof-960.webp 960w" sizes="(max-width: 640px) 100vw, 860px" />
+    <source type="image/avif" srcset="../../../images/temas/u1/1-4-2-visor-rv-6dof-480.avif 480w, ../../../images/temas/u1/1-4-2-visor-rv-6dof-960.avif 960w" sizes="(max-width: 680px) 100vw, 420px" />
+    <source type="image/webp" srcset="../../../images/temas/u1/1-4-2-visor-rv-6dof-480.webp 480w, ../../../images/temas/u1/1-4-2-visor-rv-6dof-960.webp 960w" sizes="(max-width: 680px) 100vw, 420px" />
     <img src="../../../images/temas/u1/1-4-2-visor-rv-6dof-960.webp" alt="Visor de Realidad Virtual montado en la cabeza (HMD HTC Vive) acompañado de dos controladores manuales inalámbricos con sensores ópticos para seguimiento espacial de seis grados de libertad (6DoF)." width="960" height="643" loading="lazy" decoding="async" />
   </picture>
   <figcaption><strong>Figura 1.24.</strong> Casco de Realidad Virtual (<em>HMD</em>) y controladores con seguimiento espacial de seis grados de libertad (<code>6DoF</code>) empleados para alimentar el bucle de simulación estereoscópica en tiempo real.<span class="topic-figure__credit">Fotografía: PB / Wikimedia Commons (CC BY-SA 4.0).</span></figcaption>
 </figure>
+</div>
+</div>
 
 <div tabindex="0" role="region" aria-labelledby="tbl-u1-4-2" class="table-wrapper">
   <table>
@@ -69,19 +76,26 @@ Como analizan Otero y Flores (2011), Marschner y Shirley (2016) y LaValle (2023)
 
 ## Animación Reactiva, Captura de Movimiento y Coherencia Sensoriomotriz
 
+<div class="editorial-split editorial-split--reverse editorial-split--sticky">
+<div class="editorial-split__body">
+
 Para sostener la ilusión psicológica de **presencia** («estar ahí» dentro del entorno sintético) y prevenir la **cinetosis** (mareo por conflicto entre la visión y el sistema vestibular del oído interno), los sistemas de `RV` combinan animación algorítmica y seguimiento corporal de alta precisión (Otero & Flores, 2011; Glover & Linowes, 2019; LaValle, 2023):
 
 * **Latencia *Motion-to-Photon* inferior a `20 ms`:** El intervalo desde que el usuario gira físicamente la cabeza hasta que los píxeles actualizados emiten luz en el visor debe mantenerse por debajo de 20 milisegundos, apoyándose en tasas de `90–120 Hz`, predicción de pose por filtros de Kalman y **reproyección temporal asíncrona (*Asynchronous Timewarp / Spacewarp*)** cuando un cuadro excede su presupuesto.
 * **Captura de Movimiento (*Motion Capture*) e Interacción Corporal (`IK`):** Tanto el entrenamiento de simuladores profesionales como los avatares multiusuario emplean captura óptica o inercial de movimiento (marcadores reflectantes y sensores corporales) combinada con Cinemática Inversa (`IK`) en tiempo real, de modo que al empujar un objeto virtual la mano, el codo, la física de inercia, el audio binaural (`HRTF`) y la vibración háptica respondan de forma unificada.
 
+</div>
+<div class="editorial-split__media">
 <figure class="media-container topic-figure">
   <picture>
-    <source type="image/avif" srcset="../../../images/temas/u1/1-4-2-captura-movimiento-mocap-480.avif 480w, ../../../images/temas/u1/1-4-2-captura-movimiento-mocap-960.avif 960w" sizes="(max-width: 640px) 100vw, 860px" />
-    <source type="image/webp" srcset="../../../images/temas/u1/1-4-2-captura-movimiento-mocap-480.webp 480w, ../../../images/temas/u1/1-4-2-captura-movimiento-mocap-960.webp 960w" sizes="(max-width: 640px) 100vw, 860px" />
+    <source type="image/avif" srcset="../../../images/temas/u1/1-4-2-captura-movimiento-mocap-480.avif 480w, ../../../images/temas/u1/1-4-2-captura-movimiento-mocap-960.avif 960w" sizes="(max-width: 680px) 100vw, 420px" />
+    <source type="image/webp" srcset="../../../images/temas/u1/1-4-2-captura-movimiento-mocap-480.webp 480w, ../../../images/temas/u1/1-4-2-captura-movimiento-mocap-960.webp 960w" sizes="(max-width: 680px) 100vw, 420px" />
     <img src="../../../images/temas/u1/1-4-2-captura-movimiento-mocap-960.webp" alt="Actor equipado con traje de captura óptica de movimiento cubierto de marcadores reflectantes en un estudio profesional para transferir cinemática humana real a esqueletos 3D y entornos de Realidad Virtual." width="960" height="640" loading="lazy" decoding="async" />
   </picture>
   <figcaption><strong>Figura 1.25.</strong> Captura óptica de movimiento (<em>Motion Capture</em>) en estudio: las trayectorias tridimensionales de los marcadores corporales se mapean directamente sobre esqueletos digitales (<em>rigs</em>) para lograr animación corporal realista en entornos interactivos y de <code>RV</code>.<span class="topic-figure__credit">Fotografía: Gabriela Cybulska / Wikimedia Commons (CC BY-SA 4.0).</span></figcaption>
 </figure>
+</div>
+</div>
 
 ## Conclusiones
 

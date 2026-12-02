@@ -9,6 +9,9 @@ Construir un sistema multimedia complejo —como un simulador médico interactiv
 
 ## Las Cuatro Etapas Clásicas de Producción Audiovisual y Multimedia
 
+<div class="editorial-split">
+<div class="editorial-split__body">
+
 En la industria de los medios digitales (Ruiz, 2018; Ojeda Linares, 2012), el flujo de trabajo general se organiza en cuatro macro-etapas secuenciales:
 
 1. **Preproducción:** Se define la idea rectora, el público objetivo, el presupuesto, el cronograma, el guion literario/técnico, el *storyboard* y la arquitectura de navegación. Es la etapa donde un cambio cuesta menos y previene retrabajos costosos.
@@ -16,14 +19,18 @@ En la industria de los medios digitales (Ruiz, 2018; Ojeda Linares, 2012), el fl
 3. **Posproducción:** Se editan, limpian, etalonan, componen, animan e integran los medios en el motor o sistema de autoría junto con las pruebas de aseguramiento de calidad (`QA`) y optimización de peso.
 4. **Distribución y Despliegue:** Abarca el empaquetado final, la publicación web, móvil o en visor inmersivo, la entrega de documentación técnica y de usuario, y el seguimiento de métricas de desempeño en operación.
 
+</div>
+<div class="editorial-split__media">
 <figure class="media-container topic-figure">
   <picture>
-    <source type="image/avif" srcset="../../../images/temas/u1/1-2-1-storyboard-produccion-480.avif 480w, ../../../images/temas/u1/1-2-1-storyboard-produccion-960.avif 960w" sizes="(max-width: 640px) 100vw, 860px" />
-    <source type="image/webp" srcset="../../../images/temas/u1/1-2-1-storyboard-produccion-480.webp 480w, ../../../images/temas/u1/1-2-1-storyboard-produccion-960.webp 960w" sizes="(max-width: 640px) 100vw, 860px" />
+    <source type="image/avif" srcset="../../../images/temas/u1/1-2-1-storyboard-produccion-480.avif 480w, ../../../images/temas/u1/1-2-1-storyboard-produccion-960.avif 960w" sizes="(max-width: 680px) 100vw, 420px" />
+    <source type="image/webp" srcset="../../../images/temas/u1/1-2-1-storyboard-produccion-480.webp 480w, ../../../images/temas/u1/1-2-1-storyboard-produccion-960.webp 960w" sizes="(max-width: 680px) 100vw, 420px" />
     <img src="../../../images/temas/u1/1-2-1-storyboard-produccion-960.webp" alt="Hoja real de storyboard y arte conceptual de preproducción del cortometraje abierto Charge de Blender Studio, mostrando cuatro bocetos secuenciales de encuadre a la izquierda y dos paneles anotados de puesta en escena e intención visual a la derecha." width="960" height="679" loading="lazy" decoding="async" />
   </picture>
   <figcaption><strong>Figura 1.8.</strong> <em>Storyboard</em> y anotaciones de diseño en etapa de preproducción (cortometraje abierto <em>Charge</em>, Blender Studio): artefacto esencial para validar encuadres, ritmo e intención visual antes del desarrollo.<span class="topic-figure__credit">Arte de preproducción: Andy Goralczyk / Blender Studio / Wikimedia Commons (CC BY 4.0).</span></figcaption>
 </figure>
+</div>
+</div>
 
 ## La Metodología Académica de 8 Fases MEDESME (García Sánchez et al., 2016)
 
@@ -95,20 +102,27 @@ Para superar las carencias de los modelos puramente informáticos (que olvidan e
 
 ### Aseguramiento de Calidad: De ISO/IEC 9126 a ISO/IEC 25010 e ISO 9241-11
 
+<div class="editorial-split editorial-split--reverse">
+<div class="editorial-split__body">
+
 Durante la **Fase 6 (Evaluación y Validación)** no basta con verificar que el software «no arroje errores»: la ingeniería multimedia profesional valida simultáneamente tres dimensiones medibles con usuarios reales:
 
 * **Usabilidad (`ISO 9241-11:2018`):** Mide **eficacia** (porcentaje de tareas completadas sin error), **eficiencia** (tiempo y esfuerzo necesarios para completar cada objetivo) y **satisfacción** subjetiva del usuario en su contexto real de uso.
 * **Calidad del Producto de Software (`ISO/IEC 25010`, evolución vigente de `ISO/IEC 9126`):** Evalúa adecuación funcional, eficiencia de desempeño (tiempos de carga, consumo de RAM y `FPS` estables), compatibilidad entre navegadores/dispositivos, accesibilidad, fiabilidad, seguridad y mantenibilidad.
 * **Pertinencia Didáctica y Comunicacional:** Confirma que los recursos visuales, auditivos e interactivos refuerzan los objetivos de aprendizaje sin introducir ruido ni ambigüedad.
 
+</div>
+<div class="editorial-split__media">
 <figure class="media-container topic-figure">
   <picture>
-    <source type="image/avif" srcset="../../../images/temas/u1/1-2-1-prueba-usabilidad-ux-480.avif 480w, ../../../images/temas/u1/1-2-1-prueba-usabilidad-ux-960.avif 960w" sizes="(max-width: 640px) 100vw, 860px" />
-    <source type="image/webp" srcset="../../../images/temas/u1/1-2-1-prueba-usabilidad-ux-480.webp 480w, ../../../images/temas/u1/1-2-1-prueba-usabilidad-ux-960.webp 960w" sizes="(max-width: 640px) 100vw, 860px" />
+    <source type="image/avif" srcset="../../../images/temas/u1/1-2-1-prueba-usabilidad-ux-480.avif 480w, ../../../images/temas/u1/1-2-1-prueba-usabilidad-ux-960.avif 960w" sizes="(max-width: 680px) 100vw, 420px" />
+    <source type="image/webp" srcset="../../../images/temas/u1/1-2-1-prueba-usabilidad-ux-480.webp 480w, ../../../images/temas/u1/1-2-1-prueba-usabilidad-ux-960.webp 960w" sizes="(max-width: 680px) 100vw, 420px" />
     <img src="../../../images/temas/u1/1-2-1-prueba-usabilidad-ux-960.webp" alt="Sesión real de evaluación de experiencia de usuario y prueba piloto de usabilidad con participantes observando y probando un prototipo digital mientras se registran hallazgos de interacción." width="960" height="643" loading="lazy" decoding="async" />
   </picture>
   <figcaption><strong>Figura 1.9.</strong> Sesión de prueba piloto y evaluación de experiencia de usuario (<code>UX</code>): etapa clave de la Fase 6 de <code>MEDESME</code> para validar eficacia, eficiencia y satisfacción conforme a <code>ISO 9241-11</code> antes del despliegue definitivo.<span class="topic-figure__credit">Fotografía: Samuel Mann / Wikimedia Commons (CC BY 2.0).</span></figcaption>
 </figure>
+</div>
+</div>
 
 ## Conclusiones
 

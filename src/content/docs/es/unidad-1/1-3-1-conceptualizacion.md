@@ -60,23 +60,24 @@ La percepción de movimiento continuo a partir de imágenes estáticas discretas
   </table>
 </div>
 
+<div class="media-pair">
 <figure class="media-container topic-figure topic-figure--bright-bg">
   <picture>
-    <source type="image/avif" srcset="../../../images/temas/u1/1-3-1-muybridge-movimiento-480.avif 480w, ../../../images/temas/u1/1-3-1-muybridge-movimiento-960.avif 960w" sizes="(max-width: 640px) 100vw, 860px" />
-    <source type="image/webp" srcset="../../../images/temas/u1/1-3-1-muybridge-movimiento-480.webp 480w, ../../../images/temas/u1/1-3-1-muybridge-movimiento-960.webp 960w" sizes="(max-width: 640px) 100vw, 860px" />
+    <source type="image/avif" srcset="../../../images/temas/u1/1-3-1-muybridge-movimiento-480.avif 480w, ../../../images/temas/u1/1-3-1-muybridge-movimiento-960.avif 960w" sizes="(max-width: 640px) 100vw, 440px" />
+    <source type="image/webp" srcset="../../../images/temas/u1/1-3-1-muybridge-movimiento-480.webp 480w, ../../../images/temas/u1/1-3-1-muybridge-movimiento-960.webp 960w" sizes="(max-width: 640px) 100vw, 440px" />
     <img src="../../../images/temas/u1/1-3-1-muybridge-movimiento-960.webp" alt="Secuencia cronofotográfica histórica The Horse in Motion de Eadweard Muybridge (1878), mostrando once fotogramas sucesivos de un caballo al galope que ilustran la descomposición discreta del movimiento." width="960" height="595" loading="lazy" decoding="async" />
   </picture>
-  <figcaption><strong>Figura 1.16.</strong> <em>The Horse in Motion</em> (1878), serie cronofotográfica pionera de Eadweard Muybridge que demostró la descomposición del movimiento continuo en fotogramas discretos.<span class="topic-figure__credit">Archivo histórico: Eadweard Muybridge (1878) / Wikimedia Commons (Dominio público).</span></figcaption>
+  <figcaption><strong>Figura 1.16.</strong> <em>The Horse in Motion</em> (1878), serie cronofotográfica pionera de Eadweard Muybridge que descompuso el movimiento continuo en fotogramas discretos.<span class="topic-figure__credit">Archivo histórico: Eadweard Muybridge (1878) / Wikimedia Commons (Dominio público).</span></figcaption>
 </figure>
-
 <figure class="media-container topic-figure">
   <video controls loading="lazy" preload="metadata" width="720" height="406" poster="../../../videos/u1/1-3-1-muybridge-poster.webp" playsinline>
     <source src="../../../videos/u1/1-3-1-muybridge-galope.webm" type="video/webm" />
     <source src="../../../videos/u1/1-3-1-muybridge-galope.mp4" type="video/mp4" />
     Tu navegador no admite la reproducción de video HTML5.
   </video>
-  <figcaption><strong>Figura 1.17.</strong> Reconstrucción en movimiento de la secuencia fotográfica de Muybridge: al proyectar los fotogramas estáticos de la Figura 1.16 en sucesión temporal rápida, el sistema visual sintetiza un galope continuo.<span class="topic-figure__credit">Video histórico reconstruido: Eadweard Muybridge / Wikimedia Commons (Dominio público).</span></figcaption>
+  <figcaption><strong>Figura 1.17.</strong> Reconstrucción en movimiento de la misma secuencia: al proyectar los fotogramas de la Figura 1.16 en rápida sucesión temporal, el cerebro sintetiza un galope fluido.<span class="topic-figure__credit">Video histórico reconstruido: Eadweard Muybridge / Wikimedia Commons (Dominio público).</span></figcaption>
 </figure>
+</div>
 
 ## Los 12 Principios Fundamentales de la Animación Aplicados a Sistemas Digitales
 

@@ -9,6 +9,9 @@ Detrás de una escena animada de apenas diez segundos donde un personaje 3D cami
 
 ## Preproducción Visual y Construcción de Activos (Modelado, Mapeo UV y PBR)
 
+<div class="editorial-split editorial-split--sticky">
+<div class="editorial-split__body">
+
 El proceso inicia en la fase de **Preproducción Visual**, donde el guion escrito se traduce en un **Storyboard** (viñetas secuenciales que definen encuadre, acción y movimientos de cámara) y en un **Animatic o *Leica Reel***, que monta los cuadros del *storyboard* en una línea de tiempo sincronizada con una pista temporal de audio (*scratch track*) para validar el ritmo (*timing*) antes de producir un solo cuadro definitivo (de Vega, 2017; Ruiz, 2018).
 
 En la animación 3D, la construcción de activos (*Asset Creation*) comprende tres etapas geométricas y ópticas críticas (Marschner & Shirley, 2016):
@@ -17,31 +20,42 @@ En la animación 3D, la construcción de activos (*Asset Creation*) comprende tr
 * **Mapeo UV (*UV Unwrapping*):** Proyección bidimensional (*u*, *v*) de la malla 3D —equivalente a desplegar un poliedro sobre un plano— para pintar o proyectar texturas 2D sobre la superficie sin estiramientos ni costuras visibles.
 * **Texturizado y Materiales PBR (*Physically Based Rendering*):** Asignación de mapas de textura basados en conservación de energía óptica: color base (*Albedo*), rugosidad microscópica (*Roughness*), carácter metálico (*Metallic*), oclusión ambiental (*AO*) y mapa de normales (*Normal Map*, que altera la orientación normal por píxel para simular micro-relieves sin multiplicar polígonos).
 
+</div>
+<div class="editorial-split__media">
 <figure class="media-container topic-figure">
   <picture>
-    <source type="image/avif" srcset="../../../images/temas/u1/1-3-3-mapeo-uv-cubo-480.avif 480w, ../../../images/temas/u1/1-3-3-mapeo-uv-cubo-960.avif 960w" sizes="(max-width: 640px) 100vw, 860px" />
-    <source type="image/webp" srcset="../../../images/temas/u1/1-3-3-mapeo-uv-cubo-480.webp 480w, ../../../images/temas/u1/1-3-3-mapeo-uv-cubo-960.webp 960w" sizes="(max-width: 640px) 100vw, 860px" />
+    <source type="image/avif" srcset="../../../images/temas/u1/1-3-3-mapeo-uv-cubo-480.avif 480w, ../../../images/temas/u1/1-3-3-mapeo-uv-cubo-960.avif 960w" sizes="(max-width: 680px) 100vw, 420px" />
+    <source type="image/webp" srcset="../../../images/temas/u1/1-3-3-mapeo-uv-cubo-480.webp 480w, ../../../images/temas/u1/1-3-3-mapeo-uv-cubo-960.webp 960w" sizes="(max-width: 680px) 100vw, 420px" />
     <img src="../../../images/temas/u1/1-3-3-mapeo-uv-cubo-960.webp" alt="Visualización técnica del despliegue de coordenadas UV transformando un cubo tridimensional en una plantilla bidimensional plana para proyectar texturas de mapa de bits sobre cada cara sin distorsión." width="960" height="640" loading="lazy" decoding="async" />
   </picture>
   <figcaption><strong>Figura 1.20.</strong> Principio geométrico del <em>UV Unwrapping</em>: cada vértice 3D (<em>X, Y, Z</em>) se asigna a una coordenada 2D (<em>U, V</em>) en el plano de textura para mapear materiales <code>PBR</code> con precisión.<span class="topic-figure__credit">Ilustración técnica: Zephyris / Wikimedia Commons (CC BY-SA 3.0).</span></figcaption>
 </figure>
-
-<figure class="media-container topic-figure">
-  <picture>
-    <source type="image/avif" srcset="../../../images/temas/u1/1-3-3-sintel-topologia-rig-480.avif 480w, ../../../images/temas/u1/1-3-3-sintel-topologia-rig-960.avif 960w" sizes="(max-width: 640px) 100vw, 860px" />
-    <source type="image/webp" srcset="../../../images/temas/u1/1-3-3-sintel-topologia-rig-480.webp 480w, ../../../images/temas/u1/1-3-3-sintel-topologia-rig-960.webp 960w" sizes="(max-width: 640px) 100vw, 860px" />
-    <img src="../../../images/temas/u1/1-3-3-sintel-topologia-rig-960.webp" alt="Secuencia de seis vistas del modelo tridimensional del personaje Sintel de Blender Foundation mostrando la superficie sombreada y la malla poligonal de cuadriláteros faciales deformada mediante controles de rig y blend shapes para expresiones de boca." width="960" height="768" loading="lazy" decoding="async" />
-  </picture>
-  <figcaption><strong>Figura 1.21.</strong> Topología facial en cuadriláteros (<em>quads</em>), controles de <em>rigging</em> y deformaciones por <em>Blend Shapes / Morph Targets</em> aplicados al personaje <em>Sintel</em> en producción real de animación 3D.<span class="topic-figure__credit">Modelo y captura: Angela Guenette, Ben Dansie y Fama Clamosa (Blender Foundation) / Wikimedia Commons (CC BY-SA 3.0).</span></figcaption>
-</figure>
+</div>
+</div>
 
 ## Esqueletización (Rigging, Skinning, FK/IK), Interpolación Matemática y Renderizado
+
+<div class="editorial-split editorial-split--reverse editorial-split--sticky">
+<div class="editorial-split__body">
 
 Para articular la malla estática y calcular trayectorias fluidas se aplican los algoritmos cinemáticos de la computación gráfica (Marschner & Shirley, 2016, Cap. 15–16; Shoemake, 1985; Aristidou & Lasenby, 2011):
 
 * **Rigging y Skinning (Pesado de Vértices):** El *Rigging* construye un árbol jerárquico de huesos (*bones/joints*) donde las transformaciones de un padre se heredan a sus hijos, complementado con expresiones faciales mediante *Blend Shapes / Morph Targets*. El *Skinning* (*Linear Blend Skinning* o *Dual Quaternion Skinning*) asigna pesos *w*<sub>*i*</sub> ∈ [0, 1] (con ∑ *w*<sub>*i*</sub> = 1) que ponderan cómo cada hueso deforma cada vértice.
 * **Interpolación de Traslaciones y Rotaciones:** En el editor de curvas (*Graph Editor*), las traslaciones se interpolan con polinomios cúbicos de **Hermite, Catmull-Rom o Bézier** *P*(*t*) = (1 − *t*)<sup>3</sup>*P*<sub>0</sub> + 3(1 − *t*)<sup>2</sup>*tP*<sub>1</sub> + 3(1 − *t*)*t*<sup>2</sup>*P*<sub>2</sub> + *t*<sup>3</sup>*P*<sub>3</sub>. Para las rotaciones 3D se utiliza **interpolación esférica de cuaterniones unitarios (`SLERP`)** (Shoemake, 1985), evitando el bloqueo de cardán (*Gimbal Lock*) propio de los ángulos de Euler.
 * **Iluminación, Renderizado y Composición:** Finalmente, el motor calcula el transporte de luz —mediante **rasterización** de milisegundos en tiempo real o **trazado de caminos (*Path Tracing*)** físicamente exacto en producción *offline*— y entrega pases separados (*difuso, especular, profundidad Z, criptomate*) para la composición final.
+
+</div>
+<div class="editorial-split__media">
+<figure class="media-container topic-figure">
+  <picture>
+    <source type="image/avif" srcset="../../../images/temas/u1/1-3-3-sintel-topologia-rig-480.avif 480w, ../../../images/temas/u1/1-3-3-sintel-topologia-rig-960.avif 960w" sizes="(max-width: 680px) 100vw, 420px" />
+    <source type="image/webp" srcset="../../../images/temas/u1/1-3-3-sintel-topologia-rig-480.webp 480w, ../../../images/temas/u1/1-3-3-sintel-topologia-rig-960.webp 960w" sizes="(max-width: 680px) 100vw, 420px" />
+    <img src="../../../images/temas/u1/1-3-3-sintel-topologia-rig-960.webp" alt="Secuencia de seis vistas del modelo tridimensional del personaje Sintel de Blender Foundation mostrando la superficie sombreada y la malla poligonal de cuadriláteros faciales deformada mediante controles de rig y blend shapes para expresiones de boca." width="960" height="768" loading="lazy" decoding="async" />
+  </picture>
+  <figcaption><strong>Figura 1.21.</strong> Topología facial en cuadriláteros (<em>quads</em>), controles de <em>rigging</em> y deformaciones por <em>Blend Shapes / Morph Targets</em> aplicados al personaje <em>Sintel</em> en producción real de animación 3D.<span class="topic-figure__credit">Modelo y captura: Angela Guenette, Ben Dansie y Fama Clamosa (Blender Foundation) / Wikimedia Commons (CC BY-SA 3.0).</span></figcaption>
+</figure>
+</div>
+</div>
 
 <div tabindex="0" role="region" aria-labelledby="tbl-u1-3-3" class="table-wrapper">
   <table>

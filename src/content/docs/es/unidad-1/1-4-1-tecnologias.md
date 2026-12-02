@@ -9,30 +9,45 @@ Cuando un equipo de ingeniería desarrolla un proyecto con animación 2D, gráfi
 
 ## Tecnologías Abiertas: Estándares de Consorcio y Software Libre de Producción
 
+<div class="editorial-split">
+<div class="editorial-split__body">
+
 Las **tecnologías abiertas** se articulan en dos capas complementarias que garantizan soberanía tecnológica, preservación a largo plazo e interoperabilidad entre herramientas:
 
 * **Estándares Abiertos de Formato y APIs (W3C, Khronos Group, AOUSD):** Especificaciones técnicas públicas, documentadas y libres de regalías que cualquier fabricante o desarrollador puede implementar:
   * **En animación 2D y Web:** `SVG`, `CSS Animations/Transitions`, la `Web Animations API (WAAPI)` y el formato basado en JSON `Lottie` (estandarizado actualmente por la Lottie Animation Community).
   * **En el ámbito 3D e inmersivo:** **`glTF 2.0` / `GLB`** (*GL Transmission Format* de Khronos Group — ISO/IEC 12113, reconocido como el «JPEG del 3D» por cargar mallas, materiales PBR, esqueletos y animaciones directamente en `GPU`), **`OpenUSD`** (*Universal Scene Description*, gobernado por la Alliance for OpenUSD para ensamblar escenas masivas en paralelo), **`WebGL` / `WebGPU`** y **`OpenXR`** (API abierta multi-visor para RV y RA).
-* **Software de Creación de Código Abierto (*Open Source*):** Herramientas con código fuente auditable bajo licencias como `GPL` o `MIT`, encabezadas por **Blender** (suite completa de modelado, *rigging*, animación 2D *Grease Pencil*, simulación física y renderizado *Cycles/Eevee*), **Godot Engine** (motor 2D/3D bajo licencia MIT), **Krita** (ilustración y animación 2D cuadro a cuadro), **Synfig Studio** y **OpenToonz**.
 
+</div>
+<div class="editorial-split__media">
 <figure class="media-container topic-figure">
   <picture>
-    <source type="image/avif" srcset="../../../images/temas/u1/1-4-1-blender-open-source-480.avif 480w, ../../../images/temas/u1/1-4-1-blender-open-source-960.avif 960w" sizes="(max-width: 640px) 100vw, 860px" />
-    <source type="image/webp" srcset="../../../images/temas/u1/1-4-1-blender-open-source-480.webp 480w, ../../../images/temas/u1/1-4-1-blender-open-source-960.webp 960w" sizes="(max-width: 640px) 100vw, 860px" />
+    <source type="image/avif" srcset="../../../images/temas/u1/1-4-1-blender-open-source-480.avif 480w, ../../../images/temas/u1/1-4-1-blender-open-source-960.avif 960w" sizes="(max-width: 680px) 100vw, 420px" />
+    <source type="image/webp" srcset="../../../images/temas/u1/1-4-1-blender-open-source-480.webp 480w, ../../../images/temas/u1/1-4-1-blender-open-source-960.webp 960w" sizes="(max-width: 680px) 100vw, 420px" />
     <img src="../../../images/temas/u1/1-4-1-blender-open-source-960.webp" alt="Interfaz de Blender 4.3.2 (software libre de creación 3D bajo licencia GPL) mostrando una malla poligonal en cuadriláteros en el visor 3D, editor de nodos PBR Principled BSDF y jerarquía de escena." width="960" height="540" loading="lazy" decoding="async" />
   </picture>
   <figcaption><strong>Figura 1.22.</strong> Interfaz de <em>Blender</em> (software libre <em>open source</em>): modelado por malla poligonal, materiales <em>PBR</em> por nodos y exportación nativa a estándares abiertos <code>glTF 2.0</code> y <code>OpenUSD</code>.<span class="topic-figure__credit">Captura: UnnecessaryDecision / Wikimedia Commons (CC0).</span></figcaption>
 </figure>
+</div>
+</div>
 
+<div class="editorial-split editorial-split--reverse">
+<div class="editorial-split__body">
+
+* **Software de Creación de Código Abierto (*Open Source*):** Herramientas con código fuente auditable bajo licencias como `GPL` o `MIT`, encabezadas por **Blender** (suite completa de modelado, *rigging*, animación 2D *Grease Pencil*, simulación física y renderizado *Cycles/Eevee*), **Godot Engine** (motor 2D/3D bajo licencia MIT), **Krita** (ilustración y animación 2D cuadro a cuadro), **Synfig Studio** y **OpenToonz**.
+
+</div>
+<div class="editorial-split__media">
 <figure class="media-container topic-figure">
   <picture>
-    <source type="image/avif" srcset="../../../images/temas/u1/1-4-1-krita-animacion-2d-480.avif 480w, ../../../images/temas/u1/1-4-1-krita-animacion-2d-960.avif 960w" sizes="(max-width: 640px) 100vw, 860px" />
-    <source type="image/webp" srcset="../../../images/temas/u1/1-4-1-krita-animacion-2d-480.webp 480w, ../../../images/temas/u1/1-4-1-krita-animacion-2d-960.webp 960w" sizes="(max-width: 640px) 100vw, 860px" />
+    <source type="image/avif" srcset="../../../images/temas/u1/1-4-1-krita-animacion-2d-480.avif 480w, ../../../images/temas/u1/1-4-1-krita-animacion-2d-960.avif 960w" sizes="(max-width: 680px) 100vw, 420px" />
+    <source type="image/webp" srcset="../../../images/temas/u1/1-4-1-krita-animacion-2d-480.webp 480w, ../../../images/temas/u1/1-4-1-krita-animacion-2d-960.webp 960w" sizes="(max-width: 680px) 100vw, 420px" />
     <img src="../../../images/temas/u1/1-4-1-krita-animacion-2d-960.webp" alt="Espacio de trabajo de animación 2D cuadro a cuadro en Krita (software libre GPL), mostrando personaje ilustrado, línea de tiempo de fotogramas clave, capas y controles de papel cebolla." width="960" height="568" loading="lazy" decoding="async" />
   </picture>
   <figcaption><strong>Figura 1.23.</strong> Entorno de animación 2D tradicional en <em>Krita</em> (licencia libre <code>GPL</code>): línea de tiempo multipista, fotogramas clave y papel cebolla (<em>onion skinning</em>) sin barreras de licenciamiento.<span class="topic-figure__credit">Arte y captura: Tyson Tan / KDE / Wikimedia Commons (CC BY-SA 4.0).</span></figcaption>
 </figure>
+</div>
+</div>
 
 ## Tecnologías Cerradas y Matriz Comparativa Estratégica
 

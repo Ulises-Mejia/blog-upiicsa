@@ -9,6 +9,9 @@ Cuando ves una película, un videojuego en tercera persona como *The Last of Us*
 
 ## Unidades Narrativas (Cuadro, Toma, Escena y Secuencia) y Escala de Planos
 
+<div class="editorial-split editorial-split--sticky">
+<div class="editorial-split__body">
+
 En la producción audiovisual y en la cinemática de motores gráficos, la estructura temporal se organiza de menor a mayor jerarquía en: **Cuadro o Fotograma (*Frame*)**, que es cada imagen estática individual; **Toma (*Shot*)**, el fragmento continuo capturado desde que la cámara inicia la grabación hasta que corta; **Escena (*Scene*)**, el conjunto de tomas que ocurren en un mismo espacio y tiempo dramático; y **Secuencia (*Sequence*)**, una unidad narrativa completa con planteamiento, desarrollo y desenlace que puede abarcar varias escenas (Ruiz, 2018; Ojeda Linares, 2012).
 
 Por su parte, el **plano cinematográfico** define la proporción de la figura humana o del objeto encuadrado respecto a los bordes del visor, dividiéndose en tres grandes familias:
@@ -17,16 +20,23 @@ Por su parte, el **plano cinematográfico** define la proporción de la figura h
 * **Planos Narrativos o de Acción:** El **Plano Entero (`PE`)** encuadra al personaje de pies a cabeza; el **Plano Americano (`PA`)** o tres cuartos corta a la altura de las rodillas; y el **Plano Medio (`PM`)** (abierto a la cintura o cerrado al pecho) es el estándar para diálogos, entrevistas, tutoriales y avatares interactivos porque equilibra la expresión facial con la gesticulación de las manos.
 * **Planos Expresivos o Cerrados:** El **Primer Plano (`PP`)** (de los hombros a la cabeza), el **Primerísimo Primer Plano (`PPP`)** (del mentón a la frente) y el **Plano Detalle (`PD`)** (un objeto específico o parte del cuerpo, como un dedo presionando una tecla) concentran toda la atención psicológica y dramática del usuario.
 
+</div>
+<div class="editorial-split__media">
 <figure class="media-container topic-figure">
   <picture>
-    <source type="image/avif" srcset="../../../images/temas/u1/1-2-2-camara-cine-set-480.avif 480w, ../../../images/temas/u1/1-2-2-camara-cine-set-960.avif 960w" sizes="(max-width: 640px) 100vw, 860px" />
-    <source type="image/webp" srcset="../../../images/temas/u1/1-2-2-camara-cine-set-480.webp 480w, ../../../images/temas/u1/1-2-2-camara-cine-set-960.webp 960w" sizes="(max-width: 640px) 100vw, 860px" />
+    <source type="image/avif" srcset="../../../images/temas/u1/1-2-2-camara-cine-set-480.avif 480w, ../../../images/temas/u1/1-2-2-camara-cine-set-960.avif 960w" sizes="(max-width: 680px) 100vw, 420px" />
+    <source type="image/webp" srcset="../../../images/temas/u1/1-2-2-camara-cine-set-480.webp 480w, ../../../images/temas/u1/1-2-2-camara-cine-set-960.webp 960w" sizes="(max-width: 680px) 100vw, 420px" />
     <img src="../../../images/temas/u1/1-2-2-camara-cine-set-960.webp" alt="Cámara digital de cine ARRI Alexa montada sobre cabezal fluido en un rodaje real, equipada con lente cinematográfica, parasoles matte box, motores de enfoque inalámbrico y monitor de campo." width="960" height="640" loading="lazy" decoding="async" />
   </picture>
   <figcaption><strong>Figura 1.10.</strong> Cámara digital cinematográfica montada sobre cabezal fluido en rodaje real: la óptica determina la distancia focal y el campo de visión (<code>FOV</code>), mientras el cabezal amortigua los movimientos rotacionales (<em>Pan</em> y <em>Tilt</em>).<span class="topic-figure__credit">Fotografía: Elyot Boudart / Wikimedia Commons (CC BY-SA 4.0).</span></figcaption>
 </figure>
+</div>
+</div>
 
 ## Angulación, Movimientos de Cámara y Equivalencia en Entornos 3D
+
+<div class="editorial-split editorial-split--reverse editorial-split--sticky">
+<div class="editorial-split__body">
 
 La posición vertical e inclinación de la cámara respecto al sujeto (**angulación**) altera radicalmente la lectura semiótica de la imagen (Ruiz, 2018; Bordwell et al., 2020):
 
@@ -35,6 +45,19 @@ La posición vertical e inclinación de la cámara respecto al sujeto (**angulac
 * **Contrapicado:** Cámara abajo mirando hacia arriba; engrandece al sujeto proyectando poder, autoridad o monumentalidad.
 * **Cenital y Nadir:** El ángulo **Cenital** (`90°` perpendicular desde arriba) ofrece una vista de mapa o esquema táctico, mientras que el **Nadir** (`90°` desde el suelo hacia el cielo) provoca sensación de vértigo o escala arquitectónica extrema.
 * **Plano Holandés o Aberrante:** Inclinación lateral del eje del horizonte (*roll*) para comunicar inestabilidad psicológica o peligro.
+
+</div>
+<div class="editorial-split__media">
+<figure class="media-container topic-figure">
+  <picture>
+    <source type="image/avif" srcset="../../../images/temas/u1/1-2-2-dolly-rieles-rodaje-480.avif 480w, ../../../images/temas/u1/1-2-2-dolly-rieles-rodaje-960.avif 960w" sizes="(max-width: 680px) 100vw, 420px" />
+    <source type="image/webp" srcset="../../../images/temas/u1/1-2-2-dolly-rieles-rodaje-480.webp 480w, ../../../images/temas/u1/1-2-2-dolly-rieles-rodaje-960.webp 960w" sizes="(max-width: 680px) 100vw, 420px" />
+    <img src="../../../images/temas/u1/1-2-2-dolly-rieles-rodaje-960.webp" alt="Carro cinematográfico Fisher Dolly montado sobre rieles metálicos nivelados en un rodaje real para ejecutar movimientos traslacionales fluidos de cámara (travelling y dolly in/out)." width="960" height="720" loading="lazy" decoding="async" />
+  </picture>
+  <figcaption><strong>Figura 1.11.</strong> Carro cinematográfico (<em>dolly</em>) sobre rieles nivelados: el desplazamiento físico real de la cámara genera paralaje natural entre primer plano y fondo, a diferencia del acercamiento puramente óptico (<em>zoom</em>).<span class="topic-figure__credit">Fotografía: Eliot Lash / Wikimedia Commons (CC BY 2.5).</span></figcaption>
+</figure>
+</div>
+</div>
 
 Respecto a los **movimientos de cámara**, distinguir entre traslación física y cambio óptico es crucial también al programar cámaras virtuales en `Three.js`, `Unity` o `Blender`:
 
@@ -83,15 +106,6 @@ Respecto a los **movimientos de cámara**, distinguir entre traslación física 
     </tbody>
   </table>
 </div>
-
-<figure class="media-container topic-figure">
-  <picture>
-    <source type="image/avif" srcset="../../../images/temas/u1/1-2-2-dolly-rieles-rodaje-480.avif 480w, ../../../images/temas/u1/1-2-2-dolly-rieles-rodaje-960.avif 960w" sizes="(max-width: 640px) 100vw, 860px" />
-    <source type="image/webp" srcset="../../../images/temas/u1/1-2-2-dolly-rieles-rodaje-480.webp 480w, ../../../images/temas/u1/1-2-2-dolly-rieles-rodaje-960.webp 960w" sizes="(max-width: 640px) 100vw, 860px" />
-    <img src="../../../images/temas/u1/1-2-2-dolly-rieles-rodaje-960.webp" alt="Carro cinematográfico Fisher Dolly montado sobre rieles metálicos nivelados en un rodaje real para ejecutar movimientos traslacionales fluidos de cámara (travelling y dolly in/out)." width="960" height="720" loading="lazy" decoding="async" />
-  </picture>
-  <figcaption><strong>Figura 1.11.</strong> Carro cinematográfico (<em>dolly</em>) sobre rieles nivelados: el desplazamiento físico real de la cámara genera paralaje natural entre primer plano y fondo, a diferencia del acercamiento puramente óptico (<em>zoom</em>).<span class="topic-figure__credit">Fotografía: Eliot Lash / Wikimedia Commons (CC BY 2.5).</span></figcaption>
-</figure>
 
 ### Continuidad Visual (*Raccord*) y Regla del Eje de `180°`
 

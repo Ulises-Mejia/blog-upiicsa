@@ -9,6 +9,9 @@ Hoy resulta natural que un teléfono inteligente renderice mundos tridimensional
 
 ## De los Precursores Conceptuales a las Primeras Interfaces Gráficas (1945–1980)
 
+<div class="editorial-split editorial-split--sticky">
+<div class="editorial-split__body">
+
 La genealogía de la computación gráfica y la multimedia interactiva se articula en hitos fundacionales que pueden explorarse cronológicamente (Ojeda Linares, 2012; Adell, 2021):
 
 <ol class="editorial-timeline" aria-label="Hitos fundacionales de la computación gráfica (1945–1980)">
@@ -38,16 +41,23 @@ La genealogía de la computación gráfica y la multimedia interactiva se articu
   </li>
 </ol>
 
+</div>
+<div class="editorial-split__media">
 <figure class="media-container topic-figure">
   <picture>
-    <source type="image/avif" srcset="../../../images/temas/u1/1-1-2-xerox-alto-480.avif 480w, ../../../images/temas/u1/1-1-2-xerox-alto-960.avif 960w" sizes="(max-width: 640px) 100vw, 860px" />
-    <source type="image/webp" srcset="../../../images/temas/u1/1-1-2-xerox-alto-480.webp 480w, ../../../images/temas/u1/1-1-2-xerox-alto-960.webp 960w" sizes="(max-width: 640px) 100vw, 860px" />
+    <source type="image/avif" srcset="../../../images/temas/u1/1-1-2-xerox-alto-480.avif 480w, ../../../images/temas/u1/1-1-2-xerox-alto-960.avif 960w" sizes="(max-width: 680px) 100vw, 420px" />
+    <source type="image/webp" srcset="../../../images/temas/u1/1-1-2-xerox-alto-480.webp 480w, ../../../images/temas/u1/1-1-2-xerox-alto-960.webp 960w" sizes="(max-width: 680px) 100vw, 420px" />
     <img src="../../../images/temas/u1/1-1-2-xerox-alto-960.webp" alt="Estación de trabajo histórica Xerox Alto I de 1973 con monitor raster vertical, teclado principal, teclado de acordes de cinco teclas y ratón de tres botones." width="960" height="768" loading="lazy" decoding="async" />
   </picture>
   <figcaption><strong>Figura 1.3.</strong> Estación de trabajo <em>Xerox Alto I</em> (1973, Xerox PARC): hito en la transición hacia pantallas <em>raster</em> con <em>framebuffer</em>, interfaz gráfica de ventanas (<code>GUI</code>) y ratón.<span class="topic-figure__credit">Fotografía: The wub (Computer History Museum) / Wikimedia Commons (CC BY-SA 4.0).</span></figcaption>
 </figure>
+</div>
+</div>
 
 ## La Era de la Multimedia Personal y las GPUs Programables (1987–Actualidad)
+
+<div class="editorial-split editorial-split--reverse editorial-split--sticky">
+<div class="editorial-split__body">
 
 A partir de finales de los años ochenta, la evolución gráfica aceleró su llegada al usuario final a través de etapas tecnológicas que transformaron el cómputo personal en un laboratorio audiovisual completo:
 
@@ -78,14 +88,18 @@ A partir de finales de los años ochenta, la evolución gráfica aceleró su lle
   </li>
 </ol>
 
+</div>
+<div class="editorial-split__media">
 <figure class="media-container topic-figure">
   <picture>
-    <source type="image/avif" srcset="../../../images/temas/u1/1-1-2-gpu-pcb-paralela-480.avif 480w, ../../../images/temas/u1/1-1-2-gpu-pcb-paralela-960.avif 960w" sizes="(max-width: 640px) 100vw, 860px" />
-    <source type="image/webp" srcset="../../../images/temas/u1/1-1-2-gpu-pcb-paralela-480.webp 480w, ../../../images/temas/u1/1-1-2-gpu-pcb-paralela-960.webp 960w" sizes="(max-width: 640px) 100vw, 860px" />
+    <source type="image/avif" srcset="../../../images/temas/u1/1-1-2-gpu-pcb-paralela-480.avif 480w, ../../../images/temas/u1/1-1-2-gpu-pcb-paralela-960.avif 960w" sizes="(max-width: 680px) 100vw, 420px" />
+    <source type="image/webp" srcset="../../../images/temas/u1/1-1-2-gpu-pcb-paralela-480.webp 480w, ../../../images/temas/u1/1-1-2-gpu-pcb-paralela-960.webp 960w" sizes="(max-width: 680px) 100vw, 420px" />
     <img src="../../../images/temas/u1/1-1-2-gpu-pcb-paralela-960.webp" alt="Placa de circuito impreso expuesta de una tarjeta gráfica multipropósito NVIDIA GRID K1 mostrando cuatro procesadores GPU en silicio rodeados por módulos de memoria gráfica VRAM de alto ancho de banda." width="960" height="445" loading="lazy" decoding="async" />
   </picture>
   <figcaption><strong>Figura 1.4.</strong> Placa de circuito impreso (<code>PCB</code>) expuesta con múltiples procesadores gráficos (<code>GPU</code>) y módulos de memoria <code>VRAM</code> dedicados al procesamiento masivamente paralelo de vértices y píxeles.<span class="topic-figure__credit">Fotografía: Phiarc / Wikimedia Commons (CC BY-SA 4.0).</span></figcaption>
 </figure>
+</div>
+</div>
 
 ## Comparativa de Arquitecturas del Pipeline Gráfico
 

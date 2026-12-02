@@ -10,19 +10,26 @@ Imagina que tomas una fotografía con una cámara de 24 megapíxeles o grabas un
 
 ## Teoría de la Compresión: Sin Pérdida (Lossless) vs. Con Pérdida (Lossy)
 
+<div class="editorial-split editorial-split--sticky">
+<div class="editorial-split__body">
+
 Como demuestran González y Woods (2017, Cap. 8) y Stanković et al. (2016), los datos multimedia sin procesar contienen tres tipos de redundancia aprovechables algorítmicamente: **redundancia de codificación** (símbolos muy frecuentes representados con el mismo número de bits que símbolos poco frecuentes), **redundancia espacial y temporal** (píxeles vecinos casi idénticos o fondos estáticos repetidos entre fotogramas consecutivos) y **redundancia psicovisual o psicoacústica** (componentes de alta frecuencia o tonos enmascarados que el ojo o el oído humano no distinguen):
 
 * **Compresión Sin Pérdida (*Lossless*):** Elimina únicamente redundancia estadística y espacial mediante algoritmos como *Run-Length Encoding (RLE)*, diccionarios *LZ77 / LZW* y codificación de entropía de *Huffman* o *Aritmética* (por ejemplo, **DEFLATE** en `PNG`, **LZ77 + código prefijo** en `WebP Lossless` o **predicción lineal + Rice** en `FLAC`). Al descomprimir el archivo se recupera bit a bit exactamente la matriz original. Es indispensable para código fuente, texto, diagramas técnicos, capturas de interfaz e imagenología médica.
 * **Compresión Con Pérdida (*Lossy*):** Transforma la señal del dominio espacial o temporal al dominio de la frecuencia mediante transformadas ortogonales —como la **Transformada Discreta del Coseno (`DCT`)** en `JPEG`/`H.264`, transformadas en bloque de tamaño variable en `AV1`/`AVIF` o la **Transformada Discreta del Coseno Modificada (`MDCT`)** en `MP3`/`AAC` (Stanković et al., 2016)— y cuantifica los coeficientes de alta frecuencia o enmascarados psicoacústicamente, logrando relaciones de compresión de **10:1 a 100:1** a cambio de una pérdida irreversible controlada.
 
+</div>
+<div class="editorial-split__media">
 <figure class="media-container topic-figure">
   <picture>
-    <source type="image/avif" srcset="../../../images/temas/u1/1-1-4-compresion-jpeg-480.avif 480w, ../../../images/temas/u1/1-1-4-compresion-jpeg-960.avif 960w" sizes="(max-width: 640px) 100vw, 860px" />
-    <source type="image/webp" srcset="../../../images/temas/u1/1-1-4-compresion-jpeg-480.webp 480w, ../../../images/temas/u1/1-1-4-compresion-jpeg-960.webp 960w" sizes="(max-width: 640px) 100vw, 860px" />
+    <source type="image/avif" srcset="../../../images/temas/u1/1-1-4-compresion-jpeg-480.avif 480w, ../../../images/temas/u1/1-1-4-compresion-jpeg-960.avif 960w" sizes="(max-width: 680px) 100vw, 420px" />
+    <source type="image/webp" srcset="../../../images/temas/u1/1-1-4-compresion-jpeg-480.webp 480w, ../../../images/temas/u1/1-1-4-compresion-jpeg-960.webp 960w" sizes="(max-width: 680px) 100vw, 420px" />
     <img src="../../../images/temas/u1/1-1-4-compresion-jpeg-960.webp" alt="Comparación fotográfica lado a lado de un ave verde sobre una rama: a la izquierda imagen de alta fidelidad con detalles finos en plumaje y corteza; a la derecha compresión con pérdida JPEG agresiva evidenciando artefactos en bloques DCT de 8 por 8 píxeles y degradación de bordes." width="960" height="720" loading="lazy" decoding="async" />
   </picture>
   <figcaption><strong>Figura 1.7.</strong> Efecto visual de la cuantificación con pérdida (<em>Lossy</em>) por Transformada Discreta del Coseno (<code>DCT</code>): alta fidelidad original a la izquierda frente a artefactos de bloque y pérdida de detalle fino en compresión <code>JPEG</code> agresiva a la derecha.<span class="topic-figure__credit">Fotografía y comparativa: JJ Harrison e Ibrahim.ID / Wikimedia Commons (CC BY-SA 3.0).</span></figcaption>
 </figure>
+</div>
+</div>
 
 ## Laboratorio Interactivo: Comparación en Vivo de Formatos de Imagen con Zoom
 

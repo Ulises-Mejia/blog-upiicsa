@@ -9,6 +9,9 @@ Cuando abres una aplicación como Duolingo para aprender un idioma, miras una cl
 
 ## Concepto Informático de Multimedia y sus Tres Pilares
 
+<div class="editorial-split">
+<div class="editorial-split__body">
+
 Desde la perspectiva de las Ciencias de la Informática, el término **multimedia** define la integración controlada por computadora de al menos un medio estático (texto, fotografía o gráfico vectorial) y al menos un medio continuo o dinámico dependiente del tiempo (audio, video o animación) dentro de un mismo entorno digital (Ojeda Linares, 2012, Unidad 2; Adell, 2021).
 
 Para que un sistema informático sea verdaderamente multimedia e interactivo, debe cimentarse sobre tres pilares técnicos:
@@ -17,16 +20,23 @@ Para que un sistema informático sea verdaderamente multimedia e interactivo, de
 2. **Interactividad:** Otorga al usuario el control sobre el flujo, el ritmo y la secuencia de presentación mediante eventos de entrada (clics, gestos táctiles, teclado, comandos de voz o seguimiento de movimiento). Según el grado de agencia, la interactividad abarca desde navegación lineal básica hasta simulación reactiva en tiempo real.
 3. **Hipermedia:** Término derivado del concepto de hipertexto de Ted Nelson (1965), que estructura los nodos de información multimedial en una red o grafo no secuencial navegable según los objetivos y el contexto del usuario.
 
+</div>
+<div class="editorial-split__media">
 <figure class="media-container topic-figure">
   <picture>
-    <source type="image/avif" srcset="../../../images/temas/u1/1-1-1-estudio-multimedia-480.avif 480w, ../../../images/temas/u1/1-1-1-estudio-multimedia-960.avif 960w" sizes="(max-width: 640px) 100vw, 860px" />
-    <source type="image/webp" srcset="../../../images/temas/u1/1-1-1-estudio-multimedia-480.webp 480w, ../../../images/temas/u1/1-1-1-estudio-multimedia-960.webp 960w" sizes="(max-width: 640px) 100vw, 860px" />
+    <source type="image/avif" srcset="../../../images/temas/u1/1-1-1-estudio-multimedia-480.avif 480w, ../../../images/temas/u1/1-1-1-estudio-multimedia-960.avif 960w" sizes="(max-width: 680px) 100vw, 420px" />
+    <source type="image/webp" srcset="../../../images/temas/u1/1-1-1-estudio-multimedia-480.webp 480w, ../../../images/temas/u1/1-1-1-estudio-multimedia-960.webp 960w" sizes="(max-width: 680px) 100vw, 420px" />
     <img src="../../../images/temas/u1/1-1-1-estudio-multimedia-960.webp" alt="Sala de control audiovisual moderna integrando consola de mezcla de audio digital, monitores multivista de video en vivo, sistema de texto en teleprompter y estación de cómputo interactiva." width="960" height="640" loading="lazy" decoding="async" />
   </picture>
   <figcaption><strong>Figura 1.1.</strong> Integración sincronizada de texto (teleprompter), audio digital, gráficos y video multicanal en una sala de control audiovisual contemporánea.<span class="topic-figure__credit">Fotografía: Jennifer Jacquemart / Servicio Audiovisual de la Comisión Europea / Wikimedia Commons (CC BY 4.0).</span></figcaption>
 </figure>
+</div>
+</div>
 
 ## Los Cinco Elementos Constitutivos: Texto, Imagen, Audio, Video y Animación
+
+<div class="editorial-split editorial-split--reverse editorial-split--sticky">
+<div class="editorial-split__body">
 
 Cada uno de los cinco bloques de construcción aporta una capa semántica y técnica específica dentro de la arquitectura del software (Ojeda Linares, 2012; Marschner & Shirley, 2016):
 
@@ -38,14 +48,18 @@ Cada uno de los cinco bloques de construcción aporta una capa semántica y téc
 * **Video Digital:** Es el medio de mayor demanda de almacenamiento y ancho de banda, ya que presenta secuencias fotográficas reales en movimiento (habitualmente de `24 FPS` a `60 FPS`) sincronizadas con pistas de audio para documentar procesos físicos o narrativas realistas.
 * **Animación:** Genera la ilusión de movimiento mediante la transformación calculada de gráficos dibujados o modelos tridimensionales a lo largo del tiempo, permitiendo visualizar fenómenos abstractos (como el recorrido de un paquete `TCP/IP` en una red o el flujo interno de un algoritmo) que una cámara de video física no podría registrar (de Vega, 2017).
 
+</div>
+<div class="editorial-split__media">
 <figure class="media-container topic-figure">
   <picture>
-    <source type="image/avif" srcset="../../../images/temas/u1/1-1-1-inkscape-vectorial-480.avif 480w, ../../../images/temas/u1/1-1-1-inkscape-vectorial-960.avif 960w" sizes="(max-width: 640px) 100vw, 860px" />
-    <source type="image/webp" srcset="../../../images/temas/u1/1-1-1-inkscape-vectorial-480.webp 480w, ../../../images/temas/u1/1-1-1-inkscape-vectorial-960.webp 960w" sizes="(max-width: 640px) 100vw, 860px" />
+    <source type="image/avif" srcset="../../../images/temas/u1/1-1-1-inkscape-vectorial-480.avif 480w, ../../../images/temas/u1/1-1-1-inkscape-vectorial-960.avif 960w" sizes="(max-width: 680px) 100vw, 420px" />
+    <source type="image/webp" srcset="../../../images/temas/u1/1-1-1-inkscape-vectorial-480.webp 480w, ../../../images/temas/u1/1-1-1-inkscape-vectorial-960.webp 960w" sizes="(max-width: 680px) 100vw, 420px" />
     <img src="../../../images/temas/u1/1-1-1-inkscape-vectorial-960.webp" alt="Captura de pantalla del editor libre de gráficos vectoriales Inkscape 1.2 mostrando nodos geométricos, trazos editables, paneles de color y capas sobre formato estándar SVG." width="960" height="516" loading="lazy" decoding="async" />
   </picture>
   <figcaption><strong>Figura 1.2.</strong> Edición de gráficos vectoriales en <em>Inkscape</em> (estándar abierto <code>SVG</code>): frente al mapa de bits fotográfico, cada forma se describe por nodos y ecuaciones independientes de la resolución.<span class="topic-figure__credit">Captura: Victor Erlund / Wikimedia Commons (CC BY-SA 4.0).</span></figcaption>
 </figure>
+</div>
+</div>
 
 ## Matriz Comparativa Técnica y Diseño Multimodal Accesible
 

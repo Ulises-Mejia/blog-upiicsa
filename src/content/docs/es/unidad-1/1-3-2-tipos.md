@@ -21,23 +21,24 @@ En el espacio bidimensional (*X*, *Y*) se distinguen tres vertientes principales
 * **Animación 3D Generada por Computadora (`CGI`):** Los objetos se construyen como mallas poligonales tridimensionales en un espacio cartesiano (*X*, *Y*, *Z*), dotadas de un esqueleto virtual (*rig*), simulaciones de cabello/tela y materiales que reaccionan a luces y cámaras virtuales (Marschner & Shirley, 2016). Una vez modelado y articulado el personaje, puede filmarse desde cualquier ángulo y reutilizarse tanto en cine prerenderizado como en motores interactivos.
 * **Animación Procedimental y Basada en Simulación Física:** En lugar de animarse manualmente cuadro a cuadro, el movimiento emerge en tiempo de ejecución a partir de algoritmos matemáticos, ecuaciones diferenciales de física (gravedad, cuerpos rígidos, telas, fluidos de Navier-Stokes, sistemas de partículas para fuego/lluvia) o reglas emergentes de comportamiento autónomo de multitudes (*boids* de Reynolds) (Marschner & Shirley, 2016, Cap. 16).
 
+<div class="media-pair">
 <figure class="media-container topic-figure">
   <picture>
-    <source type="image/avif" srcset="../../../images/temas/u1/1-3-2-stop-motion-set-480.avif 480w, ../../../images/temas/u1/1-3-2-stop-motion-set-960.avif 960w" sizes="(max-width: 640px) 100vw, 860px" />
-    <source type="image/webp" srcset="../../../images/temas/u1/1-3-2-stop-motion-set-480.webp 480w, ../../../images/temas/u1/1-3-2-stop-motion-set-960.webp 960w" sizes="(max-width: 640px) 100vw, 860px" />
+    <source type="image/avif" srcset="../../../images/temas/u1/1-3-2-stop-motion-set-480.avif 480w, ../../../images/temas/u1/1-3-2-stop-motion-set-960.avif 960w" sizes="(max-width: 640px) 100vw, 440px" />
+    <source type="image/webp" srcset="../../../images/temas/u1/1-3-2-stop-motion-set-480.webp 480w, ../../../images/temas/u1/1-3-2-stop-motion-set-960.webp 960w" sizes="(max-width: 640px) 100vw, 440px" />
     <img src="../../../images/temas/u1/1-3-2-stop-motion-set-960.webp" alt="Escenario físico de producción en animación stop-motion con cámara DSLR montada sobre soporte, iluminación de estudio, marioneta en set a escala y computadora portátil ejecutando software de captura cuadro a cuadro Dragonframe." width="960" height="720" loading="lazy" decoding="async" />
   </picture>
-  <figcaption><strong>Figura 1.18.</strong> Producción en <em>stop-motion</em> sobre escenario físico iluminado con cámara fija y estación de captura cuadro a cuadro (<em>Dragonframe</em>).<span class="topic-figure__credit">Fotografía: CopperHerons35 / Wikimedia Commons (CC0).</span></figcaption>
+  <figcaption><strong>Figura 1.18.</strong> Producción física en <em>stop-motion</em> sobre escenario a escala iluminado con cámara fija y captura cuadro a cuadro (<em>Dragonframe</em>).<span class="topic-figure__credit">Fotografía: CopperHerons35 / Wikimedia Commons (CC0).</span></figcaption>
 </figure>
-
 <figure class="media-container topic-figure">
   <video controls loading="lazy" preload="metadata" width="800" height="450" poster="../../../videos/u1/1-3-2-big-buck-bunny-poster.webp" playsinline>
     <source src="../../../videos/u1/1-3-2-big-buck-bunny-cgi.webm" type="video/webm" />
     <source src="../../../videos/u1/1-3-2-big-buck-bunny-cgi.mp4" type="video/mp4" />
     Tu navegador no admite la reproducción de video HTML5.
   </video>
-  <figcaption><strong>Figura 1.19.</strong> Extracto de animación <code>3D CGI</code> del proyecto abierto <em>Big Buck Bunny</em> (Blender Foundation): se aprecian simulación de pelaje, iluminación global, acción secundaria y exageración física generadas íntegramente con software libre.<span class="topic-figure__credit">Clip abierto: Blender Foundation / Wikimedia Commons (CC BY 3.0).</span></figcaption>
+  <figcaption><strong>Figura 1.19.</strong> Animación <code>3D CGI</code> en contraste (<em>Big Buck Bunny</em>, Blender Foundation): simulación de pelaje, iluminación global y acción secundaria generadas íntegramente por software.<span class="topic-figure__credit">Clip abierto: Blender Foundation / Wikimedia Commons (CC BY 3.0).</span></figcaption>
 </figure>
+</div>
 
 ## Matriz Comparativa de Selección Técnica
 
