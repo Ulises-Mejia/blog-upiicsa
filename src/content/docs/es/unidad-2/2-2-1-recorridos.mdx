@@ -1,0 +1,99 @@
+---
+title: "Tecnología de Recorridos Virtuales"
+description: "Arquitectura de recorridos virtuales panorámicos 360° frente a entornos 3D geométricos, visor esférico 360° interactivo en vivo con hotspots, wayfinding y carga por teselas."
+---
+import Panorama360Lab from '../../../../components/labs/Panorama360Lab.astro';
+
+## Introducción
+
+Cuando exploras una sala del Museo Nacional de Antropología desde tu navegador, inspeccionas un campus universitario en 3D o recorres una avenida remota con *Street View*, interactúas con un **recorrido virtual (*Virtual Walkthrough / Virtual Tour*)**. Esta tecnología permite desplazarse e inspeccionar un espacio arquitectónico, natural o histórico a distancia combinando fotografía omnidireccional, reconstrucción geométrica tridimensional y nodos de interacción hipermedia (Otero & Flores, 2011; Marschner & Shirley, 2016).
+
+## Arquitecturas Técnicas: Panoramas Esféricos (360°) vs. Recorridos Geométricos 3D
+
+Como analizan Otero y Flores (2011) en sus estudios museográficos, existen dos arquitecturas técnicas fundamentales para construir un recorrido virtual:
+
+* **1. Recorridos Basados en Imagen Omnidireccional (Panoramas Esféricos o Cúbicos `360°`):** Se capturan fotografías desde puntos nodales estratégicos con cámaras de doble lente ojo de pez (`360°`) o cabezales panorámicos calibrados. Las tomas se ensamblan mediante **cosido fotogramétrico (*Image Stitching*)** detectando descriptores invariantes (`SIFT`/`ORB`) en los traslapes y proyectando el resultado sobre un mapa **equirrectangular** de relación `2:1` (`360°` de azimut × `180°` de elevación) o sobre las seis caras de un cubo (***Cube Map / Skybox***). La cámara virtual se ubica en el centro de la esfera y salta entre nodos mediante enlaces direccionales.
+* **2. Recorridos Basados en Geometría Tridimensional en Tiempo Real (*3D Real-Time Walkthroughs*):** El recinto se modela como malla poligonal `3D` con materiales `PBR` e iluminación precalculada (*Baked Lightmaps*), o se captura mediante escáneres **LiDAR / Fotogrametría** generando una reconstrucción volumétrica completa (*Dollhouse View*). El usuario se desplaza libremente en `(X, Y, Z)` con detección de colisiones y paralaje real.
+
+<div class="media-pair">
+<figure class="media-container topic-figure">
+  <picture>
+    <source type="image/avif" srcset="../../../images/temas/u2/2-2-1-panorama-equirrectangular-360-480.avif 480w, ../../../images/temas/u2/2-2-1-panorama-equirrectangular-360-960.avif 960w" sizes="(max-width: 640px) 100vw, 440px" />
+    <source type="image/webp" srcset="../../../images/temas/u2/2-2-1-panorama-equirrectangular-360-480.webp 480w, ../../../images/temas/u2/2-2-1-panorama-equirrectangular-360-960.webp 960w" sizes="(max-width: 640px) 100vw, 440px" />
+    <img src="../../../images/temas/u2/2-2-1-panorama-equirrectangular-360-960.webp" alt="Fotografía panorámica esférica completa en proyección equirrectangular de relación 2 a 1 que abarca 360 por 180 grados del interior arquitectónico de la Catedral de Laon en Francia, mostrando la deformación polar característica en bóvedas y suelo." width="960" height="480" loading="lazy" decoding="async" />
+  </picture>
+  <figcaption><strong>Figura 2.7.</strong> Arquitectura 1 — Mapa plano en proyección <strong>equirrectangular <code>2:1</code></strong> (<code>360° × 180°</code>, Catedral de Laon): textura fuente que se proyecta sobre la esfera interior del visor.<span class="topic-figure__credit">Fotografía panorámica: Diliff / Wikimedia Commons (CC BY-SA 3.0).</span></figcaption>
+</figure>
+<figure class="media-container topic-figure">
+  <video controls loading="lazy" preload="metadata" width="800" height="450" poster="../../../videos/u2/2-2-1-recorrido-3d-poster.webp" playsinline>
+    <source src="../../../videos/u2/2-2-1-recorrido-3d-campus.webm" type="video/webm" />
+    <source src="../../../videos/u2/2-2-1-recorrido-3d-campus.mp4" type="video/mp4" />
+    Tu navegador no admite la reproducción de video HTML5.
+  </video>
+  <figcaption><strong>Figura 2.8.</strong> Arquitectura 2 — Recorrido geométrico <code>3D</code> (campus Humber Lakeshore): la cámara se traslada libremente en <code>(X, Y, Z)</code> alrededor de volúmenes arquitectónicos con paralaje real.<span class="topic-figure__credit">Render 3D: LeoTor / Wikimedia Commons (CC BY 4.0).</span></figcaption>
+</figure>
+</div>
+
+## Laboratorio Interactivo: De Mapa Equirrectangular Plano a Esfera 360° Navegable
+
+Comprueba en vivo cómo el mapa plano distorsionado de la **Figura 2.7** cobra perspectiva arquitectónica real cuando se proyecta en la cara interna de una esfera 3D con cámara central, **hotspots** en coordenadas esféricas `(θ, φ)` y control de campo de visión (`FOV`):
+
+<Panorama360Lab />
+
+## Interacción Hipermedia (Hotspots), Wayfinding y Comparativa de Ingeniería
+
+Para que un recorrido virtual aporte valor formativo e informativo real y no quede en una galería pasiva, integra tres capas técnicas (Otero & Flores, 2011; Marschner & Shirley, 2016):
+
+* **Puntos de Interacción (*Hotspots*):** Anclajes en coordenadas esféricas `(θ, φ)` o cartesianas `(X, Y, Z)` que despliegan fichas documentales, audioguías, videos contextuales o transiciones suaves hacia el siguiente nodo.
+* **Orientación Espacial (*Wayfinding*):** Minimapas de planta arquitectónica con radar de ángulo visual, brújula sincronizada con el azimut de cámara y menú de salto directo por áreas para impedir la desorientación espacial.
+* **Carga Progresiva por Teselas (*Multi-Resolution Tiling*):** Fragmentación piramidal de panoramas `8K–16K` en bloques pequeños de modo que el cliente descargue máxima nitidez únicamente en el sector visible dentro del `FOV` actual.
+
+<div tabindex="0" role="region" aria-labelledby="tbl-u2-2-1" class="table-wrapper">
+  <table>
+    <caption id="tbl-u2-2-1">Tabla 2.4. Comparativa técnica entre recorridos panorámicos 360° y recorridos geométricos 3D en tiempo real.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Criterio</th>
+        <th scope="col">Recorrido Panorámico 360° (Imagen)</th>
+        <th scope="col">Recorrido Geométrico 3D (Malla / LiDAR)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Fotorrealismo inicial</th>
+        <td>Inmediato (fotografía óptica real del espacio)</td>
+        <td>Depende del modelado, texturas <code>PBR</code> e iluminación</td>
+      </tr>
+      <tr>
+        <th scope="row">Libertad de movimiento</th>
+        <td>Discreta (saltos entre nodos fijos, <code>3DoF</code> por nodo)</td>
+        <td>Continua (navegación libre <code>6DoF</code> con colisiones)</td>
+      </tr>
+      <tr>
+        <th scope="row">Costo computacional en cliente</th>
+        <td>Muy bajo (una esfera o cubo texturizado)</td>
+        <td>Medio a alto (miles de polígonos, sombras y físicas)</td>
+      </tr>
+      <tr>
+        <th scope="row">Espacios aún no construidos</th>
+        <td>Requiere renderizar panoramas 360° sintéticos</td>
+        <td>Ideal (importación directa desde planos <code>CAD/BIM</code>)</td>
+      </tr>
+      <tr>
+        <th scope="row">Tecnologías web habituales</th>
+        <td>Three.js, Marzipano, Krpano, Pano2VR</td>
+        <td>Three.js / Babylon.js (<code>glTF 2.0</code>), Unity WebGL, Unreal Pixel Streaming</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## Conclusiones
+
+> La tecnología de recorridos virtuales democratiza el acceso a recintos remotos, históricos o en fase de proyecto, combinando la precisión óptica de las proyecciones esféricas (`360°`) y mallas `3D` con capas hipermedia (`hotspots`, *wayfinding* y carga progresiva por teselas).
+
+## Fuentes Documentales
+
+* Marschner, S., & Shirley, P. (2016). *Fundamentals of Computer Graphics* (4th ed., Cap. 11: Texture Mapping). CRC Press.  
+* Otero, A., & Flores, J. (2011). Realidad virtual: un medio de comunicación de contenidos. Aplicación como herramienta educativa y factores de diseño e implantación en museos y espacios públicos. *Revista ICONO 14*, 9(2), 185-211.  
+* Szeliski, R. (2022). *Computer Vision: Algorithms and Applications* (2nd ed., Cap. 8: Image Stitching). Springer.

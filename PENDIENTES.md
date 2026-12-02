@@ -2,7 +2,7 @@
 
 > Documento vivo de seguimiento técnico y editorial de **UPII — Herramientas Multimedia (UPIICSA — IPN)**.  
 > **Última actualización:** 2026-12-01  
-> **Rama base:** `main` (commit de referencia: `e88a8b1`)  
+> **Rama base:** `main` (commit de referencia: `bdb0a68`)  
 > **Relacionado:** Ver también `CONTEXTO_RV.md` para detalles históricos y decisiones específicas de la Sala RV.
 
 ---
@@ -20,9 +20,9 @@
 | **7. Enriquecimiento visual en temas** | 🖼️ Visual | 0 | 0 | 3 |
 | **8. Identidad visual `UPII` y mascota** | 🐍 Marca | 4 | 0 | 0 |
 | **9. Carrusel acumulativo RA/RV (Unidad III)** | 🎠 Inmersivo | 4 | 0 | 0 |
-| **10. Ampliación de contenido y laboratorios interactivos** | 📚 Editorial | 2 | 0 | 2 |
-| **11. Rediseño editorial dinámico (texto + imagen integrados)** | 🧩 Maquetación | 1 | 0 | 2 |
-| **Total** | — | **13** | **0** | **38** |
+| **10. Ampliación de contenido y laboratorios interactivos** | 📚 Editorial | 1 | 0 | 3 |
+| **11. Rediseño editorial dinámico (texto + imagen integrados)** | 🧩 Maquetación | 0 | 1 | 2 |
+| **Total** | — | **11** | **1** | **39** |
 
 **Leyenda de estados:** `[ ]` Pendiente · `[-]` En progreso · `[!]` Bloqueado / requiere decisión o hardware · `[x]` Completado
 
@@ -283,9 +283,9 @@ Al retomar este proyecto en una nueva sesión o al abrir este archivo, seguir es
   - **Ubicación:** `src/content/docs/es/unidad-1/*.{md,mdx}`, `src/components/labs/AudioSampleLab.astro`, `src/data/audio-lab-manifest.json`, `public/images/temas/u1/`, `public/audios/u1/`, `public/videos/u1/`, `src/styles/content.css`
   - **Resuelto:** Enriquecidos los 13 temas de Unidad I con 14 tablas comparativas responsivas accesibles (`.table-wrapper` con container queries y encabezados pegajosos), 10 fotografías/capturas técnicas adicionales con licencia libre verificada (`23` `<picture>` AVIF+WebP totales en U-I), laboratorio auditivo real con 4 pistas del mismo fragmento de piano (`FLAC 44.1k/16b`, `Opus 48k`, `MP3 64k` y submuestreo `8 kHz/8-bit PCM`) en `1-2-4-audio.mdx`, 2 clips de video libre optimizados con `loading="lazy"` (`Muybridge` en `1-3-1` y `Big Buck Bunny` en `1-3-2`) y bibliografía ampliada con estándares W3C, ISO/IEC, IETF y Khronos.
 
-- [ ] **CONT-03 — Ampliación profunda, tablas y multimedia real en Unidad II (13 temas)**
-  - **Ubicación:** `src/content/docs/es/unidad-2/*.{md,mdx}`, `public/images/temas/u2/`, `public/videos/u2/`
-  - **Objetivo:** Profundizar los 13 temas de Unidad II (RV, RA, RM, recorridos 360°, motores Unity/Unreal/Godot, lenguajes web y gráfica) con tablas técnicas comparativas, casos reales, capturas/fotografías adicionales verificadas y demos/videos libres de referencia.
+- [x] **CONT-03 — Ampliación profunda, tablas, multimedia real y visor 360° interactivo en Unidad II (13 temas)**
+  - **Ubicación:** `src/content/docs/es/unidad-2/*.{md,mdx}`, `src/components/labs/Panorama360Lab.astro`, `public/images/temas/u2/`, `public/images/labs/recorrido-360/`, `public/videos/u2/`
+  - **Resuelto:** Profundizados los 13 temas de Unidad II con 13 tablas comparativas responsivas accesibles (`2.1–2.13`), 12 nuevas fotografías/capturas reales optimizadas en AVIF/WebP (`25` `<picture>` totales en U-II), video libre de recorrido arquitectónico 3D (`loading="lazy"`) y laboratorio interactivo `Panorama360Lab.astro` (Three.js sobre esfera 360° con 4 *hotspots*, brújula en vivo y control de `FOV`) en `2-2-1-recorridos.mdx`, todo maquetado en el sistema dinámico `55/45` (`24` bloques `.editorial-split` y `1` `.media-pair`).
 
 - [ ] **CONT-04 — Ampliación profunda, tablas y multimedia real en Unidad III (6 temas)**
   - **Ubicación:** `src/content/docs/es/unidad-3/*.{md,mdx}`, `public/images/temas/u3/`, `public/videos/u3/`
@@ -305,9 +305,9 @@ Al retomar este proyecto en una nueva sesión o al abrir este archivo, seguir es
   - **Ubicación:** `src/content/docs/es/unidad-1/*.{md,mdx}`
   - **Resuelto:** Reestructurados los 13 temas de la Unidad I alternando bloques `.editorial-split` / `.editorial-split--reverse`, figuras *sticky* acompañando listas largas y líneas del tiempo, y pares visuales `.media-pair` en `1-3-1` (lámina estática vs. video de Muybridge) y `1-3-2` (Stop-Motion físico vs. clip 3D CGI de Blender).
 
-- [ ] **LAY-03 — Adopción del sistema editorial dinámico en Unidades II y III (`CONT-03` y `CONT-04`)**
-  - **Ubicación:** `src/content/docs/es/unidad-2/*.{md,mdx}`, `src/content/docs/es/unidad-3/*.{md,mdx}`
-  - **Objetivo:** Incorporar la nueva maquetación texto + multimedia directamente durante la ampliación de contenido de las Unidades II y III para mantener una identidad editorial homogénea en los 32 temas.
+- [-] **LAY-03 — Adopción del sistema editorial dinámico en Unidades II y III (`CONT-03` y `CONT-04`)**
+  - **Ubicación:** `src/content/docs/es/unidad-2/*.{md,mdx}` (completado), `src/content/docs/es/unidad-3/*.{md,mdx}` (pendiente)
+  - **Estado:** Completada la maquetación dinámica `55/45` en los 13 temas de **Unidad II** junto con `CONT-03`; pendiente únicamente replicar el patrón en los 6 temas de **Unidad III** al abordar `CONT-04`.
 
 ---
 
@@ -321,7 +321,6 @@ Al retomar este proyecto en una nueva sesión o al abrir este archivo, seguir es
   1. **Mapeo de `3.3`:** Hoy la Unidad III tiene `3.1` (`3-1-1`, `3-1-2`), `3.2` (`3-2-1`, `3-2-2`, `3-2-3`) y `3-2-bis-etapas-planeacion` (+ Cuestionario); definir si `3.3` agrupará *Etapas de Planeación* (y/o el acceso al cuestionario RA/RV).
   2. **Comportamiento del desplegable en sidebar:** ¿al hacer clic en `Unidad III` en la barra lateral entra directo al carrusel ocultando barras laterales, o muestra también un acceso rápido para lista tradicional?
   3. **Contenido concreto de cada capa:** tipo de textura para `3.1` (p. ej. retícula/material táctil sutil), atmósfera de audio para `3.2` (sintetizado procedimental en Web Audio API o pista ligera) y tipo de experiencia RA/RV en `3.3` (objeto 3D interactivo + botón activar cámara RA / modo VR).
-- **Bloque 11 (`LAY-03` — Unidades II y III):** Tras revisar el despliegue completo de la Unidad I (`55/45` alternado + *sticky* + `.media-pair`), confirmar si se replica tal cual durante `CONT-03` y `CONT-04` o si se ajusta algún detalle visual.
 - **`UX-04` (barras superior e inferior):** Antes de implementar, confirmar el grado de transparencia/difuminado deseado, la dirección cromática de los degradados en modo claro y oscuro, y qué elementos de la nueva identidad visual de **UPII** (Bloque 8) se añadirán en ambas barras.
 - **`RV-06`:** Prueba física en visor VR real cuando se disponga de hardware.
 
@@ -393,4 +392,7 @@ Al retomar este proyecto en una nueva sesión o al abrir este archivo, seguir es
   - `CONT-02`: ampliados los 13 temas de Unidad I con 14 tablas comparativas responsivas accesibles, 10 nuevas fotografías/capturas verificadas (40 archivos AVIF/WebP en `public/images/temas/u1/`), laboratorio auditivo real `AudioSampleLab.astro` con 4 muestras de piano en `1-2-4-audio.mdx`, 2 clips de video libre con `loading="lazy"` (`Muybridge` en `1-3-1` y `Big Buck Bunny` en `1-3-2`) y referencias a estándares W3C, ISO/IEC, IETF y Khronos. Pendientes `CONT-03` (Unidad II) y `CONT-04` (Unidad III).
 - **Refinamiento de `CONT-01` (`3bcde48`) y Bloque 11 (`LAY-01` y `LAY-02` — estructura editorial `55/45` en Unidad I):**
   - `3bcde48`: simplificado `ImageFormatLab.astro` con deslizador directo sobre toda el área de la imagen, zoom rápido `1×–8×` iniciando en `4×` y muestras de mayor contraste visual (`JPEG Q12` y rasters `240×160` vs. `SVG`).
-  - `LAY-01` y `LAY-02`: creado sistema editorial dinámico `55 % / 45 %` en `src/styles/content.css` (`@container editorial-flow`, `.editorial-split`, `--reverse`, `--sticky` y `.media-pair` con `subgrid`) y aplicado en los 13 temas de Unidad I.
+  - `LAY-01` y `LAY-02` (`bdb0a68`): creado sistema editorial dinámico `55 % / 45 %` en `src/styles/content.css` (`@container editorial-flow`, `.editorial-split`, `--reverse`, `--sticky` y `.media-pair` con `subgrid`) y aplicado en los 13 temas de Unidad I.
+- **Bloque 10 (`CONT-03`) + Bloque 11 (`LAY-03` parcial — Unidad II ampliada y maquetada en `55/45`):**
+  - Implementado `src/components/labs/Panorama360Lab.astro` (visor esférico `360°` en Three.js con carga diferida `IntersectionObserver`, 4 *hotspots*, brújula y control de `FOV`) en `2-2-1-recorridos.mdx`.
+  - Integrados 12 nuevas fotografías/capturas técnicas reales (48 archivos AVIF/WebP en `public/images/temas/u2/`), 1 clip de video 3D arquitectónico libre con `loading="lazy"`, 13 tablas comparativas responsivas accesibles (`2.1–2.13`) y maquetación dinámica `55/45` en los 13 temas de Unidad II. Queda pendiente replicar en Unidad III (`CONT-04` + cierre de `LAY-03`).

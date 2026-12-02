@@ -1,0 +1,610 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const textureUrl = `${base}/images/labs/recorrido-360/laon-360-2048.webp`;
+const fallbackImg = `${base}/images/temas/u2/2-2-1-panorama-equirrectangular-360-960.webp`;
+---
+
+<section
+  class="pano-lab"
+  data-pano-root
+  data-texture-url={textureUrl}
+  aria-labelledby="pano-heading"
+>
+  <header class="pano-top">
+    <div>
+      <h3 id="pano-heading" class="pano-title">Laboratorio interactivo: visor esférico 360° con hotspots y brújula</h3>
+      <p class="pano-lead">
+        Arrastra dentro del visor (o usa las teclas de flecha) para explorar en tiempo real la proyección equirrectangular de la <strong>Figura 2.7</strong> mapeada sobre una esfera 3D con Three.js.
+      </p>
+    </div>
+
+    <div
+      class="pano-toolbar"
+      role="toolbar"
+      {...({ focusgroup: 'toolbar wrap' } as any)}
+      aria-label="Puntos de interés (hotspots) del recorrido virtual 360°"
+      aria-controls="pano-viewport"
+    >
+      <button type="button" class="pano-btn" data-pano-spot="nave" aria-pressed="true">Nave central</button>
+      <button type="button" class="pano-btn" data-pano-spot="boveda" aria-pressed="false">Bóveda gótica</button>
+      <button type="button" class="pano-btn" data-pano-spot="roseton" aria-pressed="false">Rosetón</button>
+      <button type="button" class="pano-btn" data-pano-spot="suelo" aria-pressed="false">Pavimento</button>
+    </div>
+  </header>
+
+  <div class="pano-stage" id="pano-viewport" tabindex="0" aria-label="Visor panorámico esférico 360 grados. Arrastra o usa flechas para rotar la cámara y teclas más o menos para acercar.">
+    <canvas class="pano-canvas" data-pano-canvas></canvas>
+    <img class="pano-fallback" src={fallbackImg} alt="Vista panorámica equirrectangular de respaldo de la Catedral de Laon" width="960" height="480" loading="lazy" data-pano-fallback />
+
+    <div class="pano-hud-top" aria-hidden="true">
+      <span class="pano-chip" data-pano-compass>Azimut 0° · Elevación +4°</span>
+      <span class="pano-chip" data-pano-fov-chip>FOV 72°</span>
+    </div>
+
+    <div class="pano-hotspot-card" role="status" aria-live="polite" data-pano-info>
+      <strong>Hotspot — Nave central (0°, +4°):</strong> Punto nodal desde donde se capturó el panorama equirrectangular <code>360° × 180°</code>. Arrastra para comprobar cómo desaparece la deformación polar.
+    </div>
+  </div>
+
+  <footer class="pano-footer">
+    <div class="pano-fov-wrap">
+      <label for="pano-fov-range">Campo de visión óptico (<code>FOV</code>)</label>
+      <input
+        id="pano-fov-range"
+        class="pano-range"
+        type="range"
+        min="38"
+        max="96"
+        step="2"
+        value="72"
+        aria-valuetext="72 grados"
+        data-pano-fov
+      />
+    </div>
+    <p class="pano-credit">
+      Panorama esférico mapeado en <code>THREE.SphereGeometry</code> (cara interior): Diliff — Catedral de Laon / Wikimedia Commons (CC BY-SA 3.0).
+    </p>
+  </footer>
+</section>
+
+<script>
+  import * as THREE from 'three';
+
+  type SpotDef = { id: string; yaw: number; pitch: number; fov: number; title: string; desc: string };
+  const SPOTS: Record<string, SpotDef> = {
+    nave: {
+      id: 'nave', yaw: 0, pitch: 4, fov: 72,
+      title: 'Nave central (0°, +4°)',
+      desc: 'Punto nodal central del recorrido 360°. Al proyectar la textura 2:1 en la cara interna de una esfera, las líneas curvas del mapa plano recuperan su perspectiva recta.',
+    },
+    boveda: {
+      id: 'boveda', yaw: 0, pitch: 58, fov: 78,
+      title: 'Bóveda de crucería (0°, +58°)',
+      desc: 'Ejemplo de zenith (+90°): la zona superior fuertemente estirada en la imagen equirrectangular se contrae matemáticamente sin distorsión visible en el visor esférico.',
+    },
+    roseton: {
+      id: 'roseton', yaw: 180, pitch: 18, fov: 54,
+      title: 'Rosetón y ventanales (180°, +18°)',
+      desc: 'Un ángulo de visión estrecho (FOV 54°) simula acercamiento óptico (zoom) sin desplazar la cámara del nodo, igual que en recorridos museográficos reales.',
+    },
+    suelo: {
+      id: 'suelo', yaw: 35, pitch: -52, fov: 74,
+      title: 'Pavimento / Nadir (+35°, −52°)',
+      desc: 'Región nadir (−90°): en recorridos profesionales suele ocultarse el trípode fotográfico con un logotipo circular o relleno fotogramétrico.',
+    },
+  };
+
+  function initPanoramaLabs() {
+    document.querySelectorAll<HTMLElement>('[data-pano-root]').forEach((root) => {
+      if (root.dataset.panoReady === 'true') return;
+      root.dataset.panoReady = 'true';
+
+      const stage = root.querySelector<HTMLElement>('#pano-viewport');
+      const canvas = root.querySelector<HTMLCanvasElement>('[data-pano-canvas]');
+      const fallback = root.querySelector<HTMLImageElement>('[data-pano-fallback]');
+      const compass = root.querySelector<HTMLElement>('[data-pano-compass]');
+      const fovChip = root.querySelector<HTMLElement>('[data-pano-fov-chip]');
+      const info = root.querySelector<HTMLElement>('[data-pano-info]');
+      const fovInput = root.querySelector<HTMLInputElement>('[data-pano-fov]');
+      const texUrl = root.dataset.textureUrl || '';
+
+      if (!stage || !canvas) return;
+
+      const syncSlider = () => {
+        if (!fovInput) return;
+        fovInput.style.setProperty('--attr-min', fovInput.min || '38');
+        fovInput.style.setProperty('--attr-max', fovInput.max || '96');
+        fovInput.style.setProperty('--control-value', fovInput.value);
+      };
+      syncSlider();
+
+      // Roving-tabindex fallback ONLY when native focusgroup is unsupported
+      const toolbar = root.querySelector<HTMLElement>('[role="toolbar"]');
+      if (toolbar && !('focusGroup' in HTMLElement.prototype)) {
+        const items = Array.from(toolbar.querySelectorAll<HTMLButtonElement>('button'));
+        items.forEach((b, i) => { b.tabIndex = i === 0 ? 0 : -1; });
+        toolbar.addEventListener('focusin', (e) => {
+          const target = e.target as HTMLButtonElement;
+          if (items.includes(target)) items.forEach((b) => { b.tabIndex = b === target ? 0 : -1; });
+        });
+        toolbar.addEventListener('keydown', (e) => {
+          const idx = items.indexOf(document.activeElement as HTMLButtonElement);
+          if (idx === -1) return;
+          const rtl = getComputedStyle(toolbar).direction === 'rtl';
+          const delta = e.key === 'ArrowRight' ? (rtl ? -1 : 1) : e.key === 'ArrowLeft' ? (rtl ? 1 : -1) : e.key === 'Home' ? -idx : e.key === 'End' ? items.length - 1 - idx : 0;
+          if (delta === 0 && e.key !== 'Home' && e.key !== 'End') return;
+          e.preventDefault();
+          items[(idx + delta + items.length) % items.length].focus();
+        });
+      }
+
+      let mounted = false;
+      const mountWebGL = () => {
+        if (mounted) return;
+        mounted = true;
+
+        let renderer: THREE.WebGLRenderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' });
+        } catch {
+          return;
+        }
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(72, 16 / 9, 0.1, 100);
+        const geo = new THREE.SphereGeometry(50, 48, 32);
+        geo.scale(-1, 1, 1);
+
+        const loader = new THREE.TextureLoader();
+        const mat = new THREE.MeshBasicMaterial({ color: 0x102319 });
+        const sphere = new THREE.Mesh(geo, mat);
+        scene.add(sphere);
+
+        const state = {
+          yaw: 0, pitch: 4, fov: 72,
+          targetYaw: 0, targetPitch: 4, targetFov: 72,
+          dragging: false, lastX: 0, lastY: 0,
+        };
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let rafId = 0;
+
+        const resize = () => {
+          const w = stage.clientWidth || 640;
+          const h = stage.clientHeight || 380;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h, false);
+          renderFrame();
+        };
+
+        const renderFrame = () => {
+          const phi = THREE.MathUtils.degToRad(90 - state.pitch);
+          const theta = THREE.MathUtils.degToRad(state.yaw);
+          camera.lookAt(
+            Math.sin(phi) * Math.cos(theta),
+            Math.cos(phi),
+            Math.sin(phi) * Math.sin(theta),
+          );
+          camera.fov = state.fov;
+          camera.updateProjectionMatrix();
+          renderer.render(scene, camera);
+
+          const normYaw = ((Math.round(state.yaw) % 360) + 360) % 360;
+          const pitchVal = Math.round(state.pitch);
+          const pitchFmt = pitchVal > 0 ? `+${pitchVal}°` : pitchVal < 0 ? `−${Math.abs(pitchVal)}°` : '0°';
+          if (compass) compass.textContent = `Azimut ${normYaw}° · Elevación ${pitchFmt}`;
+          if (fovChip) fovChip.textContent = `FOV ${Math.round(state.fov)}°`;
+        };
+
+        const step = () => {
+          rafId = 0;
+          const ease = reducedMotion ? 1 : 0.14;
+          state.yaw += (state.targetYaw - state.yaw) * ease;
+          state.pitch += (state.targetPitch - state.pitch) * ease;
+          state.fov += (state.targetFov - state.fov) * ease;
+          renderFrame();
+          if (
+            Math.abs(state.targetYaw - state.yaw) > 0.08 ||
+            Math.abs(state.targetPitch - state.pitch) > 0.08 ||
+            Math.abs(state.targetFov - state.fov) > 0.08
+          ) {
+            rafId = requestAnimationFrame(step);
+          }
+        };
+
+        const requestRender = () => {
+          if (!rafId) rafId = requestAnimationFrame(step);
+        };
+
+        loader.load(texUrl, (tex) => {
+          tex.colorSpace = THREE.SRGBColorSpace;
+          mat.map = tex;
+          mat.color.setHex(0xffffff);
+          mat.needsUpdate = true;
+          if (fallback) fallback.hidden = true;
+          resize();
+        });
+
+        stage.addEventListener('pointerdown', (e) => {
+          state.dragging = true;
+          state.lastX = e.clientX;
+          state.lastY = e.clientY;
+          stage.classList.add('is-dragging');
+          stage.setPointerCapture(e.pointerId);
+        });
+        stage.addEventListener('pointermove', (e) => {
+          if (!state.dragging) return;
+          const dx = e.clientX - state.lastX;
+          const dy = e.clientY - state.lastY;
+          state.lastX = e.clientX;
+          state.lastY = e.clientY;
+          state.targetYaw -= dx * 0.24;
+          state.targetPitch = Math.max(-80, Math.min(80, state.targetPitch + dy * 0.22));
+          state.yaw = state.targetYaw;
+          state.pitch = state.targetPitch;
+          requestRender();
+        });
+        const stopDrag = () => {
+          state.dragging = false;
+          stage.classList.remove('is-dragging');
+        };
+        stage.addEventListener('pointerup', stopDrag);
+        stage.addEventListener('pointercancel', stopDrag);
+
+        stage.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft') state.targetYaw -= 12;
+          else if (e.key === 'ArrowRight') state.targetYaw += 12;
+          else if (e.key === 'ArrowUp') state.targetPitch = Math.min(80, state.targetPitch + 10);
+          else if (e.key === 'ArrowDown') state.targetPitch = Math.max(-80, state.targetPitch - 10);
+          else if (e.key === '+' || e.key === '=') state.targetFov = Math.max(38, state.targetFov - 6);
+          else if (e.key === '-') state.targetFov = Math.min(96, state.targetFov + 6);
+          else return;
+          e.preventDefault();
+          if (fovInput) {
+            fovInput.value = String(Math.round(state.targetFov));
+            syncSlider();
+          }
+          requestRender();
+        });
+
+        if (fovInput) {
+          fovInput.addEventListener('input', () => {
+            state.targetFov = Number(fovInput.value);
+            fovInput.setAttribute('aria-valuetext', `${fovInput.value} grados`);
+            syncSlider();
+            requestRender();
+          });
+        }
+
+        root.querySelectorAll<HTMLButtonElement>('[data-pano-spot]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const spot = SPOTS[btn.dataset.panoSpot || 'nave'];
+            if (!spot) return;
+            state.targetYaw = spot.yaw;
+            state.targetPitch = spot.pitch;
+            state.targetFov = spot.fov;
+            if (fovInput) {
+              fovInput.value = String(spot.fov);
+              fovInput.setAttribute('aria-valuetext', `${spot.fov} grados`);
+              syncSlider();
+            }
+            root.querySelectorAll<HTMLButtonElement>('[data-pano-spot]').forEach((b) => {
+              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            });
+            if (info) {
+              info.replaceChildren();
+              const strong = document.createElement('strong');
+              strong.textContent = `Hotspot — ${spot.title}: `;
+              info.append(strong, document.createTextNode(spot.desc));
+            }
+            requestRender();
+          });
+        });
+
+        const ro = new ResizeObserver(resize);
+        ro.observe(stage);
+        resize();
+      };
+
+      // Inicializar WebGL solo al entrar cerca del viewport (ahorro de GPU y ancho de banda)
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              io.disconnect();
+              mountWebGL();
+            }
+          },
+          { rootMargin: '240px 0px' },
+        );
+        io.observe(root);
+      } else {
+        mountWebGL();
+      }
+    });
+  }
+
+  initPanoramaLabs();
+  document.addEventListener('astro:page-load', initPanoramaLabs);
+</script>
+
+<style>
+  .pano-lab {
+    --pn-surface: #F8FAFC;
+    --pn-card: #FFFFFF;
+    --pn-border: rgba(15, 23, 42, 0.14);
+    --pn-accent: #00643A;
+    --pn-accent-strong: #004D2C;
+    --pn-accent-soft: rgba(0, 100, 58, 0.1);
+    --pn-text: #1E293B;
+    --pn-muted: #475569;
+    --pn-track: #CBD5E1;
+    margin: 1.5rem 0;
+    padding: clamp(0.85rem, 2vw, 1.2rem);
+    border-radius: 14px;
+    background: var(--pn-surface);
+    border: 1px solid var(--pn-border);
+    color: var(--pn-text);
+  }
+
+  :global(:root[data-theme='dark']) .pano-lab {
+    --pn-surface: rgba(10, 28, 19, 0.62);
+    --pn-card: rgba(7, 21, 14, 0.88);
+    --pn-border: rgba(212, 175, 55, 0.24);
+    --pn-accent: #D4AF37;
+    --pn-accent-strong: #F4E8C1;
+    --pn-accent-soft: rgba(212, 175, 55, 0.14);
+    --pn-text: #F1F5F9;
+    --pn-muted: #B2C5BC;
+    --pn-track: rgba(212, 175, 55, 0.26);
+  }
+
+  .pano-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.7rem 1rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .pano-title {
+    margin: 0 0 0.2rem 0 !important;
+    font-size: 1.02rem !important;
+    color: var(--pn-accent-strong) !important;
+    border: 0 !important;
+    padding: 0 !important;
+  }
+
+  .pano-lead {
+    margin: 0 !important;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--pn-muted);
+  }
+
+  .pano-toolbar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.24rem;
+    border-radius: 10px;
+    background: var(--pn-card);
+    border: 1px solid var(--pn-border);
+  }
+
+  .pano-btn {
+    min-inline-size: 2rem;
+    min-block-size: 2rem;
+    padding: 0.26rem 0.62rem;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--pn-text);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  .pano-btn[aria-pressed='true'] {
+    background: var(--pn-accent);
+    color: #FFFFFF;
+    border-color: var(--pn-accent);
+  }
+
+  :global(:root[data-theme='dark']) .pano-btn[aria-pressed='true'] {
+    color: #06170E;
+  }
+
+  .pano-btn:focus-visible,
+  .pano-stage:focus-visible,
+  .pano-range:focus-visible {
+    outline: 2.5px solid var(--pn-accent);
+    outline-offset: 2px;
+  }
+
+  .pano-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 260px;
+    max-height: 460px;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid var(--pn-border);
+    background: #08120D;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .pano-stage.is-dragging {
+    cursor: grabbing;
+  }
+
+  .pano-canvas,
+  .pano-fallback {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    object-fit: cover;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+
+  .pano-hud-top {
+    position: absolute;
+    top: 0.55rem;
+    inset-inline: 0.55rem;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    pointer-events: none;
+  }
+
+  .pano-chip {
+    padding: 0.22rem 0.56rem;
+    border-radius: 6px;
+    font-family: var(--sl-font-mono);
+    font-size: 0.73rem;
+    font-weight: 700;
+    background: rgba(6, 20, 13, 0.84);
+    color: #F4E8C1;
+    border: 1px solid rgba(244, 232, 193, 0.34);
+  }
+
+  .pano-hotspot-card {
+    position: absolute;
+    inset-inline: 0.65rem;
+    bottom: 0.6rem;
+    z-index: 2;
+    padding: 0.52rem 0.75rem;
+    border-radius: 8px;
+    background: rgba(6, 20, 13, 0.86);
+    color: #F1F5F9;
+    border: 1px solid rgba(244, 232, 193, 0.3);
+    font-size: 0.78rem;
+    line-height: 1.42;
+    pointer-events: none;
+  }
+
+  .pano-hotspot-card strong {
+    color: #F4E8C1;
+  }
+
+  .pano-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem 1.2rem;
+    margin-top: 0.7rem;
+  }
+
+  .pano-fov-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex: 1 1 240px;
+    max-width: 380px;
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--pn-accent-strong);
+  }
+
+  .pano-range {
+    --slider-track-size: 0.42rem;
+    --slider-thumb-size: 1.15rem;
+    --slider-track-color: var(--pn-track);
+    --slider-fill-color: var(--pn-accent);
+    --slider-direction: to right;
+    --attr-min: 38;
+    --attr-max: 96;
+    --control-value: 72;
+    --slider-progress: calc(progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%);
+    appearance: none;
+    flex: 1;
+    block-size: 2.25rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  @supports not (opacity: progress(1, 0, 100)) {
+    .pano-range {
+      --slider-progress: calc((var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%);
+    }
+  }
+
+  .pano-range::-webkit-slider-runnable-track {
+    block-size: var(--slider-track-size);
+    border-radius: 999px;
+    background: linear-gradient(var(--slider-direction), var(--slider-fill-color) var(--slider-progress), var(--slider-track-color) var(--slider-progress));
+  }
+
+  .pano-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    inline-size: var(--slider-thumb-size);
+    block-size: var(--slider-thumb-size);
+    margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+    border-radius: 50%;
+    border: 2px solid #FFFFFF;
+    background: var(--slider-fill-color);
+  }
+
+  .pano-range::-moz-range-track {
+    block-size: var(--slider-track-size);
+    border-radius: 999px;
+    background: var(--slider-track-color);
+  }
+
+  .pano-range::-moz-range-progress {
+    block-size: var(--slider-track-size);
+    border-radius: 999px;
+    background: var(--slider-fill-color);
+  }
+
+  .pano-range::-moz-range-thumb {
+    inline-size: var(--slider-thumb-size);
+    block-size: var(--slider-thumb-size);
+    border-radius: 50%;
+    border: 2px solid #FFFFFF;
+    background: var(--slider-fill-color);
+  }
+
+  .pano-credit {
+    margin: 0 !important;
+    font-size: 0.74rem;
+    color: var(--pn-muted);
+  }
+
+  @media (pointer: coarse) {
+    .pano-btn {
+      min-block-size: 2.4rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .pano-lab,
+    .pano-toolbar,
+    .pano-btn,
+    .pano-stage {
+      border: 1px solid CanvasText;
+    }
+    .pano-btn[aria-pressed='true'] {
+      background: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+    }
+  }
+</style>
