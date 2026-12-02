@@ -1,0 +1,94 @@
+---
+import manifest from '../../data/audio-lab-manifest.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const audioBase = `${base}/audios/u1/`;
+---
+
+<section class="audio-lab-section" aria-labelledby="audio-lab-heading" data-audio-lab>
+  <h3 id="audio-lab-heading">Comparativa auditiva real: Nyquist, cuantificación y códecs</h3>
+  <p class="audio-lab-intro">
+    Escucha el mismo fragmento de piano acústico de <strong>{manifest.durationSec} segundos</strong> procesado en cuatro configuraciones reales (al iniciar una pista, las demás se pausan automáticamente para facilitar la comparación A/B):
+  </p>
+
+  <div class="audio-lab-grid">
+    {manifest.samples.map((s) => (
+      <figure class="audio-sample-card">
+        <figcaption id={`audio-title-${s.id}`}>{s.title}</figcaption>
+        <div class="audio-sample-meta">
+          <span class="audio-sample-chip">{s.kb} KB</span>
+          <span class="audio-sample-chip">{s.rate}</span>
+          <span class="audio-sample-chip">{s.bits}</span>
+        </div>
+        <audio
+          controls
+          {...({ loading: 'lazy' } as any)}
+          preload="metadata"
+          aria-labelledby={`audio-title-${s.id}`}
+          aria-details={`audio-desc-${s.id}`}
+        >
+          <source src={`${audioBase}${s.file}`} type={s.mime} />
+          Tu navegador no soporta la reproducción integrada de este formato.
+        </audio>
+        <details id={`audio-desc-${s.id}`}>
+          <summary>Análisis técnico de esta muestra</summary>
+          <p>{s.note}</p>
+        </details>
+      </figure>
+    ))}
+  </div>
+
+  <p class="topic-figure__credit">{manifest.credit}</p>
+</section>
+
+<script>
+  function initAudioLabs() {
+    document.querySelectorAll<HTMLElement>('[data-audio-lab]').forEach((lab) => {
+      if (lab.dataset.ready === 'true') return;
+      lab.dataset.ready = 'true';
+      const players = Array.from(lab.querySelectorAll<HTMLAudioElement>('audio'));
+      players.forEach((p) => {
+        p.addEventListener('play', () => {
+          players.forEach((other) => {
+            if (other !== p && !other.paused) other.pause();
+          });
+        });
+      });
+    });
+
+    // Fallback progresivo con IntersectionObserver para navegadores sin audio/video loading="lazy" nativo
+    if (!Object.hasOwn(HTMLMediaElement.prototype, 'loading')) {
+      const lazyMedia = document.querySelectorAll<HTMLMediaElement>(
+        'video[loading="lazy"], audio[loading="lazy"][controls]',
+      );
+      if (lazyMedia.length > 0 && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries, obs) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              const media = entry.target as HTMLMediaElement;
+              if (media.dataset.deferredPreload) {
+                media.preload = media.dataset.deferredPreload as '' | 'none' | 'metadata' | 'auto';
+                delete media.dataset.deferredPreload;
+              }
+              obs.unobserve(media);
+            }
+          },
+          { rootMargin: '220px 0px' },
+        );
+        lazyMedia.forEach((m) => {
+          if (m.dataset.lazyObserved === 'true') return;
+          m.dataset.lazyObserved = 'true';
+          if (m.preload && m.preload !== 'none') {
+            m.dataset.deferredPreload = m.preload;
+            m.preload = 'none';
+          }
+          io.observe(m);
+        });
+      }
+    }
+  }
+
+  initAudioLabs();
+  document.addEventListener('astro:page-load', initAudioLabs);
+</script>

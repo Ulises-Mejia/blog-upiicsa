@@ -1,0 +1,123 @@
+---
+title: "Procesamiento Digital de Audio"
+description: "Fundamentos del procesamiento digital de audio: propiedades físicas del sonido, Teorema de Nyquist-Shannon, tabla de tasas de muestreo, comparativa auditiva real y análisis FFT."
+---
+import AudioSampleLab from '../../../../components/labs/AudioSampleLab.astro';
+
+## Introducción
+
+Cuando hablas frente al micrófono de tu computadora en una reunión virtual, tus cuerdas vocales generan variaciones continuas de presión en el aire que viajan como ondas acústicas. Para que tu voz viaje por internet, se limpie del ruido del ventilador de tu cuarto y se escuche con nitidez al otro lado del mundo, el convertidor de audio debe medir esa onda miles de veces por segundo y transformarla en una secuencia de números binarios. El **procesamiento digital de audio (`DSP`)** estudia las leyes físicas y matemáticas que gobiernan la captura, representación, filtrado, compresión y síntesis del sonido en los sistemas informáticos (Stanković et al., 2016; Ojeda Linares, 2012).
+
+## Propiedades Físicas del Sonido y Conversión Analógico-Digital (Teorema de Nyquist)
+
+El sonido es una onda mecánica longitudinal caracterizada por tres parámetros físicos: **Frecuencia** (número de ciclos por segundo medido en Hercios, **`Hz`**, que determina el tono grave o agudo; el espectro audible humano típico abarca de **`20 Hz` a `20,000 Hz`**), **Amplitud** (magnitud de la presión sonora medida logarítmicamente en decibelios, **`dB`**, asociada a la intensidad o volumen) y **Timbre o Espectro Armónico** (combinación de la frecuencia fundamental y sus armónicos que distingue un violín de un piano ejecutando la misma nota) (Ojeda Linares, 2012).
+
+La conversión de la señal eléctrica analógica del micrófono a datos binarios mediante un convertidor Analógico-Digital (`ADC`) en **Modulación por Impulsos Codificados (`PCM`)** obedece dos leyes matemáticas exactas (Shannon, 1949; Stanković et al., 2016):
+
+* **Frecuencia de Muestreo (*Sampling Rate*) y Teorema de Nyquist-Shannon:** Para reconstruir sin pérdida una señal limitada en banda cuya frecuencia máxima es *f*<sub>máx</sub>, la frecuencia de muestreo *f*<sub>s</sub> debe cumplir estrictamente *f*<sub>s</sub> ≥ 2 · *f*<sub>máx</sub>. Como el oído humano percibe hasta `20 kHz`, el estándar de calidad CD muestrea a **`44,100 Hz` (`44.1 kHz`)** y el estándar de video profesional a **`48,000 Hz` (`48 kHz`)**, dejando margen para el filtro anti-aliasing. Si se muestrea por debajo del límite de Nyquist sin filtrar, las frecuencias altas se pliegan generando tonos espurios conocidos como ***aliasing* auditivo**.
+* **Profundidad de Bits (*Bit Depth*) y Rango Dinámico:** Define cuántos bits cuantifican la amplitud de cada muestra. Cada bit adicional aporta aproximadamente **`6.02 dB`** de relación señal-ruido (`SNR ≈ 6.02 · N + 1.76 dB`): un audio de **`16 bits`** (`65,536` niveles) alcanza **`~98 dB`** de rango dinámico, mientras que **`24 bits`** (`16.7 millones` de niveles) supera **`144 dB`**, eliminando prácticamente el ruido de cuantificación y ofreciendo amplio margen (*headroom*) contra el recorte (*clipping*) digital.
+* **Cálculo exacto de la tasa de bits sin comprimir (`PCM`):** `Bitrate = f_s × Profundidad de bits × Canales`. Por ejemplo, un CD estéreo (`44,100 Hz × 16 bits × 2 canales`) requiere exactamente **`1,411,200 bps` (`1,411.2 kbps`)**, es decir, cerca de **`10.58 MB` por minuto**.
+
+<div tabindex="0" role="region" aria-labelledby="tbl-u1-2-4" class="table-wrapper">
+  <table>
+    <caption id="tbl-u1-2-4">Tabla 1.9. Estándares de muestreo, cuantificación y tasa de bits en sistemas de audio digital.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Perfil de audio</th>
+        <th scope="col">Frecuencia (<em>f</em><sub>s</sub>)</th>
+        <th scope="col">Ancho de banda útil</th>
+        <th scope="col">Profundidad / Canales</th>
+        <th scope="col">Bitrate PCM crudo</th>
+        <th scope="col">Aplicación típica</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Telefonía clásica</th>
+        <td>8,000 Hz</td>
+        <td>Hasta 4 kHz (voz)</td>
+        <td>8 bits · Mono</td>
+        <td>64 kbps</td>
+        <td>Centrales telefónicas heredadas y voz mínima</td>
+      </tr>
+      <tr>
+        <th scope="row">Voz banda ancha (VoIP)</th>
+        <td>16,000 Hz</td>
+        <td>Hasta 8 kHz</td>
+        <td>16 bits · Mono</td>
+        <td>256 kbps (comprimido ~24 kbps en Opus)</td>
+        <td>Videollamadas, reconocimiento de voz (ASR)</td>
+      </tr>
+      <tr>
+        <th scope="row">Calidad CD (Red Book)</th>
+        <td>44,100 Hz</td>
+        <td>20 Hz – 22.05 kHz</td>
+        <td>16 bits · Estéreo</td>
+        <td>1,411.2 kbps</td>
+        <td>Distribución musical estándar y pódcast</td>
+      </tr>
+      <tr>
+        <th scope="row">Cine, TV y Video Web</th>
+        <td>48,000 Hz</td>
+        <td>20 Hz – 24 kHz</td>
+        <td>24 bits · Estéreo / 5.1</td>
+        <td>2,304 kbps (estéreo)</td>
+        <td>Producción audiovisual, streaming, DAW y WebRTC</td>
+      </tr>
+      <tr>
+        <th scope="row">Estudio alta resolución</th>
+        <td>96,000 Hz</td>
+        <td>Hasta 48 kHz</td>
+        <td>24 bits · Multipista</td>
+        <td>4,608 kbps (estéreo)</td>
+        <td>Grabación de efectos <em>Foley</em> para estirar tiempo y masterización</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<figure class="media-container topic-figure">
+  <picture>
+    <source type="image/avif" srcset="../../../images/temas/u1/1-2-4-consola-mezcla-audio-480.avif 480w, ../../../images/temas/u1/1-2-4-consola-mezcla-audio-960.avif 960w" sizes="(max-width: 640px) 100vw, 860px" />
+    <source type="image/webp" srcset="../../../images/temas/u1/1-2-4-consola-mezcla-audio-480.webp 480w, ../../../images/temas/u1/1-2-4-consola-mezcla-audio-960.webp 960w" sizes="(max-width: 640px) 100vw, 860px" />
+    <img src="../../../images/temas/u1/1-2-4-consola-mezcla-audio-960.webp" alt="Primer plano de una consola de mezcla de audio de estudio con atenuadores calibrados en decibelios, módulo de procesamiento digital DSP, perillas de ecualización paramétrica y vúmetro LED de nivel pico." width="960" height="639" loading="lazy" decoding="async" />
+  </picture>
+  <figcaption><strong>Figura 1.14.</strong> Consola de mezcla de estudio con atenuadores en decibelios (<code>dB</code>), bus de procesamiento digital (<code>DSP</code>), controles de ecualización y medidor de picos para evitar el recorte (<em>clipping</em>) de señal.<span class="topic-figure__credit">Fotografía: Shixart1985 / Wikimedia Commons (CC BY 2.0).</span></figcaption>
+</figure>
+
+## Laboratorio Auditivo: Efecto Real de Nyquist, Cuantificación y Códecs
+
+Escucha cómo las leyes matemáticas anteriores se manifiestan directamente en el oído humano. Las cuatro pistas provienen exactamente de la misma grabación acústica real de piano y evidencian el contraste entre preservación sin pérdida (`FLAC`), eficiencia psicoacústica moderna (`Opus 48 kbps`), compresión `MP3` agresiva y degradación por submuestreo a `8 kHz / 8 bits`:
+
+<AudioSampleLab />
+
+## Procesamiento en el Dominio del Tiempo y de la Frecuencia (FFT y Filtros)
+
+Mediante la **Transformada Rápida de Fourier (`FFT`)** y la **Transformada de Fourier de Tiempo Corto (`STFT`)**, una señal de audio se descompone de su representación temporal (amplitud vs. tiempo) a su representación tiempo-frecuencia o **espectrograma** (energía por banda de frecuencia a lo largo del tiempo) (Stanković et al., 2016). Esto habilita cuatro operaciones esenciales en la ingeniería multimedia:
+
+* **Ecualización paramétrica y filtrado:** Uso de filtros pasa-altas (*High-Pass*) para eliminar retumbo grave debajo de `80 Hz`, pasa-bajas (*Low-Pass*) y rechaza-banda (*Notch*) para suprimir zumbidos eléctricos de red (`60 Hz` en México y América).
+* **Compresión de rango dinámico y normalización de sonoridad (`LUFS`):** Reduce la brecha entre pasajes muy fuertes y muy suaves para sostener una locución inteligible, ajustando la sonoridad integrada según normas modernas de distribución (`-14 LUFS` en streaming web / `-16 LUFS` en pódcast, estándar `ITU-R BS.1770`).
+* **Sustracción espectral de ruido:** Aísla y atenúa la huella espectral del ruido estacionario de fondo (ventiladores o aire acondicionado).
+* **Espacialización 3D y audio binaural (`HRTF`):** Modela las diferencias interaurales de tiempo (`ITD`), nivel (`ILD`) y difracción del pabellón auricular (*Head-Related Transfer Functions*) en la `Web Audio API` y motores VR para localizar fuentes sonoras en `360°`.
+
+<figure class="media-container topic-figure">
+  <picture>
+    <source type="image/avif" srcset="../../../images/temas/u1/1-2-4-espectrograma-fft-480.avif 480w, ../../../images/temas/u1/1-2-4-espectrograma-fft-960.avif 960w" sizes="(max-width: 640px) 100vw, 860px" />
+    <source type="image/webp" srcset="../../../images/temas/u1/1-2-4-espectrograma-fft-480.webp 480w, ../../../images/temas/u1/1-2-4-espectrograma-fft-960.webp 960w" sizes="(max-width: 640px) 100vw, 860px" />
+    <img src="../../../images/temas/u1/1-2-4-espectrograma-fft-960.webp" alt="Captura real del analizador Sonic Visualiser mostrando un espectrograma tiempo-frecuencia (STFT/FFT) con el eje horizontal en tiempo, eje vertical en frecuencia y mapa de calor indicando la intensidad de los armónicos." width="960" height="496" loading="lazy" decoding="async" />
+  </picture>
+  <figcaption><strong>Figura 1.15.</strong> Espectrograma tiempo-frecuencia obtenido mediante <code>STFT / FFT</code> en <em>Sonic Visualiser</em>: las franjas brillantes horizontales revelan la frecuencia fundamental y los armónicos que definen el timbre de la señal.<span class="topic-figure__credit">Captura técnica: Sagenat2 / Wikimedia Commons (CC BY-SA 4.0).</span></figcaption>
+</figure>
+
+## Conclusiones
+
+> El procesamiento digital de audio fundamentado en el **Teorema de Nyquist-Shannon**, la cuantificación `PCM` y el análisis espectral de **Fourier (`FFT`)** permite capturar, limpiar, espacializar y comprimir señales sonoras con precisión matemática, garantizando experiencias auditivas nítidas y eficientes en cualquier plataforma.
+
+## Fuentes Documentales
+
+* IETF. (2012). *RFC 6716 — Definition of the Opus Audio Codec*. Internet Engineering Task Force.  
+* ITU-R BS.1770-5. (2023). *Algorithms to measure audio programme loudness and true-peak audio level*. International Telecommunication Union.  
+* Ojeda Linares, N. D. (2012). *Introducción a la multimedia* (Unidad 4: Sonido y Video Digital). Red Tercer Milenio.  
+* Shannon, C. E. (1949). Communication in the presence of noise. *Proceedings of the IRE*, 37(1), 10-21.  
+* Stanković, S., Orović, I., & Sejdić, E. (2016). *Multimedia Signals and Systems: Basic and Advanced Algorithms for Signal Processing*. Springer.  
+* World Wide Web Consortium (W3C). (2021). *Web Audio API — W3C Recommendation*. https://www.w3.org/TR/webaudio/

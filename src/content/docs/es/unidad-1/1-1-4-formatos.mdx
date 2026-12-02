@@ -1,0 +1,185 @@
+---
+title: "Formatos de Imagen, Audio, Video y Texto"
+description: "Teoría de compresión lossless y lossy, laboratorio interactivo en vivo con zoom para comparar formatos de imagen, anatomía de contenedores vs. códecs y matrices técnicas."
+---
+import ImageFormatLab from '../../../../components/labs/ImageFormatLab.astro';
+
+## Introducción
+
+Imagina que tomas una fotografía con una cámara de 24 megapíxeles o grabas un minuto de video `4K UHD` (`3840 × 2160`) a 60 cuadros por segundo con muestreo de color `4:2:2` de 8 bits (2 bytes por píxel). Sin ningún tipo de compresión matemática, ese solo minuto de video crudo exigiría `3840 × 2160 × 2 × 60 × 60 ≈ 59.7 GB` (y cerca de `30 GB` incluso a `30 FPS`), volviendo inviable transmitirlo por internet en tiempo real. Los **formatos de archivo y códecs multimedia** son las estructuras de datos y algoritmos matemáticos que organizan, empaquetan y comprimen la información digital, decidiendo qué bits son indispensables para nuestros sentidos y cuáles pueden descartarse o compactarse sin degradación perceptible (González & Woods, 2017; Stanković et al., 2016).
+
+## Teoría de la Compresión: Sin Pérdida (Lossless) vs. Con Pérdida (Lossy)
+
+Como demuestran González y Woods (2017, Cap. 8) y Stanković et al. (2016), los datos multimedia sin procesar contienen tres tipos de redundancia aprovechables algorítmicamente: **redundancia de codificación** (símbolos muy frecuentes representados con el mismo número de bits que símbolos poco frecuentes), **redundancia espacial y temporal** (píxeles vecinos casi idénticos o fondos estáticos repetidos entre fotogramas consecutivos) y **redundancia psicovisual o psicoacústica** (componentes de alta frecuencia o tonos enmascarados que el ojo o el oído humano no distinguen):
+
+* **Compresión Sin Pérdida (*Lossless*):** Elimina únicamente redundancia estadística y espacial mediante algoritmos como *Run-Length Encoding (RLE)*, diccionarios *LZ77 / LZW* y codificación de entropía de *Huffman* o *Aritmética* (por ejemplo, **DEFLATE** en `PNG`, **LZ77 + código prefijo** en `WebP Lossless` o **predicción lineal + Rice** en `FLAC`). Al descomprimir el archivo se recupera bit a bit exactamente la matriz original. Es indispensable para código fuente, texto, diagramas técnicos, capturas de interfaz e imagenología médica.
+* **Compresión Con Pérdida (*Lossy*):** Transforma la señal del dominio espacial o temporal al dominio de la frecuencia mediante transformadas ortogonales —como la **Transformada Discreta del Coseno (`DCT`)** en `JPEG`/`H.264`, transformadas en bloque de tamaño variable en `AV1`/`AVIF` o la **Transformada Discreta del Coseno Modificada (`MDCT`)** en `MP3`/`AAC` (Stanković et al., 2016)— y cuantifica los coeficientes de alta frecuencia o enmascarados psicoacústicamente, logrando relaciones de compresión de **10:1 a 100:1** a cambio de una pérdida irreversible controlada.
+
+<figure class="media-container topic-figure">
+  <picture>
+    <source type="image/avif" srcset="../../../images/temas/u1/1-1-4-compresion-jpeg-480.avif 480w, ../../../images/temas/u1/1-1-4-compresion-jpeg-960.avif 960w" sizes="(max-width: 640px) 100vw, 860px" />
+    <source type="image/webp" srcset="../../../images/temas/u1/1-1-4-compresion-jpeg-480.webp 480w, ../../../images/temas/u1/1-1-4-compresion-jpeg-960.webp 960w" sizes="(max-width: 640px) 100vw, 860px" />
+    <img src="../../../images/temas/u1/1-1-4-compresion-jpeg-960.webp" alt="Comparación fotográfica lado a lado de un ave verde sobre una rama: a la izquierda imagen de alta fidelidad con detalles finos en plumaje y corteza; a la derecha compresión con pérdida JPEG agresiva evidenciando artefactos en bloques DCT de 8 por 8 píxeles y degradación de bordes." width="960" height="720" loading="lazy" decoding="async" />
+  </picture>
+  <figcaption><strong>Figura 1.7.</strong> Efecto visual de la cuantificación con pérdida (<em>Lossy</em>) por Transformada Discreta del Coseno (<code>DCT</code>): alta fidelidad original a la izquierda frente a artefactos de bloque y pérdida de detalle fino en compresión <code>JPEG</code> agresiva a la derecha.<span class="topic-figure__credit">Fotografía y comparativa: JJ Harrison e Ibrahim.ID / Wikimedia Commons (CC BY-SA 3.0).</span></figcaption>
+</figure>
+
+## Laboratorio Interactivo: Comparación en Vivo de Formatos de Imagen con Zoom
+
+Para observar directamente cómo responde cada formato real ante bordes finos, degradados suaves, paletas indexadas y tipografía vectorial, utiliza el siguiente laboratorio. Todos los archivos comparados fueron codificados desde la misma imagen fuente de `960 × 640` píxeles (sin simulaciones artificiales) y reportan su peso real exacto en disco:
+
+<ImageFormatLab />
+
+:::tip[Guía de observación rápida en el laboratorio]
+1. **Fotografía real (`PNG` vs. `JPEG Agresivo Q22` a `8×`):** Pulsa **Bordes y degradado 8×** y desliza la cortina sobre la herrería y el muro amarillo para detectar los macrobloques cuadrados `8 × 8` de la `DCT` y la pérdida de nitidez cromática del submuestreo `4:2:0`.
+2. **Eficiencia moderna (`AVIF Q45` vs. `JPEG Q22`):** Selecciona `AVIF (Q45)` en Formato A y `JPEG Agresivo (Q22)` en Formato B: observarás que **AVIF pesa menos bytes** (`36.6 KB` frente a `42.9 KB`) y aun así preserva bordes y degradados mucho más limpios.
+3. **Paleta indexada (`PNG` vs. `GIF 256 colores`):** Amplía a `6×` sobre los degradados cálidos del vitral para ver el tramado de puntos (*dithering*) que `GIF` utiliza para compensar su límite de 256 colores.
+4. **Vectorial vs. Mapa de bits:** Cambia a la escena **Vector (SVG) vs. Raster**, enfoca **Cúpula / Tipografía 5×** y compara `SVG (5 KB)` contra `PNG Raster` (escalonamiento de píxeles o *aliasing*) y `JPEG Q28` (halos o *mosquito noise* alrededor de letras y líneas diagonales).
+:::
+
+## Anatomía de los Formatos de Imagen, Audio, Video (Contenedor vs. Códec) y Texto
+
+### Formatos de Imagen Digital
+
+<div tabindex="0" role="region" aria-labelledby="tbl-u1-1-4-img" class="table-wrapper">
+  <table>
+    <caption id="tbl-u1-1-4-img">Tabla 1.4. Comparativa técnica de los principales formatos de imagen en sistemas multimedia y web.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Formato</th>
+        <th scope="col">Tipo y algoritmo</th>
+        <th scope="col">Color / Profundidad</th>
+        <th scope="col">Transparencia (Alfa)</th>
+        <th scope="col">Animación</th>
+        <th scope="col">Estándar y uso recomendado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><code>JPEG</code></th>
+        <td>Raster con pérdida (<code>DCT 8×8</code> + Huffman)</td>
+        <td>24 bits (8 bits/canal, <code>YCbCr</code>)</td>
+        <td>No</td>
+        <td>No</td>
+        <td>ISO/IEC 10918-1 — Fotografía universal y compatibilidad heredada</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>PNG</code></th>
+        <td>Raster sin pérdida (<code>DEFLATE</code>)</td>
+        <td>8, 24 o 48 bits + Alfa 8/16 bits</td>
+        <td>Sí (gradual)</td>
+        <td>Solo vía <code>APNG</code></td>
+        <td>ISO/IEC 15948 — Capturas de interfaz, gráficos nítidos y archivo maestro</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>GIF</code></th>
+        <td>Raster sin pérdida indexado (<code>LZW</code>)</td>
+        <td>Máximo 256 colores (8 bits)</td>
+        <td>Binaria (1 bit)</td>
+        <td>Sí</td>
+        <td>CompuServe 89a — Legado; superado en peso y color por <code>WebP</code>/<code>AVIF</code>/<code>MP4</code></td>
+      </tr>
+      <tr>
+        <th scope="row"><code>WebP</code></th>
+        <td>Raster híbrido (<code>VP8</code> con/sin pérdida)</td>
+        <td>24 bits + Alfa 8 bits</td>
+        <td>Sí (gradual)</td>
+        <td>Sí</td>
+        <td>RFC 9649 — Estándar web masivo; 25–35 % más ligero que <code>JPEG/PNG</code></td>
+      </tr>
+      <tr>
+        <th scope="row"><code>AVIF</code></th>
+        <td>Raster híbrido (<code>AV1</code> intra-frame)</td>
+        <td>8, 10 o 12 bits (soporta <code>HDR</code> y gama amplia)</td>
+        <td>Sí (gradual)</td>
+        <td>Sí (secuencias)</td>
+        <td>AOM / ISO/IEC 23000-22 — Máxima compresión web moderna (~40–50 % menor que JPEG)</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>SVG</code></th>
+        <td>Vectorial basado en <code>XML</code></td>
+        <td>RGB / CSS / Gradientes</td>
+        <td>Sí (nativa)</td>
+        <td>Sí (<code>CSS</code>/<code>SMIL</code>/<code>JS</code>)</td>
+        <td>W3C SVG — Logotipos, iconos, diagramas técnicos y mapas escalables sin pérdida</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### Formatos de Audio, Video (Contenedor vs. Códec) y Texto
+
+En ingeniería multimedia es indispensable distinguir dos niveles independientes en audio y video: el **contenedor** (la estructura de empaquetado que agrupa pistas de video, audio multicanal, subtítulos y metadatos, como `.mp4`, `.webm`, `.mkv` o `.mov`) y el **códec** (el algoritmo matemático que comprime y descomprime los flujos binarios). Por su parte, los **formatos de texto y documentos** abarcan desde texto plano (`TXT` en `UTF-8`) y lenguajes estructurados de intercambio (`HTML`, `XML`, `JSON`, `Markdown`) hasta formatos de paginación fija (`PDF/A` ISO 19005) o paquetes ofimáticos (`DOCX` basado en OpenXML).
+
+<div tabindex="0" role="region" aria-labelledby="tbl-u1-1-4-av" class="table-wrapper">
+  <table>
+    <caption id="tbl-u1-1-4-av">Tabla 1.5. Mapa técnico de formatos de audio y arquitectura contenedor-códec en video digital.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Categoría</th>
+        <th scope="col">Formato / Códec</th>
+        <th scope="col">Compresión</th>
+        <th scope="col">Contenedores habituales</th>
+        <th scope="col">Aplicación principal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Audio sin comprimir</th>
+        <td><code>PCM</code> lineal</td>
+        <td>Ninguna (~1,411 kbps en CD estéreo)</td>
+        <td><code>.wav</code>, <code>.aiff</code></td>
+        <td>Grabación de estudio, edición no destructiva y archivo maestro</td>
+      </tr>
+      <tr>
+        <th scope="row">Audio lossless</th>
+        <td><code>FLAC</code>, <code>ALAC</code></td>
+        <td>Sin pérdida (~40–50 % ahorro)</td>
+        <td><code>.flac</code>, <code>.m4a</code>, <code>.mkv</code></td>
+        <td>Preservación documental y distribución audiófila sin merma</td>
+      </tr>
+      <tr>
+        <th scope="row">Audio lossy moderno</th>
+        <td><code>Opus</code>, <code>AAC</code>, <code>MP3</code></td>
+        <td>Psicoacústica (48–320 kbps)</td>
+        <td><code>.ogg</code>, <code>.webm</code>, <code>.m4a</code>, <code>.mp3</code></td>
+        <td>Streaming web, telefonía <code>WebRTC</code> (<code>Opus</code>) y pódcast</td>
+      </tr>
+      <tr>
+        <th scope="row">Audio simbólico</th>
+        <td><code>MIDI 1.0 / 2.0</code></td>
+        <td>Eventos de nota/intensidad (sin onda)</td>
+        <td><code>.mid</code></td>
+        <td>Composición electrónica, sintetizadores y secuenciación ligera</td>
+      </tr>
+      <tr>
+        <th scope="row">Video estándar universal</th>
+        <td><code>H.264 / AVC</code></td>
+        <td>Inter-cuadro (<code>I/P/B</code>) con pérdida</td>
+        <td><code>.mp4</code>, <code>.mov</code>, <code>.mkv</code></td>
+        <td>Máxima compatibilidad en hardware y navegadores heredados</td>
+      </tr>
+      <tr>
+        <th scope="row">Video alta eficiencia</th>
+        <td><code>H.265 / HEVC</code>, <code>VP9</code>, <code>AV1</code></td>
+        <td>Bloques adaptativos y predicción avanzada</td>
+        <td><code>.mp4</code>, <code>.webm</code>, <code>.mkv</code></td>
+        <td>Streaming <code>4K/HDR</code>; <code>AV1</code> (AOM) es abierto y libre de regalías</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## Conclusiones
+
+> Seleccionar el formato contenedor y el códec adecuados exige equilibrar tres variables en tensión: **fidelidad perceptual** (evitando artefactos `DCT`, *banding* o *aliasing*), **peso de almacenamiento y ancho de banda**, y **costo computacional de decodificación** en el dispositivo cliente.
+
+## Fuentes Documentales
+
+* Alliance for Open Media (AOM). (2024). *AV1 Image File Format (AVIF) Specification v1.1.0*. https://aomediacodec.github.io/av1-avif/  
+* González, R. C., & Woods, R. E. (2017). *Digital Image Processing* (4th ed., Cap. 8: Image Compression). Pearson Education.  
+* ISO/IEC 10918-1. (1994). *Information technology — Digital compression and coding of continuous-tone still images (JPEG)*. International Organization for Standardization.  
+* ISO/IEC 15948. (2004). *Information technology — Computer graphics and image processing — Portable Network Graphics (PNG)*. International Organization for Standardization.  
+* Marschner, S., & Shirley, P. (2016). *Fundamentals of Computer Graphics* (4th ed.). CRC Press.  
+* Ojeda Linares, N. D. (2012). *Introducción a la multimedia* (Unidades 3 y 4). Red Tercer Milenio.  
+* Stanković, S., Orović, I., & Sejdić, E. (2016). *Multimedia Signals and Systems*. Springer.

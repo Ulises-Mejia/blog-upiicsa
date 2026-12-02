@@ -1,8 +1,8 @@
 # 📋 Registro de Pendientes y Seguimiento — `blog-upiicsa`
 
 > Documento vivo de seguimiento técnico y editorial de **UPII — Herramientas Multimedia (UPIICSA — IPN)**.  
-> **Última actualización:** 2026-11-26  
-> **Rama base:** `main` (commit de referencia: `22c5054`)  
+> **Última actualización:** 2026-12-01  
+> **Rama base:** `main` (commit de referencia: `e88a8b1`)  
 > **Relacionado:** Ver también `CONTEXTO_RV.md` para detalles históricos y decisiones específicas de la Sala RV.
 
 ---
@@ -20,7 +20,8 @@
 | **7. Enriquecimiento visual en temas** | 🖼️ Visual | 0 | 0 | 3 |
 | **8. Identidad visual `UPII` y mascota** | 🐍 Marca | 4 | 0 | 0 |
 | **9. Carrusel acumulativo RA/RV (Unidad III)** | 🎠 Inmersivo | 4 | 0 | 0 |
-| **Total** | — | **10** | **0** | **34** |
+| **10. Ampliación de contenido y laboratorios interactivos** | 📚 Editorial | 2 | 0 | 2 |
+| **Total** | — | **12** | **0** | **36** |
 
 **Leyenda de estados:** `[ ]` Pendiente · `[-]` En progreso · `[!]` Bloqueado / requiere decisión o hardware · `[x]` Completado
 
@@ -269,6 +270,28 @@ Al retomar este proyecto en una nueva sesión o al abrir este archivo, seguir es
 
 ---
 
+## 📚 Bloque 10 — Ampliación Integral de Contenido, Multimedia Real y Laboratorios Interactivos
+
+> **Alcance (Opción 4):** Profundización académica de los 32 temas con especificaciones técnicas actuales, tablas comparativas accesibles (`responsive-table`), casos reales y bibliografía verificada (W3C/ISO/Khronos/IEEE), ampliación a 2–3 fotografías/capturas reales por tema cuando aporte valor, integración de muestras reales de audio/video con licencia libre (`lazy-load-video-and-audio`) y laboratorios interactivos didácticos adaptados a modo claro y oscuro.
+
+- [x] **CONT-01 — Laboratorio interactivo de formatos de imagen con zoom en vivo (`1-1-4-formatos`)**
+  - **Ubicación:** `src/components/labs/ImageFormatLab.astro`, `src/data/format-lab-manifest.json`, `public/images/labs/formatos/`, `src/content/docs/es/unidad-1/1-1-4-formatos.mdx`
+  - **Resuelto:** Construido laboratorio interactivo en vivo con dos escenas reales: fotografía del Palacio de Bellas Artes CDMX (`960×640`, Diego Delso CC BY-SA 3.0) codificada realmente en 6 formatos (`PNG 1,397.6 KB`, `GIF 256 426.4 KB`, `JPEG Q92 293.1 KB`, `WebP Q75 76.6 KB`, `JPEG Q22 42.9 KB` y `AVIF Q45 36.6 KB`) y espécimen técnico **Vector (`SVG 5.0 KB`) vs. Raster 320 px (`PNG`/`WebP`/`JPEG Q28`)**. Incluye zoom interactivo `1×–8×` con modo `pixelated` para raster (manteniendo `SVG` vectorialmente nítido), paneo por arrastre/teclado, vista cortina deslizable o lado a lado, zonas rápidas de enfoque y comparador real de peso/ahorro en KB.
+
+- [x] **CONT-02 — Ampliación profunda, tablas, multimedia real y laboratorio de audio en Unidad I (13 temas)**
+  - **Ubicación:** `src/content/docs/es/unidad-1/*.{md,mdx}`, `src/components/labs/AudioSampleLab.astro`, `src/data/audio-lab-manifest.json`, `public/images/temas/u1/`, `public/audios/u1/`, `public/videos/u1/`, `src/styles/content.css`
+  - **Resuelto:** Enriquecidos los 13 temas de Unidad I con 14 tablas comparativas responsivas accesibles (`.table-wrapper` con container queries y encabezados pegajosos), 10 fotografías/capturas técnicas adicionales con licencia libre verificada (`23` `<picture>` AVIF+WebP totales en U-I), laboratorio auditivo real con 4 pistas del mismo fragmento de piano (`FLAC 44.1k/16b`, `Opus 48k`, `MP3 64k` y submuestreo `8 kHz/8-bit PCM`) en `1-2-4-audio.mdx`, 2 clips de video libre optimizados con `loading="lazy"` (`Muybridge` en `1-3-1` y `Big Buck Bunny` en `1-3-2`) y bibliografía ampliada con estándares W3C, ISO/IEC, IETF y Khronos.
+
+- [ ] **CONT-03 — Ampliación profunda, tablas y multimedia real en Unidad II (13 temas)**
+  - **Ubicación:** `src/content/docs/es/unidad-2/*.{md,mdx}`, `public/images/temas/u2/`, `public/videos/u2/`
+  - **Objetivo:** Profundizar los 13 temas de Unidad II (RV, RA, RM, recorridos 360°, motores Unity/Unreal/Godot, lenguajes web y gráfica) con tablas técnicas comparativas, casos reales, capturas/fotografías adicionales verificadas y demos/videos libres de referencia.
+
+- [ ] **CONT-04 — Ampliación profunda, tablas y multimedia real en Unidad III (6 temas)**
+  - **Ubicación:** `src/content/docs/es/unidad-3/*.{md,mdx}`, `public/images/temas/u3/`, `public/videos/u3/`
+  - **Objetivo:** Profundizar los 6 temas de Unidad III (edición NLE, herramientas, autoría, originalidad, registro INDAUTOR/licencias CC y planeación disruptiva) con matrices comparativas, documentación legal/técnica actualizada, capturas reales adicionales y ejemplos multimedia verificados.
+
+---
+
 ## ❓ Decisiones Abiertas por Confirmar
 
 - **Bloque 8 (`ID-01`..`ID-04`):** Antes de generar las primeras iteraciones de logotipo y sistema visual, definir:
@@ -342,4 +365,9 @@ Al retomar este proyecto en una nueva sesión o al abrir este archivo, seguir es
   - Auditoría completa de los 32 temas en `dist/`: 100 % `<picture>` AVIF+WebP con dimensiones verificadas vía `sharp`, `0` errores en `astro check`, `0` bloques `expressive-code`.
 - **Planificación de Bloque 8 (`ID-01`..`ID-04`):** registrado nuevo frente de trabajo para iterar el logotipo de **UPII** y diseñar una identidad visual integral en torno a la mascota institucional (**serpiente emplumada**), incluyendo exploración de propuestas, sistema de marca claro/oscuro, paquete de activos optimizados e integración en el sitio.
 - **Planificación de Bloque 9 (`U3X-01`..`U3X-04`):** registrado el carrusel acumulativo de **Unidad III** (`3.1`, `3.2` y `3.3`) activable desde el menú lateral ocultando las barras laterales, sumando progresivamente capas sin desactivar las previas (**`3.1` textura → `3.2` + audio → `3.3` + añadido RA/RV**) para conformar una experiencia inmersiva completa.
-- **Planificación de `UX-04` (barras superior e inferior) y reversión de prototipo (`a89290f`):** revertidos los cambios de estilo de cabecera y barra inferior al estado previo (`22c5054`) y registrada la tarea **`UX-04`** como pendiente en el Bloque 5 para diseñarla e implementarla en conjunto con la nueva identidad visual (`Bloque 8`).
+- **Planificación de `UX-04` (barras superior e inferior) y reversión de prototipo (`a89290f` → `e88a8b1`):** revertidos los cambios de estilo de cabecera y barra inferior al estado previo (`22c5054`) y registrada la tarea **`UX-04`** como pendiente en el Bloque 5 para diseñarla e implementarla en conjunto con la nueva identidad visual (`Bloque 8`).
+
+### 2026-12-01
+- **Bloque 10 (`CONT-01` y `CONT-02` — Unidad I ampliada + laboratorios interactivos de imagen y audio):**
+  - `CONT-01`: implementado `src/components/labs/ImageFormatLab.astro` e integrado en `src/content/docs/es/unidad-1/1-1-4-formatos.mdx` con comparativa en vivo (`1×–8×`, cortina deslizable / lado a lado, paneo, `pixelated` en raster y nitidez nativa en `SVG`) sobre 6 codificaciones reales del Palacio de Bellas Artes CDMX (`PNG`, `JPEG Q92/Q22`, `WebP Q75`, `AVIF Q45`, `GIF 256`) y espécimen `SVG` vs. raster.
+  - `CONT-02`: ampliados los 13 temas de Unidad I con 14 tablas comparativas responsivas accesibles, 10 nuevas fotografías/capturas verificadas (40 archivos AVIF/WebP en `public/images/temas/u1/`), laboratorio auditivo real `AudioSampleLab.astro` con 4 muestras de piano en `1-2-4-audio.mdx`, 2 clips de video libre con `loading="lazy"` (`Muybridge` en `1-3-1` y `Big Buck Bunny` en `1-3-2`) y referencias a estándares W3C, ISO/IEC, IETF y Khronos. Pendientes `CONT-03` (Unidad II) y `CONT-04` (Unidad III).

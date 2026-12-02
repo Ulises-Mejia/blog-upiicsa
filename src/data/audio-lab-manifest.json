@@ -1,0 +1,50 @@
+{
+  "durationSec": 8,
+  "credit": "Grabación real: Chopin — Preludio en La mayor, Op. 28 n.º 7 (interpretación de piano por eldüendesüarez) / Wikimedia Commons (CC BY-SA 4.0).",
+  "samples": [
+    {
+      "id": "flac",
+      "title": "FLAC Sin Pérdida (44.1 kHz / 16-bit)",
+      "file": "piano-lossless-44k16b.flac",
+      "mime": "audio/flac",
+      "rate": "44,100 Hz",
+      "bits": "16 bits (estéreo)",
+      "bytes": 390459,
+      "kb": 381.3,
+      "note": "Referencia bit a bit equivalente a calidad CD (ancho de banda completo hasta 22.05 kHz y 96 dB de rango dinámico)."
+    },
+    {
+      "id": "opus",
+      "title": "Opus Moderno (48 kbps)",
+      "file": "piano-opus-48k.ogg",
+      "mime": "audio/ogg; codecs=opus",
+      "rate": "48,000 Hz",
+      "bits": "Con pérdida (48 kbps)",
+      "bytes": 59729,
+      "kb": 58.3,
+      "note": "Estándar abierto IETF RFC 6716 (WebRTC/streaming): conserva gran parte del brillo armónico pesando una fracción mínima."
+    },
+    {
+      "id": "mp3",
+      "title": "MP3 Compresión Fuerte (64 kbps)",
+      "file": "piano-mp3-64k.mp3",
+      "mime": "audio/mpeg",
+      "rate": "44,100 Hz",
+      "bits": "Con pérdida (64 kbps)",
+      "bytes": 64617,
+      "kb": 63.1,
+      "note": "A baja tasa de bits la cuantificación psicoacústica MDCT recorta agudos y genera leves artefactos metálicos (pre-eco) en los ataques de piano."
+    },
+    {
+      "id": "nyquist",
+      "title": "Submuestreo y Cuantificación (8 kHz / 8-bit PCM)",
+      "file": "piano-nyquist-8k8b.wav",
+      "mime": "audio/wav",
+      "rate": "8,000 Hz",
+      "bits": "8 bits (mono)",
+      "bytes": 64078,
+      "kb": 62.6,
+      "note": "Por Nyquist (f_s / 2), ninguna frecuencia superior a 4 kHz sobrevive (sonido telefónico opaco) y 8 bits introducen piso audible de ruido de cuantificación (~48 dB SNR)."
+    }
+  ]
+}

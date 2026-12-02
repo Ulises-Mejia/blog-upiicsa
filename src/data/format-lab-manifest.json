@@ -1,0 +1,106 @@
+{
+  "photo": {
+    "width": 960,
+    "height": 640,
+    "credit": "Fotografía original: Diego Delso — Palacio de Bellas Artes, Ciudad de México / Wikimedia Commons (CC BY-SA 3.0).",
+    "variants": {
+      "png": {
+        "label": "PNG (Sin pérdida)",
+        "file": "bellas-artes.png",
+        "bytes": 1431154,
+        "kb": 1397.6,
+        "codec": "DEFLATE (Lossless)",
+        "subsampling": "RGB 24-bit",
+        "alpha": true
+      },
+      "jpg92": {
+        "label": "JPEG Alta (Q92)",
+        "file": "bellas-artes-q92.jpg",
+        "bytes": 300113,
+        "kb": 293.1,
+        "codec": "DCT 8×8 (Lossy)",
+        "subsampling": "4:4:4",
+        "alpha": false
+      },
+      "webp75": {
+        "label": "WebP (Q75)",
+        "file": "bellas-artes-q75.webp",
+        "bytes": 78406,
+        "kb": 76.6,
+        "codec": "VP8 (Lossy)",
+        "subsampling": "4:2:0",
+        "alpha": true
+      },
+      "avif45": {
+        "label": "AVIF (Q45)",
+        "file": "bellas-artes-q45.avif",
+        "bytes": 37436,
+        "kb": 36.6,
+        "codec": "AV1 (Lossy)",
+        "subsampling": "4:2:0",
+        "alpha": true
+      },
+      "gif256": {
+        "label": "GIF (256 colores)",
+        "file": "bellas-artes-256.gif",
+        "bytes": 436604,
+        "kb": 426.4,
+        "codec": "LZW indexado (8-bit)",
+        "subsampling": "Paleta 256 + dithering",
+        "alpha": true
+      },
+      "jpg22": {
+        "label": "JPEG Agresivo (Q22)",
+        "file": "bellas-artes-q22.jpg",
+        "bytes": 43969,
+        "kb": 42.9,
+        "codec": "DCT 8×8 fuerte",
+        "subsampling": "4:2:0",
+        "alpha": false
+      }
+    }
+  },
+  "vector": {
+    "width": 960,
+    "height": 640,
+    "credit": "Espécimen técnico UPII: geometría de curvas de Bézier, retícula óptica y tipografía renderizados en SVG vectorial vs. mapa de bits de 320 × 213 px.",
+    "variants": {
+      "svg": {
+        "label": "SVG (Vectorial)",
+        "file": "specimen-vector.svg",
+        "bytes": 5081,
+        "kb": 5,
+        "codec": "XML / Primitivas matemáticas",
+        "subsampling": "Resolución infinita",
+        "alpha": true
+      },
+      "png": {
+        "label": "PNG Raster (320 px)",
+        "file": "specimen-raster-png.png",
+        "bytes": 32608,
+        "kb": 31.8,
+        "codec": "DEFLATE (Mapa de bits)",
+        "subsampling": "RGB 24-bit fijo",
+        "alpha": true
+      },
+      "webp": {
+        "label": "WebP Raster (320 px)",
+        "file": "specimen-raster-webp.webp",
+        "bytes": 7124,
+        "kb": 7,
+        "codec": "VP8 (Mapa de bits)",
+        "subsampling": "4:2:0 fijo",
+        "alpha": true
+      },
+      "jpg28": {
+        "label": "JPEG Q28 (320 px)",
+        "file": "specimen-raster-jpg.jpg",
+        "bytes": 5647,
+        "kb": 5.5,
+        "codec": "DCT 8×8 + ruido mosquito",
+        "subsampling": "4:2:0 fijo",
+        "alpha": false
+      }
+    }
+  }
+}

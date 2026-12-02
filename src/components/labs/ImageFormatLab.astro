@@ -1,0 +1,1182 @@
+---
+import manifest from '../../data/format-lab-manifest.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const assetBase = `${base}/images/labs/formatos/`;
+
+const photoEntries = Object.entries(manifest.photo.variants);
+const manifestJson = JSON.stringify(manifest);
+---
+
+<section
+  class="ifl-lab"
+  data-ifl-root
+  data-asset-base={assetBase}
+  aria-labelledby="ifl-heading"
+>
+  <header class="ifl-header">
+    <div>
+      <h3 id="ifl-heading" class="ifl-title">Laboratorio interactivo: comparador de formatos con zoom en vivo</h3>
+      <p class="ifl-lead">
+        Inspecciona diferencias reales de compresión, bloques <code>DCT 8×8</code>, tramado de paleta y nitidez vectorial ampliando hasta <strong>8×</strong> sobre archivos codificados desde la misma imagen fuente. Arrastra sobre la imagen para desplazarte por los detalles.
+      </p>
+    </div>
+  </header>
+
+  <div
+    class="ifl-toolbar"
+    role="toolbar"
+    {...({ focusgroup: 'toolbar wrap' } as any)}
+    aria-label="Controles de escena, vista y zonas de inspección"
+    aria-controls="ifl-stage"
+  >
+    <div class="ifl-group" role="group" aria-label="Escena de prueba">
+      <button type="button" class="ifl-btn" data-ifl-scene="photo" aria-pressed="true">
+        Fotografía real (CDMX)
+      </button>
+      <button type="button" class="ifl-btn" data-ifl-scene="vector" aria-pressed="false">
+        Vector (SVG) vs. Raster
+      </button>
+    </div>
+
+    <span class="ifl-sep" role="separator" aria-orientation="vertical"></span>
+
+    <div class="ifl-group" role="group" aria-label="Modo de comparación">
+      <button type="button" class="ifl-btn" data-ifl-mode="split" aria-pressed="true">
+        Cortina deslizable
+      </button>
+      <button type="button" class="ifl-btn" data-ifl-mode="side" aria-pressed="false">
+        Lado a lado
+      </button>
+    </div>
+
+    <span class="ifl-sep" role="separator" aria-orientation="vertical"></span>
+
+    <div class="ifl-group" role="group" aria-label="Zonas de enfoque rápido">
+      <button type="button" class="ifl-btn ifl-btn--ghost" data-ifl-hotspot="overview">
+        Vista 1×
+      </button>
+      <button type="button" class="ifl-btn ifl-btn--ghost" data-ifl-hotspot="detail1">
+        Cúpula / Tipografía 5×
+      </button>
+      <button type="button" class="ifl-btn ifl-btn--ghost" data-ifl-hotspot="detail2">
+        Bordes y degradado 8×
+      </button>
+    </div>
+  </div>
+
+  <p class="ifl-sr-only" role="status" data-ifl-status></p>
+
+  <div class="ifl-selectors">
+    <div class="ifl-select-field">
+      <label for="ifl-select-a">Formato A (Izquierda)</label>
+      <select id="ifl-select-a" data-ifl-select="a">
+        {photoEntries.map(([key, v]) => (
+          <option value={key} selected={key === 'png'}>
+            {v.label} — {v.kb} KB
+          </option>
+        ))}
+      </select>
+    </div>
+
+    <div class="ifl-select-field">
+      <label for="ifl-select-b">Formato B (Derecha)</label>
+      <select id="ifl-select-b" data-ifl-select="b">
+        {photoEntries.map(([key, v]) => (
+          <option value={key} selected={key === 'jpg22'}>
+            {v.label} — {v.kb} KB
+          </option>
+        ))}
+      </select>
+    </div>
+  </div>
+
+  <div class="ifl-stage-wrap" id="ifl-stage" data-mode="split" data-pixelated="true">
+    <!-- MODO CORTINA DESLIZABLE -->
+    <div class="ifl-viewport ifl-viewport--split" data-ifl-pan-surface tabindex="0" aria-label="Área de inspección con zoom. Usa arrastrar o teclas de flecha para recorrer la imagen.">
+      <div class="ifl-layer ifl-layer--a">
+        <img
+          data-ifl-img="a-split"
+          src={`${assetBase}${manifest.photo.variants.png.file}`}
+          alt="Vista del Formato A seleccionado para inspección de compresión"
+          width={manifest.photo.width}
+          height={manifest.photo.height}
+          draggable="false"
+        />
+      </div>
+
+      <div class="ifl-layer ifl-layer--b">
+        <img
+          data-ifl-img="b-split"
+          src={`${assetBase}${manifest.photo.variants.jpg22.file}`}
+          alt="Vista del Formato B seleccionado para inspección de compresión"
+          width={manifest.photo.width}
+          height={manifest.photo.height}
+          draggable="false"
+        />
+      </div>
+
+      <div class="ifl-divider" data-ifl-divider aria-hidden="true">
+        <span class="ifl-divider-knob">⇄</span>
+      </div>
+
+      <span class="ifl-tag ifl-tag--a" data-ifl-tag="a">{manifest.photo.variants.png.label}</span>
+      <span class="ifl-tag ifl-tag--b" data-ifl-tag="b">{manifest.photo.variants.jpg22.label}</span>
+      <span class="ifl-zoom-badge" data-ifl-zoom-badge>3.5×</span>
+    </div>
+
+    <!-- MODO LADO A LADO -->
+    <div class="ifl-side-grid">
+      <div class="ifl-viewport ifl-viewport--side" data-ifl-pan-surface tabindex="0" aria-label="Panel izquierdo sincronizado">
+        <div class="ifl-layer">
+          <img
+            data-ifl-img="a-side"
+            src={`${assetBase}${manifest.photo.variants.png.file}`}
+            alt="Panel izquierdo: Formato A ampliado"
+            width={manifest.photo.width}
+            height={manifest.photo.height}
+            draggable="false"
+          />
+        </div>
+        <span class="ifl-tag ifl-tag--a" data-ifl-tag="a-side">{manifest.photo.variants.png.label}</span>
+      </div>
+
+      <div class="ifl-viewport ifl-viewport--side" data-ifl-pan-surface tabindex="0" aria-label="Panel derecho sincronizado">
+        <div class="ifl-layer">
+          <img
+            data-ifl-img="b-side"
+            src={`${assetBase}${manifest.photo.variants.jpg22.file}`}
+            alt="Panel derecho: Formato B ampliado"
+            width={manifest.photo.width}
+            height={manifest.photo.height}
+            draggable="false"
+          />
+        </div>
+        <span class="ifl-tag ifl-tag--b" data-ifl-tag="b-side">{manifest.photo.variants.jpg22.label}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ifl-controls">
+    <div class="ifl-slider-block">
+      <div class="ifl-slider-head">
+        <label for="ifl-zoom-range">Nivel de ampliación (Zoom)</label>
+        <output for="ifl-zoom-range" data-ifl-zoom-out>3.5×</output>
+      </div>
+      <input
+        id="ifl-zoom-range"
+        class="ifl-range"
+        type="range"
+        min="1"
+        max="8"
+        step="0.5"
+        value="3.5"
+        aria-valuetext="3.5 aumentos"
+        data-ifl-zoom
+      />
+      <div class="ifl-quick-zoom" aria-label="Niveles rápidos de zoom">
+        <button type="button" class="ifl-chip-btn" data-ifl-set-zoom="1">1×</button>
+        <button type="button" class="ifl-chip-btn" data-ifl-set-zoom="2">2×</button>
+        <button type="button" class="ifl-chip-btn" data-ifl-set-zoom="4">4×</button>
+        <button type="button" class="ifl-chip-btn" data-ifl-set-zoom="6">6×</button>
+        <button type="button" class="ifl-chip-btn" data-ifl-set-zoom="8">8×</button>
+      </div>
+    </div>
+
+    <div class="ifl-slider-block" data-ifl-split-control>
+      <div class="ifl-slider-head">
+        <label for="ifl-split-range">Posición de cortina (A / B)</label>
+        <output for="ifl-split-range" data-ifl-split-out>50 %</output>
+      </div>
+      <input
+        id="ifl-split-range"
+        class="ifl-range"
+        type="range"
+        min="5"
+        max="95"
+        step="1"
+        value="50"
+        aria-valuetext="50 por ciento"
+        data-ifl-split
+      />
+      <label class="ifl-pixel-toggle">
+        <input type="checkbox" checked data-ifl-pixel-toggle />
+        <span>Mostrar píxeles reales sin suavizado (<code>pixelated</code>)</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="ifl-metrics" aria-live="polite">
+    <article class="ifl-metric-card">
+      <div class="ifl-metric-kicker">Formato A</div>
+      <div class="ifl-metric-name" data-ifl-meta="a-name">{manifest.photo.variants.png.label}</div>
+      <div class="ifl-metric-size" data-ifl-meta="a-size">{manifest.photo.variants.png.kb} KB</div>
+      <div class="ifl-metric-detail" data-ifl-meta="a-detail">
+        {manifest.photo.variants.png.codec} · {manifest.photo.variants.png.subsampling} · Alfa: Sí
+      </div>
+    </article>
+
+    <article class="ifl-metric-card ifl-metric-card--delta">
+      <div class="ifl-metric-kicker">Diferencia real de peso</div>
+      <div class="ifl-metric-delta" data-ifl-meta="delta-main">−96.9 %</div>
+      <div class="ifl-metric-detail" data-ifl-meta="delta-sub">
+        Formato B ocupa 32.6× menos bytes que Formato A
+      </div>
+    </article>
+
+    <article class="ifl-metric-card">
+      <div class="ifl-metric-kicker">Formato B</div>
+      <div class="ifl-metric-name" data-ifl-meta="b-name">{manifest.photo.variants.jpg22.label}</div>
+      <div class="ifl-metric-size" data-ifl-meta="b-size">{manifest.photo.variants.jpg22.kb} KB</div>
+      <div class="ifl-metric-detail" data-ifl-meta="b-detail">
+        {manifest.photo.variants.jpg22.codec} · {manifest.photo.variants.jpg22.subsampling} · Alfa: No
+      </div>
+    </article>
+  </div>
+
+  <p class="ifl-credit" data-ifl-credit>{manifest.photo.credit}</p>
+
+  <script type="application/json" data-ifl-manifest set:html={manifestJson} />
+  <noscript>
+    <p class="ifl-noscript">
+      Activa JavaScript para deslizar la cortina y acercar hasta 8× entre los formatos codificados; las imágenes fuente permanecen disponibles en el comparador superior.
+    </p>
+  </noscript>
+</section>
+
+<script>
+  type Variant = {
+    label: string;
+    file: string;
+    bytes: number;
+    kb: number;
+    codec: string;
+    subsampling: string;
+    alpha: boolean;
+  };
+  type Scene = {
+    width: number;
+    height: number;
+    credit: string;
+    variants: Record<string, Variant>;
+  };
+  type Manifest = { photo: Scene; vector: Scene };
+
+  function initImageFormatLabs() {
+    document.querySelectorAll<HTMLElement>('[data-ifl-root]').forEach((root) => {
+      if (root.dataset.iflReady === 'true') return;
+      root.dataset.iflReady = 'true';
+
+      const manifestEl = root.querySelector<HTMLScriptElement>('[data-ifl-manifest]');
+      if (!manifestEl?.textContent) return;
+      const manifest = JSON.parse(manifestEl.textContent) as Manifest;
+      const assetBase = root.dataset.assetBase || '';
+
+      const stageWrap = root.querySelector<HTMLElement>('#ifl-stage');
+      const selectA = root.querySelector<HTMLSelectElement>('[data-ifl-select="a"]');
+      const selectB = root.querySelector<HTMLSelectElement>('[data-ifl-select="b"]');
+      const zoomInput = root.querySelector<HTMLInputElement>('[data-ifl-zoom]');
+      const splitInput = root.querySelector<HTMLInputElement>('[data-ifl-split]');
+      const pixelToggle = root.querySelector<HTMLInputElement>('[data-ifl-pixel-toggle]');
+      const zoomOut = root.querySelector<HTMLElement>('[data-ifl-zoom-out]');
+      const splitOut = root.querySelector<HTMLElement>('[data-ifl-split-out]');
+      const zoomBadge = root.querySelector<HTMLElement>('[data-ifl-zoom-badge]');
+      const statusEl = root.querySelector<HTMLElement>('[data-ifl-status]');
+      const creditEl = root.querySelector<HTMLElement>('[data-ifl-credit]');
+      const splitControl = root.querySelector<HTMLElement>('[data-ifl-split-control]');
+      const divider = root.querySelector<HTMLElement>('[data-ifl-divider]');
+
+      const imgASplit = root.querySelector<HTMLImageElement>('[data-ifl-img="a-split"]');
+      const imgBSplit = root.querySelector<HTMLImageElement>('[data-ifl-img="b-split"]');
+      const imgASide = root.querySelector<HTMLImageElement>('[data-ifl-img="a-side"]');
+      const imgBSide = root.querySelector<HTMLImageElement>('[data-ifl-img="b-side"]');
+
+      const tagA = root.querySelector<HTMLElement>('[data-ifl-tag="a"]');
+      const tagB = root.querySelector<HTMLElement>('[data-ifl-tag="b"]');
+      const tagASide = root.querySelector<HTMLElement>('[data-ifl-tag="a-side"]');
+      const tagBSide = root.querySelector<HTMLElement>('[data-ifl-tag="b-side"]');
+
+      const metaAName = root.querySelector<HTMLElement>('[data-ifl-meta="a-name"]');
+      const metaASize = root.querySelector<HTMLElement>('[data-ifl-meta="a-size"]');
+      const metaADetail = root.querySelector<HTMLElement>('[data-ifl-meta="a-detail"]');
+      const metaBName = root.querySelector<HTMLElement>('[data-ifl-meta="b-name"]');
+      const metaBSize = root.querySelector<HTMLElement>('[data-ifl-meta="b-size"]');
+      const metaBDetail = root.querySelector<HTMLElement>('[data-ifl-meta="b-detail"]');
+      const metaDeltaMain = root.querySelector<HTMLElement>('[data-ifl-meta="delta-main"]');
+      const metaDeltaSub = root.querySelector<HTMLElement>('[data-ifl-meta="delta-sub"]');
+
+      if (!stageWrap || !selectA || !selectB || !zoomInput || !splitInput) return;
+
+      const HOTSPOTS = {
+        photo: {
+          overview: { zoom: 1, x: 0.5, y: 0.5, label: 'Vista general 1×' },
+          detail1: { zoom: 5, x: 0.5, y: 0.5, label: 'Cúpula vitral y radiales (5×)' },
+          detail2: { zoom: 8, x: 0.16, y: 0.45, label: 'Herrería fina y degradado de muro (8×)' },
+        },
+        vector: {
+          overview: { zoom: 1, x: 0.5, y: 0.5, label: 'Vista general 1×' },
+          detail1: { zoom: 5, x: 0.72, y: 0.34, label: 'Tipografía UPII y fórmula Bézier (5×)' },
+          detail2: { zoom: 8, x: 0.27, y: 0.5, label: 'Estrella óptica y curvas de Bézier (8×)' },
+        },
+      };
+
+      const state = {
+        scene: 'photo' as 'photo' | 'vector',
+        mode: 'split' as 'split' | 'side',
+        keyA: 'png',
+        keyB: 'jpg22',
+        zoom: 3.5,
+        split: 50,
+        panX: 0.5,
+        panY: 0.5,
+      };
+
+      function syncSliderVars(input: HTMLInputElement) {
+        input.style.setProperty('--attr-min', input.min || '0');
+        input.style.setProperty('--attr-max', input.max || '100');
+        input.style.setProperty('--control-value', input.value);
+      }
+
+      function clampPan() {
+        const halfSpan = 0.5 / state.zoom;
+        state.panX = Math.min(1 - halfSpan, Math.max(halfSpan, state.panX));
+        state.panY = Math.min(1 - halfSpan, Math.max(halfSpan, state.panY));
+      }
+
+      function applyViewportTransform() {
+        clampPan();
+        const leftPct = (0.5 - state.panX * state.zoom) * 100;
+        const topPct = (0.5 - state.panY * state.zoom) * 100;
+        stageWrap!.style.setProperty('--ifl-zoom', String(state.zoom));
+        stageWrap!.style.setProperty('--ifl-left', `${leftPct.toFixed(3)}%`);
+        stageWrap!.style.setProperty('--ifl-top', `${topPct.toFixed(3)}%`);
+        stageWrap!.style.setProperty('--ifl-split', `${state.split}%`);
+
+        const zoomLabel = `${state.zoom % 1 === 0 ? state.zoom.toFixed(0) : state.zoom.toFixed(1)}×`;
+        if (zoomOut) zoomOut.textContent = zoomLabel;
+        if (zoomBadge) zoomBadge.textContent = zoomLabel;
+        zoomInput!.value = String(state.zoom);
+        zoomInput!.setAttribute('aria-valuetext', `${zoomLabel} aumentos`);
+        syncSliderVars(zoomInput!);
+
+        if (splitOut) splitOut.textContent = `${Math.round(state.split)} %`;
+        splitInput!.value = String(Math.round(state.split));
+        splitInput!.setAttribute('aria-valuetext', `${Math.round(state.split)} por ciento`);
+        syncSliderVars(splitInput!);
+      }
+
+      function populateSelects() {
+        const variants = manifest[state.scene].variants;
+        const fill = (sel: HTMLSelectElement, activeKey: string) => {
+          sel.replaceChildren();
+          for (const [k, v] of Object.entries(variants)) {
+            const opt = document.createElement('option');
+            opt.value = k;
+            opt.textContent = `${v.label} — ${v.kb} KB`;
+            opt.selected = k === activeKey;
+            sel.append(opt);
+          }
+        };
+        fill(selectA!, state.keyA);
+        fill(selectB!, state.keyB);
+      }
+
+      function applyAssetsAndMetrics() {
+        const scene = manifest[state.scene];
+        const vA = scene.variants[state.keyA];
+        const vB = scene.variants[state.keyB];
+        if (!vA || !vB) return;
+
+        const srcA = `${assetBase}${vA.file}`;
+        const srcB = `${assetBase}${vB.file}`;
+        const isSvgA = vA.file.endsWith('.svg');
+        const isSvgB = vB.file.endsWith('.svg');
+
+        for (const el of [imgASplit, imgASide]) {
+          if (!el) continue;
+          if (el.getAttribute('src') !== srcA) el.src = srcA;
+          el.dataset.vector = isSvgA ? 'true' : 'false';
+        }
+        for (const el of [imgBSplit, imgBSide]) {
+          if (!el) continue;
+          if (el.getAttribute('src') !== srcB) el.src = srcB;
+          el.dataset.vector = isSvgB ? 'true' : 'false';
+        }
+
+        if (tagA) tagA.textContent = `${vA.label} (${vA.kb} KB)`;
+        if (tagASide) tagASide.textContent = `${vA.label} (${vA.kb} KB)`;
+        if (tagB) tagB.textContent = `${vB.label} (${vB.kb} KB)`;
+        if (tagBSide) tagBSide.textContent = `${vB.label} (${vB.kb} KB)`;
+
+        if (metaAName) metaAName.textContent = vA.label;
+        if (metaASize) metaASize.textContent = `${vA.kb} KB`;
+        if (metaADetail) metaADetail.textContent = `${vA.codec} · ${vA.subsampling} · Alfa: ${vA.alpha ? 'Sí' : 'No'}`;
+
+        if (metaBName) metaBName.textContent = vB.label;
+        if (metaBSize) metaBSize.textContent = `${vB.kb} KB`;
+        if (metaBDetail) metaBDetail.textContent = `${vB.codec} · ${vB.subsampling} · Alfa: ${vB.alpha ? 'Sí' : 'No'}`;
+
+        if (metaDeltaMain && metaDeltaSub) {
+          if (vA.bytes === vB.bytes) {
+            metaDeltaMain.textContent = '0 %';
+            metaDeltaSub.textContent = 'Mismo peso exacto en disco';
+          } else if (vB.bytes < vA.bytes) {
+            const pct = ((1 - vB.bytes / vA.bytes) * 100).toFixed(1);
+            const factor = (vA.bytes / vB.bytes).toFixed(1);
+            metaDeltaMain.textContent = `−${pct} %`;
+            metaDeltaSub.textContent = `Formato B pesa ${factor}× menos que Formato A`;
+          } else {
+            const pct = (((vB.bytes / vA.bytes) - 1) * 100).toFixed(1);
+            const factor = (vB.bytes / vA.bytes).toFixed(1);
+            metaDeltaMain.textContent = `+${pct} %`;
+            metaDeltaSub.textContent = `Formato B pesa ${factor}× más que Formato A`;
+          }
+        }
+
+        if (creditEl) creditEl.textContent = scene.credit;
+      }
+
+      // Scene buttons
+      root.querySelectorAll<HTMLButtonElement>('[data-ifl-scene]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.iflScene as 'photo' | 'vector';
+          if (next === state.scene) return;
+          state.scene = next;
+          if (next === 'photo') {
+            state.keyA = 'png';
+            state.keyB = 'jpg22';
+            state.zoom = 3.5;
+            state.panX = 0.52;
+            state.panY = 0.34;
+          } else {
+            state.keyA = 'svg';
+            state.keyB = 'jpg28';
+            state.zoom = 5;
+            state.panX = 0.72;
+            state.panY = 0.34;
+          }
+          root.querySelectorAll<HTMLButtonElement>('[data-ifl-scene]').forEach((b) => {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          populateSelects();
+          applyAssetsAndMetrics();
+          applyViewportTransform();
+          if (statusEl) statusEl.textContent = `Escena cambiada a ${btn.textContent?.trim()}`;
+        });
+      });
+
+      // Mode buttons
+      root.querySelectorAll<HTMLButtonElement>('[data-ifl-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.iflMode as 'split' | 'side';
+          state.mode = next;
+          stageWrap.dataset.mode = next;
+          if (splitControl) splitControl.dataset.disabled = next === 'side' ? 'true' : 'false';
+          splitInput.disabled = next === 'side';
+          root.querySelectorAll<HTMLButtonElement>('[data-ifl-mode]').forEach((b) => {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          if (statusEl) statusEl.textContent = `Modo de comparación: ${btn.textContent?.trim()}`;
+        });
+      });
+
+      // Hotspots
+      root.querySelectorAll<HTMLButtonElement>('[data-ifl-hotspot]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.iflHotspot as 'overview' | 'detail1' | 'detail2';
+          const spot = HOTSPOTS[state.scene][id];
+          state.zoom = spot.zoom;
+          state.panX = spot.x;
+          state.panY = spot.y;
+          applyViewportTransform();
+          if (statusEl) statusEl.textContent = `Enfoque aplicado: ${spot.label}`;
+        });
+      });
+
+      // Selects
+      selectA.addEventListener('change', () => {
+        state.keyA = selectA.value;
+        applyAssetsAndMetrics();
+      });
+      selectB.addEventListener('change', () => {
+        state.keyB = selectB.value;
+        applyAssetsAndMetrics();
+      });
+
+      // Sliders
+      zoomInput.addEventListener('input', () => {
+        state.zoom = Number(zoomInput.value);
+        applyViewportTransform();
+      });
+      splitInput.addEventListener('input', () => {
+        state.split = Number(splitInput.value);
+        applyViewportTransform();
+      });
+      root.querySelectorAll<HTMLButtonElement>('[data-ifl-set-zoom]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.zoom = Number(btn.dataset.iflSetZoom || '1');
+          applyViewportTransform();
+        });
+      });
+
+      if (pixelToggle) {
+        pixelToggle.addEventListener('change', () => {
+          stageWrap.dataset.pixelated = pixelToggle.checked ? 'true' : 'false';
+        });
+      }
+
+      // Direct pointer pan on viewports & direct pointer drag on split divider
+      let dragMode: 'none' | 'pan' | 'split' = 'none';
+      let startClientX = 0;
+      let startClientY = 0;
+      let startPanX = 0;
+      let startPanY = 0;
+      let activeSurface: HTMLElement | null = null;
+
+      if (divider) {
+        divider.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          dragMode = 'split';
+          activeSurface = divider.parentElement;
+          divider.setPointerCapture(e.pointerId);
+        });
+        divider.addEventListener('pointermove', (e) => {
+          if (dragMode !== 'split' || !activeSurface) return;
+          const rect = activeSurface.getBoundingClientRect();
+          const pct = ((e.clientX - rect.left) / rect.width) * 100;
+          state.split = Math.min(95, Math.max(5, pct));
+          applyViewportTransform();
+        });
+        const endDivider = () => {
+          dragMode = 'none';
+          activeSurface = null;
+        };
+        divider.addEventListener('pointerup', endDivider);
+        divider.addEventListener('pointercancel', endDivider);
+      }
+
+      root.querySelectorAll<HTMLElement>('[data-ifl-pan-surface]').forEach((surface) => {
+        surface.addEventListener('pointerdown', (e) => {
+          if ((e.target as HTMLElement)?.closest('[data-ifl-divider]')) return;
+          if (state.zoom <= 1) return;
+          dragMode = 'pan';
+          activeSurface = surface;
+          startClientX = e.clientX;
+          startClientY = e.clientY;
+          startPanX = state.panX;
+          startPanY = state.panY;
+          surface.classList.add('is-dragging');
+          surface.setPointerCapture(e.pointerId);
+        });
+        surface.addEventListener('pointermove', (e) => {
+          if (dragMode !== 'pan' || activeSurface !== surface) return;
+          const rect = surface.getBoundingClientRect();
+          const dx = (e.clientX - startClientX) / (rect.width * state.zoom);
+          const dy = (e.clientY - startClientY) / (rect.height * state.zoom);
+          state.panX = startPanX - dx;
+          state.panY = startPanY - dy;
+          applyViewportTransform();
+        });
+        const endPan = () => {
+          if (activeSurface === surface) {
+            surface.classList.remove('is-dragging');
+            dragMode = 'none';
+            activeSurface = null;
+          }
+        };
+        surface.addEventListener('pointerup', endPan);
+        surface.addEventListener('pointercancel', endPan);
+
+        // Keyboard panning when viewport is focused
+        surface.addEventListener('keydown', (e) => {
+          const step = 0.08 / state.zoom;
+          if (e.key === 'ArrowLeft') state.panX -= step;
+          else if (e.key === 'ArrowRight') state.panX += step;
+          else if (e.key === 'ArrowUp') state.panY -= step;
+          else if (e.key === 'ArrowDown') state.panY += step;
+          else if (e.key === '+' || e.key === '=') state.zoom = Math.min(8, state.zoom + 0.5);
+          else if (e.key === '-') state.zoom = Math.max(1, state.zoom - 0.5);
+          else return;
+          e.preventDefault();
+          applyViewportTransform();
+        });
+      });
+
+      // Roving-tabindex fallback ONLY when native focusgroup is unsupported (toolbar guide)
+      const toolbar = root.querySelector<HTMLElement>('[role="toolbar"]');
+      if (toolbar && !('focusGroup' in HTMLElement.prototype)) {
+        const items = Array.from(toolbar.querySelectorAll<HTMLButtonElement>('button'));
+        items.forEach((b, i) => { b.tabIndex = i === 0 ? 0 : -1; });
+        toolbar.addEventListener('focusin', (e) => {
+          const target = e.target as HTMLButtonElement;
+          if (items.includes(target)) {
+            items.forEach((b) => { b.tabIndex = b === target ? 0 : -1; });
+          }
+        });
+        toolbar.addEventListener('keydown', (e) => {
+          const idx = items.indexOf(document.activeElement as HTMLButtonElement);
+          if (idx === -1) return;
+          const rtl = getComputedStyle(toolbar).direction === 'rtl';
+          const delta =
+            e.key === 'ArrowRight' ? (rtl ? -1 : 1) :
+            e.key === 'ArrowLeft' ? (rtl ? 1 : -1) :
+            e.key === 'Home' ? -idx :
+            e.key === 'End' ? items.length - 1 - idx : 0;
+          if (delta === 0 && e.key !== 'Home' && e.key !== 'End') return;
+          e.preventDefault();
+          const next = (idx + delta + items.length) % items.length;
+          items[next].focus();
+        });
+      }
+
+      applyAssetsAndMetrics();
+      applyViewportTransform();
+    });
+  }
+
+  initImageFormatLabs();
+  document.addEventListener('astro:page-load', initImageFormatLabs);
+</script>
+
+<style>
+  .ifl-lab {
+    --ifl-surface: #F8FAFC;
+    --ifl-card: #FFFFFF;
+    --ifl-border: rgba(15, 23, 42, 0.14);
+    --ifl-accent: #00643A;
+    --ifl-accent-strong: #004D2C;
+    --ifl-accent-soft: rgba(0, 100, 58, 0.1);
+    --ifl-text: #1E293B;
+    --ifl-muted: #475569;
+    --ifl-track: #CBD5E1;
+    margin: 1.6rem 0;
+    padding: clamp(0.9rem, 2.2vw, 1.35rem);
+    border-radius: 14px;
+    background: var(--ifl-surface);
+    border: 1px solid var(--ifl-border);
+    color: var(--ifl-text);
+  }
+
+  :global(:root[data-theme='dark']) .ifl-lab {
+    --ifl-surface: rgba(10, 28, 19, 0.62);
+    --ifl-card: rgba(7, 21, 14, 0.85);
+    --ifl-border: rgba(212, 175, 55, 0.24);
+    --ifl-accent: #D4AF37;
+    --ifl-accent-strong: #F4E8C1;
+    --ifl-accent-soft: rgba(212, 175, 55, 0.14);
+    --ifl-text: #F1F5F9;
+    --ifl-muted: #B2C5BC;
+    --ifl-track: rgba(212, 175, 55, 0.26);
+  }
+
+  .ifl-title {
+    margin: 0 0 0.35rem 0 !important;
+    font-size: 1.05rem !important;
+    color: var(--ifl-accent-strong) !important;
+    border: 0 !important;
+    padding: 0 !important;
+  }
+
+  .ifl-lead {
+    margin: 0 0 0.95rem 0 !important;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--ifl-muted);
+  }
+
+  .ifl-sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ifl-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.6rem;
+    padding: 0.5rem 0.65rem;
+    margin-bottom: 0.85rem;
+    border-radius: 10px;
+    background: var(--ifl-card);
+    border: 1px solid var(--ifl-border);
+  }
+
+  .ifl-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .ifl-sep {
+    inline-size: 0;
+    block-size: 1.45rem;
+    border-inline-start: 1px solid var(--ifl-border);
+  }
+
+  .ifl-btn {
+    min-inline-size: 2rem;
+    min-block-size: 2.15rem;
+    padding: 0.32rem 0.68rem;
+    border-radius: 7px;
+    border: 1px solid var(--ifl-border);
+    background: transparent;
+    color: var(--ifl-text);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  @media (pointer: coarse) {
+    .ifl-btn,
+    .ifl-chip-btn {
+      min-block-size: 2.5rem;
+    }
+  }
+
+  @media (hover: hover) {
+    .ifl-btn:hover {
+      background: var(--ifl-accent-soft);
+      border-color: var(--ifl-accent);
+    }
+  }
+
+  .ifl-btn[aria-pressed='true'] {
+    background: var(--ifl-accent);
+    color: #FFFFFF;
+    border-color: var(--ifl-accent);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  }
+
+  :global(:root[data-theme='dark']) .ifl-btn[aria-pressed='true'] {
+    color: #06170E;
+  }
+
+  .ifl-btn:focus-visible,
+  .ifl-chip-btn:focus-visible,
+  .ifl-select-field select:focus-visible,
+  .ifl-viewport:focus-visible {
+    outline: 2.5px solid var(--ifl-accent);
+    outline-offset: 2px;
+  }
+
+  .ifl-selectors {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .ifl-select-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .ifl-select-field label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ifl-accent-strong);
+  }
+
+  .ifl-select-field select {
+    min-block-size: 2.35rem;
+    padding: 0.35rem 0.6rem;
+    border-radius: 8px;
+    border: 1px solid var(--ifl-border);
+    background: var(--ifl-card);
+    color: var(--ifl-text);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .ifl-stage-wrap {
+    --ifl-zoom: 3.5;
+    --ifl-left: -132%;
+    --ifl-top: -69%;
+    --ifl-split: 50%;
+    position: relative;
+    margin-bottom: 0.9rem;
+  }
+
+  .ifl-stage-wrap[data-mode='split'] .ifl-side-grid {
+    display: none;
+  }
+
+  .ifl-stage-wrap[data-mode='side'] .ifl-viewport--split {
+    display: none;
+  }
+
+  .ifl-side-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .ifl-viewport {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid var(--ifl-border);
+    background: #0B1410;
+    user-select: none;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  .ifl-viewport.is-dragging {
+    cursor: grabbing;
+  }
+
+  .ifl-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .ifl-layer--b {
+    clip-path: inset(0 0 0 var(--ifl-split));
+  }
+
+  .ifl-layer img {
+    position: absolute;
+    left: var(--ifl-left);
+    top: var(--ifl-top);
+    width: calc(100% * var(--ifl-zoom)) !important;
+    height: calc(100% * var(--ifl-zoom)) !important;
+    max-width: none !important;
+    max-height: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    object-fit: fill;
+  }
+
+  .ifl-stage-wrap[data-pixelated='true'] .ifl-layer img[data-vector='false'] {
+    image-rendering: pixelated;
+  }
+
+  .ifl-layer img[data-vector='true'] {
+    image-rendering: auto;
+  }
+
+  .ifl-divider {
+    position: absolute;
+    inset-block: 0;
+    left: var(--ifl-split);
+    width: 28px;
+    transform: translateX(-50%);
+    z-index: 4;
+    cursor: ew-resize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ifl-divider::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    width: 2px;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55);
+  }
+
+  .ifl-divider-knob {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #004D2C;
+    color: #F4E8C1;
+    border: 2px solid #F4E8C1;
+    font-size: 0.78rem;
+    font-weight: 800;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+
+  .ifl-tag,
+  .ifl-zoom-badge {
+    position: absolute;
+    z-index: 3;
+    padding: 0.2rem 0.52rem;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    background: rgba(6, 20, 13, 0.84);
+    color: #FFFFFF;
+    border: 1px solid rgba(244, 232, 193, 0.35);
+    pointer-events: none;
+  }
+
+  .ifl-tag--a {
+    top: 0.55rem;
+    left: 0.55rem;
+  }
+
+  .ifl-tag--b {
+    top: 0.55rem;
+    right: 0.55rem;
+  }
+
+  .ifl-zoom-badge {
+    bottom: 0.55rem;
+    right: 0.55rem;
+    font-family: var(--sl-font-mono);
+    color: #F4E8C1;
+  }
+
+  .ifl-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 0.9rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 10px;
+    background: var(--ifl-card);
+    border: 1px solid var(--ifl-border);
+  }
+
+  .ifl-slider-block[data-disabled='true'] {
+    opacity: 0.52;
+  }
+
+  .ifl-slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .ifl-slider-head output {
+    font-family: var(--sl-font-mono);
+    color: var(--ifl-accent-strong);
+  }
+
+  /* Range slider conforme a modern-web-guidance (slider) */
+  .ifl-range {
+    --slider-track-size: 0.45rem;
+    --slider-thumb-size: 1.2rem;
+    --slider-track-radius: 999px;
+    --slider-thumb-radius: 50%;
+    --slider-track-color: var(--ifl-track);
+    --slider-fill-color: var(--ifl-accent);
+    --slider-thumb-color: var(--ifl-accent);
+    --slider-direction: to right;
+    --attr-min: 0;
+    --attr-max: 100;
+    --control-value: 50;
+    --slider-progress: calc(progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%);
+    appearance: none;
+    inline-size: 100%;
+    block-size: 2.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  @supports not (opacity: progress(1, 0, 100)) {
+    .ifl-range {
+      --slider-progress: calc(
+        (var(--control-value) - var(--attr-min)) /
+        (var(--attr-max) - var(--attr-min)) * 100%
+      );
+    }
+  }
+
+  .ifl-range::-webkit-slider-runnable-track {
+    block-size: var(--slider-track-size);
+    border: 0;
+    border-radius: var(--slider-track-radius);
+    background: linear-gradient(
+      var(--slider-direction),
+      var(--slider-fill-color) var(--slider-progress),
+      var(--slider-track-color) var(--slider-progress)
+    );
+  }
+
+  .ifl-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    inline-size: var(--slider-thumb-size);
+    block-size: var(--slider-thumb-size);
+    margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+    border: 2px solid #FFFFFF;
+    border-radius: var(--slider-thumb-radius);
+    background: var(--slider-thumb-color);
+  }
+
+  .ifl-range::-moz-range-track {
+    block-size: var(--slider-track-size);
+    border: 0;
+    border-radius: var(--slider-track-radius);
+    background: var(--slider-track-color);
+  }
+
+  .ifl-range::-moz-range-progress {
+    block-size: var(--slider-track-size);
+    border-radius: var(--slider-track-radius);
+    background: var(--slider-fill-color);
+  }
+
+  .ifl-range::-moz-range-thumb {
+    inline-size: var(--slider-thumb-size);
+    block-size: var(--slider-thumb-size);
+    border: 2px solid #FFFFFF;
+    border-radius: var(--slider-thumb-radius);
+    background: var(--slider-thumb-color);
+  }
+
+  .ifl-range:focus-visible {
+    outline: 2.5px solid var(--ifl-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  .ifl-quick-zoom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .ifl-chip-btn {
+    min-inline-size: 2.1rem;
+    min-block-size: 1.75rem;
+    padding: 0.15rem 0.48rem;
+    border-radius: 6px;
+    border: 1px solid var(--ifl-border);
+    background: transparent;
+    color: var(--ifl-text);
+    font-family: var(--sl-font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .ifl-chip-btn:hover {
+      background: var(--ifl-accent-soft);
+      border-color: var(--ifl-accent);
+    }
+  }
+
+  .ifl-pixel-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.79rem;
+    color: var(--ifl-muted);
+    cursor: pointer;
+  }
+
+  .ifl-pixel-toggle input {
+    accent-color: var(--ifl-accent);
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  .ifl-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .ifl-metric-card {
+    padding: 0.7rem 0.8rem;
+    border-radius: 10px;
+    background: var(--ifl-card);
+    border: 1px solid var(--ifl-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .ifl-metric-card--delta {
+    border-color: var(--ifl-accent);
+    background: var(--ifl-accent-soft);
+  }
+
+  .ifl-metric-kicker {
+    font-size: 0.71rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    color: var(--ifl-muted);
+  }
+
+  .ifl-metric-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ifl-text);
+  }
+
+  .ifl-metric-size,
+  .ifl-metric-delta {
+    font-family: var(--sl-font-mono);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--ifl-accent-strong);
+  }
+
+  .ifl-metric-detail {
+    font-size: 0.76rem;
+    line-height: 1.4;
+    color: var(--ifl-muted);
+  }
+
+  .ifl-credit {
+    margin: 0.75rem 0 0 0 !important;
+    font-size: 0.76rem;
+    color: var(--ifl-muted);
+  }
+
+  .ifl-noscript {
+    margin: 0.75rem 0 0 0 !important;
+    font-size: 0.82rem;
+    color: var(--ifl-muted);
+  }
+
+  @media (max-width: 680px) {
+    .ifl-selectors,
+    .ifl-controls,
+    .ifl-metrics,
+    .ifl-side-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .ifl-sep {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ifl-lab,
+    .ifl-toolbar,
+    .ifl-btn,
+    .ifl-metric-card,
+    .ifl-viewport {
+      border: 1px solid CanvasText;
+    }
+
+    .ifl-btn[aria-pressed='true'] {
+      background: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+    }
+  }
+</style>
