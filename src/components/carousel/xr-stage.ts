@@ -217,12 +217,12 @@ export class Unit3XRStage {
 
   private syncTheme(): void {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.78 : 1.05;
-    if (this.keyLight) this.keyLight.intensity = isDark ? 1.45 : 1.25;
+    if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.85 : 0.98;
+    if (this.keyLight) this.keyLight.intensity = isDark ? 1.48 : 1.38;
     if (this.wireMesh) {
       const mat = this.wireMesh.material as THREE.LineBasicMaterial;
-      mat.color.setHex(isDark ? 0xd4af37 : 0x004d2c);
-      mat.opacity = isDark ? 0.9 : 0.72;
+      mat.color.setHex(0xd4af37);
+      mat.opacity = 0.92;
     }
   }
 
