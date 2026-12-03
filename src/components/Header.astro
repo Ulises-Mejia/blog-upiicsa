@@ -242,7 +242,6 @@ if (topicMatch) {
 
     const closeDesktopSidebar = () => {
       document.documentElement.removeAttribute('data-sidebar-open');
-      delete document.documentElement.dataset.u3ClassicMenu;
       menuToggle.setAttribute('aria-expanded', 'false');
       menuToggle.setAttribute('aria-label', 'Abrir menú lateral');
       menuToggle.setAttribute('title', 'Abrir menú lateral');
@@ -284,8 +283,7 @@ if (topicMatch) {
         if (
           sidebarPane &&
           !sidebarPane.contains(target) &&
-          !menuToggle.contains(target) &&
-          !target.closest('[data-u3-classic-btn]')
+          !menuToggle.contains(target)
         ) {
           closeDesktopSidebar();
         }
@@ -329,41 +327,16 @@ if (topicMatch) {
 
     const onUnit3SummaryClick = (e: MouseEvent) => {
       if (!u3CarouselHref) return;
-      const isAlreadyCarousel = window.location.pathname.includes('/unidad-3/experiencia');
-      const allowClassicMenu = document.documentElement.dataset.u3ClassicMenu === 'true';
-      if (isAlreadyCarousel || allowClassicMenu) return;
+      // Si ya estamos dentro de la Unidad III (carrusel o cualquier tema), desplegar la lista de temas normalmente
+      const isInsideUnit3 = window.location.pathname.includes('/unidad-3/');
+      if (isInsideUnit3) return;
 
       e.preventDefault();
       closeDesktopSidebar();
       if (sidebarPane && typeof (sidebarPane as any).hidePopover === 'function') {
         try { (sidebarPane as any).hidePopover(); } catch (err) {}
       }
-      try {
-        sessionStorage.setItem('upiicsa_u3_return_url', window.location.href);
-      } catch (err) {}
       window.location.assign(u3CarouselHref);
-    };
-
-    const onOpenU3ClassicMenu = () => {
-      if (!sidebarPane) return;
-      document.documentElement.dataset.u3ClassicMenu = 'true';
-      collapseSidebarUnits();
-      if (window.innerWidth >= 800) {
-        document.documentElement.setAttribute('data-sidebar-open', 'true');
-        menuToggle.setAttribute('aria-expanded', 'true');
-        menuToggle.setAttribute('aria-label', 'Cerrar menú lateral');
-        menuToggle.setAttribute('title', 'Cerrar menú lateral');
-      } else if (typeof (sidebarPane as any).showPopover === 'function') {
-        try { (sidebarPane as any).showPopover(); } catch (err) {}
-        menuToggle.setAttribute('aria-expanded', 'true');
-      }
-      if (u3Details) {
-        u3Details.open = true;
-        window.requestAnimationFrame(() => {
-          u3Details.open = true;
-          u3Details.querySelector<HTMLAnchorElement>('a')?.focus();
-        });
-      }
     };
 
     menuToggle.addEventListener('click', onToggleClick);
@@ -371,7 +344,6 @@ if (topicMatch) {
     window.addEventListener('keydown', onWindowKeyDown);
     window.addEventListener('resize', onWindowResize);
     u3Summary?.addEventListener('click', onUnit3SummaryClick);
-    window.addEventListener('upii:open-u3-classic-menu', onOpenU3ClassicMenu);
 
     cleanupMenuToggle = () => {
       menuToggle.removeEventListener('click', onToggleClick);
@@ -379,7 +351,6 @@ if (topicMatch) {
       window.removeEventListener('keydown', onWindowKeyDown);
       window.removeEventListener('resize', onWindowResize);
       u3Summary?.removeEventListener('click', onUnit3SummaryClick);
-      window.removeEventListener('upii:open-u3-classic-menu', onOpenU3ClassicMenu);
     };
   }
 

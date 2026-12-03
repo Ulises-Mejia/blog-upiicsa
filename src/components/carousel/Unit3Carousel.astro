@@ -1,9 +1,9 @@
 ---
 import '../../styles/unit3-carousel.css';
+import { siteBrand } from '../../config/site';
 import { UNIT3_CAROUSEL_SECTIONS } from '../../data/unidad3-carousel';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const homeHref = `${base}/es/`;
 const imgBase = `${base}/images/temas/u3`;
 const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
 ---
@@ -11,17 +11,48 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
 <div
   class="u3x-shell not-content"
   data-u3x-root
-  data-home-href={homeHref}
   data-layer-texture="on"
   data-layer-audio="off"
   data-layer-xr="off"
 >
-  <!-- Capa 1 (3.1): Textura editorial táctil persistente (retícula + grano óptico) -->
-  <div class="u3x-texture-layer" aria-hidden="true"></div>
-  <!-- Grano sutil unificador sobre el escenario -->
+  <!-- Capa 1 (3.1): Textura emblemática UPII (escamas emplumadas + filigrana del nuevo logo) -->
+  <div class="u3x-texture-layer" aria-hidden="true">
+    <div class="u3x-texture-scales"></div>
+    <div class="u3x-texture-crest u3x-texture-crest--primary">
+      <span class="u3x-texture-ring u3x-texture-ring--outer"></span>
+      <span class="u3x-texture-ring u3x-texture-ring--inner"></span>
+      <picture>
+        <source type="image/avif" srcset={siteBrand.upiiLogo512Avif} />
+        <source type="image/webp" srcset={siteBrand.upiiLogo512Webp} />
+        <img
+          src={siteBrand.upiiLogo512Webp}
+          alt=""
+          width="512"
+          height="512"
+          decoding="async"
+          draggable="false"
+        />
+      </picture>
+    </div>
+    <div class="u3x-texture-crest u3x-texture-crest--secondary">
+      <picture>
+        <source type="image/avif" srcset={siteBrand.upiiLogo256Avif} />
+        <source type="image/webp" srcset={siteBrand.upiiLogo256Webp} />
+        <img
+          src={siteBrand.upiiLogo256Webp}
+          alt=""
+          width="256"
+          height="256"
+          decoding="async"
+          draggable="false"
+        />
+      </picture>
+    </div>
+  </div>
+  <!-- Grano óptico sutil unificador sobre el escenario -->
   <div class="u3x-grain-layer" aria-hidden="true"></div>
 
-  <!-- Barra de mando única: identidad de foco + 3 capas acumulativas + volumen + acciones -->
+  <!-- Barra superior minimalista: identidad + disparador único de Capas (popover) + Anterior/Siguiente -->
   <header class="u3x-command-bar u3x-enter">
     <div class="u3x-command-brand">
       <span class="u3x-mono-index" data-u3-counter>01 / 03</span>
@@ -32,109 +63,120 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
       </div>
     </div>
 
-    <div class="u3x-layers-cluster" role="region" aria-label="Control de capas sensoriales acumulativas">
-      <div class="u3x-layers-pills">
-        <button
-          type="button"
-          class="u3x-layer-chip"
-          data-layer-toggle="texture"
-          aria-pressed="true"
-          title="Activar o desactivar Capa 1: Textura visual persistente"
-        >
-          <span class="u3x-layer-chip__dot" aria-hidden="true"></span>
-          <span>3.1 Textura</span>
-        </button>
-        <span class="u3x-layer-plus" aria-hidden="true">+</span>
-        <button
-          type="button"
-          class="u3x-layer-chip"
-          data-layer-toggle="audio"
-          aria-pressed="false"
-          title="Activar o silenciar Capa 2: Atmósfera sonora Web Audio API"
-        >
-          <span class="u3x-layer-chip__dot" aria-hidden="true"></span>
-          <span>3.2 Audio</span>
-        </button>
-        <span class="u3x-layer-plus" aria-hidden="true">+</span>
-        <button
-          type="button"
-          class="u3x-layer-chip"
-          data-layer-toggle="xr"
-          aria-pressed="false"
-          title="Activar o pausar Capa 3: Escena 3D / WebXR"
-        >
-          <span class="u3x-layer-chip__dot" aria-hidden="true"></span>
-          <span>3.3 RA/RV</span>
-        </button>
-      </div>
-
-      <div class="u3x-volume-box">
-        <label for="u3-ambient-volume" class="u3x-volume-label" title="Volumen de la atmósfera sonora">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-          </svg>
-          <span class="u3-sr-only">Volumen ambiental</span>
-        </label>
-        <input
-          id="u3-ambient-volume"
-          class="u3x-volume-range"
-          type="range"
-          min="0"
-          max="100"
-          step="5"
-          value="35"
-          aria-valuetext="35 por ciento"
-          data-u3-volume
-        />
-        <span class="u3x-audio-status" data-u3-audio-status>Listo 3.2</span>
-      </div>
-    </div>
-
-    <div class="u3x-command-actions">
+    <div class="u3x-command-controls">
+      <!-- Disparador compacto único para gestionar Textura, Audio (+ volumen) y RA/RV sin saturar la vista -->
       <button
         type="button"
-        class="u3x-pill-btn u3x-pill-btn--ghost"
-        data-u3-classic-btn
-        title="Desplegar la lista clásica de temas de la Unidad III en el menú lateral"
+        class="u3x-layers-trigger"
+        popovertarget="u3-layers-panel"
+        aria-expanded="false"
+        data-u3-layers-trigger
+        title="Configurar capas sensoriales (Textura, Audio y RA/RV)"
       >
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <line x1="4" y1="6" x2="20" y2="6" />
-          <line x1="4" y1="12" x2="20" y2="12" />
-          <line x1="4" y1="18" x2="20" y2="18" />
-        </svg>
-        <span>Lista clásica</span>
-      </button>
-      <a
-        href={homeHref}
-        class="u3x-pill-btn u3x-pill-btn--solid"
-        data-u3-exit-btn
-        title="Salir del modo carrusel y volver"
-      >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18" />
-          <line x1="6" y1="6" x2="18" y2="18" />
-        </svg>
-        <span>Salir</span>
-      </a>
-    </div>
-  </header>
-
-  <!-- Escenario principal del carrusel horizontal con scroll-snap nativo -->
-  <section
-    class="u3-carousel u3x-enter u3x-enter--delay"
-    aria-roledescription="carousel"
-    aria-label="Carrusel acumulativo de la Unidad III: secciones 3.1, 3.2 y 3.3"
-    data-u3-carousel
-  >
-    <!-- Controles Anterior / Siguiente antes del track en orden del DOM (siempre visibles arriba del pliegue) -->
-    <div class="u3-carousel-rail-bar">
-      <div class="u3-rail-meta">
-        <span class="u3-rail-dot" aria-hidden="true"></span>
-        <span class="u3-rail-hint" data-u3-rail-caption>
-          Capa 1 activa: Textura visual · Avanza a 3.2 para sumar audio ambiental
+        <span class="u3x-layers-dots" aria-hidden="true">
+          <span class="u3x-layers-dot" data-u3-dot="texture" data-active="true"></span>
+          <span class="u3x-layers-dot" data-u3-dot="audio" data-active="false"></span>
+          <span class="u3x-layers-dot" data-u3-dot="xr" data-active="false"></span>
         </span>
+        <span class="u3x-layers-trigger__label">Capas</span>
+        <span class="u3x-layers-trigger__count" data-u3-layers-count>1/3</span>
+        <svg class="u3x-layers-trigger__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+
+      <!-- Panel flotante nativo (Popover API + CSS Anchor Positioning con fallback seguro) -->
+      <div
+        id="u3-layers-panel"
+        popover="auto"
+        class="u3x-layers-popover"
+        aria-label="Control de capas sensoriales acumulativas"
+        data-u3-layers-panel
+      >
+        <div class="u3x-layers-popover__head">
+          <span class="u3x-layers-popover__title">Capas sensoriales</span>
+          <span class="u3x-layers-popover__sub">Se acumulan al recorrer el carrusel</span>
+        </div>
+
+        <div class="u3x-layers-list">
+          <div class="u3x-layer-row">
+            <div class="u3x-layer-row__info">
+              <span class="u3x-layer-row__name">3.1 Textura UPII</span>
+              <span class="u3x-layer-row__desc">Escamas emplumadas y filigrana del emblema</span>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked="true"
+              aria-label="Activar o desactivar Textura UPII"
+              class="u3x-switch"
+              data-layer-toggle="texture"
+            >
+              <span class="u3x-switch__thumb" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="u3x-layer-row u3x-layer-row--audio">
+            <div class="u3x-layer-row__top">
+              <div class="u3x-layer-row__info">
+                <span class="u3x-layer-row__name">3.2 Audio ambiental</span>
+                <span class="u3x-layer-row__desc" data-u3-audio-status>Listo al llegar a 3.2</span>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked="false"
+                aria-label="Activar o silenciar Audio ambiental"
+                class="u3x-switch"
+                data-layer-toggle="audio"
+              >
+                <span class="u3x-switch__thumb" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="u3x-volume-box">
+              <label for="u3-ambient-volume" class="u3x-volume-label" title="Volumen de la atmósfera sonora">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                </svg>
+                <span>Volumen</span>
+              </label>
+              <input
+                id="u3-ambient-volume"
+                class="u3x-volume-range"
+                type="range"
+                min="0"
+                max="100"
+                step="5"
+                value="35"
+                aria-valuetext="35 por ciento"
+                data-u3-volume
+              />
+              <span class="u3x-volume-pct" data-u3-volume-pct>35 %</span>
+            </div>
+          </div>
+
+          <div class="u3x-layer-row">
+            <div class="u3x-layer-row__info">
+              <span class="u3x-layer-row__name">3.3 Escena 3D / RA-RV</span>
+              <span class="u3x-layer-row__desc">Visor interactivo Three.js y WebXR</span>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked="false"
+              aria-label="Activar o pausar Escena 3D y RA/RV"
+              class="u3x-switch"
+              data-layer-toggle="xr"
+            >
+              <span class="u3x-switch__thumb" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
       </div>
+
+      <span class="u3x-controls-sep" aria-hidden="true"></span>
 
       <div class="u3-carousel-controls">
         <button
@@ -166,7 +208,15 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
         </button>
       </div>
     </div>
+  </header>
 
+  <!-- Escenario principal del carrusel horizontal con scroll-snap nativo -->
+  <section
+    class="u3-carousel u3x-enter u3x-enter--delay"
+    aria-roledescription="carousel"
+    aria-label="Carrusel acumulativo de la Unidad III: secciones 3.1, 3.2 y 3.3"
+    data-u3-carousel
+  >
     <div
       class="u3-carousel-track"
       tabindex="0"
@@ -184,8 +234,7 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
           data-slide-index={slideIdx}
           data-section-id={sec.id}
           data-marker-name={sec.markerName}
-          data-marker-label={`${sec.code} · ${sec.layerBadge.replace(/^Capa \d · /, '')}`}
-          data-rail-caption={sec.layerSummary}
+          data-marker-label={sec.markerShort}
         >
           <!-- Número monumental arquitectónico de fondo -->
           <span class="u3-slide__ghost" aria-hidden="true">{sec.code}</span>
@@ -226,67 +275,70 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
                 </div>
 
                 <div class="u3-tabpanels">
-                  {sec.subtopics.map((sub, subIdx) => (
-                    <div
-                      role="tabpanel"
-                      aria-labelledby={sub.id}
-                      class="u3-tabpanel"
-                      {...(subIdx === 0 ? {} : ({ hidden: 'until-found' } as any))}
-                      data-u3-panel
-                    >
-                      <div class={`u3-tabpanel-inner ${sec.layerKey === 'xr' ? 'u3-tabpanel-inner--xr' : ''}`}>
-                        <div class="u3-topic-copy">
-                          <h3>{sub.code} — {sub.title}</h3>
-                          <p>{sub.summary}</p>
-                          <ul class="u3-topic-points">
-                            {sub.highlights.map((pt) => (
-                              <li>{pt}</li>
-                            ))}
-                          </ul>
-                          <div class="u3-topic-actions">
-                            <a href={sub.href} class="u3x-pill-btn u3x-pill-btn--solid u3x-cta-primary">
-                              <span>{sub.ctaLabel.replace(/^🥽\s*/, '')}</span>
-                              <span class="u3x-cta-arrow" aria-hidden="true">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                                  <path d="M5 12h14" />
-                                  <path d="m12 5 7 7-7 7" />
-                                </svg>
-                              </span>
-                            </a>
+                  {sec.subtopics.map((sub, subIdx) => {
+                    const topicHref = `${base}/es/unidad-3/${sub.pathSegment}/`;
+                    return (
+                      <div
+                        role="tabpanel"
+                        aria-labelledby={sub.id}
+                        class="u3-tabpanel"
+                        {...(subIdx === 0 ? {} : ({ hidden: 'until-found' } as any))}
+                        data-u3-panel
+                      >
+                        <div class={`u3-tabpanel-inner ${sec.layerKey === 'xr' ? 'u3-tabpanel-inner--xr' : ''}`}>
+                          <div class="u3-topic-copy">
+                            <h3>{sub.code} — {sub.title}</h3>
+                            <p>{sub.summary}</p>
+                            <ul class="u3-topic-points">
+                              {sub.highlights.map((pt) => (
+                                <li>{pt}</li>
+                              ))}
+                            </ul>
+                            <div class="u3-topic-actions">
+                              <a href={topicHref} class="u3x-pill-btn u3x-pill-btn--solid u3x-cta-primary">
+                                <span>{sub.ctaLabel}</span>
+                                <span class="u3x-cta-arrow" aria-hidden="true">
+                                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h14" />
+                                    <path d="m12 5 7 7-7 7" />
+                                  </svg>
+                                </span>
+                              </a>
+                            </div>
                           </div>
-                        </div>
 
-                        {sec.layerKey !== 'xr' && sub.image && (
-                          <figure class={`u3-media-frame ${sub.image.brightBg ? 'u3-media-frame--bright' : ''}`}>
-                            <picture>
-                              <source
-                                type="image/avif"
-                                srcset={`${imgBase}/${sub.image.baseName}-480.avif 480w, ${imgBase}/${sub.image.baseName}-960.avif 960w`}
-                                sizes="(max-width: 900px) 100vw, 480px"
-                              />
-                              <source
-                                type="image/webp"
-                                srcset={`${imgBase}/${sub.image.baseName}-480.webp 480w, ${imgBase}/${sub.image.baseName}-960.webp 960w`}
-                                sizes="(max-width: 900px) 100vw, 480px"
-                              />
-                              <img
-                                src={`${imgBase}/${sub.image.baseName}-960.webp`}
-                                alt={sub.image.alt}
-                                width={sub.image.width}
-                                height={sub.image.height}
-                                loading="lazy"
-                                decoding="async"
-                              />
-                            </picture>
-                            <figcaption class="u3-media-caption">
-                              <span class="u3-media-caption__title">{sub.image.caption}</span>
-                              <span class="u3-media-caption__credit">{sub.image.credit}</span>
-                            </figcaption>
-                          </figure>
-                        )}
+                          {sec.layerKey !== 'xr' && sub.image && (
+                            <figure class={`u3-media-frame ${sub.image.brightBg ? 'u3-media-frame--bright' : ''}`}>
+                              <picture>
+                                <source
+                                  type="image/avif"
+                                  srcset={`${imgBase}/${sub.image.baseName}-480.avif 480w, ${imgBase}/${sub.image.baseName}-960.avif 960w`}
+                                  sizes="(max-width: 900px) 100vw, 480px"
+                                />
+                                <source
+                                  type="image/webp"
+                                  srcset={`${imgBase}/${sub.image.baseName}-480.webp 480w, ${imgBase}/${sub.image.baseName}-960.webp 960w`}
+                                  sizes="(max-width: 900px) 100vw, 480px"
+                                />
+                                <img
+                                  src={`${imgBase}/${sub.image.baseName}-960.webp`}
+                                  alt={sub.image.alt}
+                                  width={sub.image.width}
+                                  height={sub.image.height}
+                                  loading="lazy"
+                                  decoding="async"
+                                />
+                              </picture>
+                              <figcaption class="u3-media-caption">
+                                <span class="u3-media-caption__title">{sub.image.caption}</span>
+                                <span class="u3-media-caption__credit">{sub.image.credit}</span>
+                              </figcaption>
+                            </figure>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -365,7 +417,7 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
     <!-- Región de estado accesible vacía al cargar; anuncia cambios solo tras asentarse el scroll -->
     <p class="u3-sr-only" role="status" aria-live="polite" data-u3-status></p>
 
-    <!-- Marcadores inferiores de salto directo (siempre visibles arriba del pliegue) -->
+    <!-- Marcadores inferiores de salto directo (sin duplicar botones de capas) -->
     <nav class="u3-carousel-markers" aria-label="Elegir sección de la Unidad III" data-u3-markers></nav>
   </section>
 </div>
@@ -396,15 +448,20 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
     const markersNav = root.querySelector<HTMLElement>('[data-u3-markers]');
     const statusEl = root.querySelector<HTMLElement>('[data-u3-status]');
     const counterEl = root.querySelector<HTMLElement>('[data-u3-counter]');
-    const railCaptionEl = root.querySelector<HTMLElement>('[data-u3-rail-caption]');
-    const classicBtn = root.querySelector<HTMLButtonElement>('[data-u3-classic-btn]');
-    const exitLink = root.querySelector<HTMLAnchorElement>('[data-u3-exit-btn]');
 
-    const textureChip = root.querySelector<HTMLButtonElement>('[data-layer-toggle="texture"]');
-    const audioChip = root.querySelector<HTMLButtonElement>('[data-layer-toggle="audio"]');
-    const xrChip = root.querySelector<HTMLButtonElement>('[data-layer-toggle="xr"]');
+    const layersTrigger = root.querySelector<HTMLButtonElement>('[data-u3-layers-trigger]');
+    const layersPanel = root.querySelector<HTMLElement>('[data-u3-layers-panel]');
+    const layersCountEl = root.querySelector<HTMLElement>('[data-u3-layers-count]');
+    const dotTexture = root.querySelector<HTMLElement>('[data-u3-dot="texture"]');
+    const dotAudio = root.querySelector<HTMLElement>('[data-u3-dot="audio"]');
+    const dotXr = root.querySelector<HTMLElement>('[data-u3-dot="xr"]');
+
+    const textureSwitch = root.querySelector<HTMLButtonElement>('[data-layer-toggle="texture"]');
+    const audioSwitch = root.querySelector<HTMLButtonElement>('[data-layer-toggle="audio"]');
+    const xrSwitch = root.querySelector<HTMLButtonElement>('[data-layer-toggle="xr"]');
     const audioStatusEl = root.querySelector<HTMLElement>('[data-u3-audio-status]');
     const volumeInput = root.querySelector<HTMLInputElement>('[data-u3-volume]');
+    const volumePctEl = root.querySelector<HTMLElement>('[data-u3-volume-pct]');
 
     const xrStageEl = root.querySelector<HTMLElement>('[data-u3-xr-stage]');
     const xrCanvasEl = root.querySelector<HTMLCanvasElement>('[data-u3-xr-canvas]');
@@ -423,35 +480,47 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
     const prefersReducedMotion = () =>
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 1. Botón de salida inteligente y botón de lista clásica
-    const homeHref = root.dataset.homeHref || './';
-    if (exitLink) {
-      try {
-        const ret = sessionStorage.getItem('upiicsa_u3_return_url');
-        if (ret) {
-          const parsed = new URL(ret, window.location.href);
-          if (
-            parsed.origin === window.location.origin &&
-            !parsed.pathname.includes('/unidad-3/experiencia')
-          ) {
-            exitLink.href = parsed.href;
-          } else {
-            exitLink.href = homeHref;
+    // 1. Sincronización accesible del popover nativo de Capas (con respaldo si falta Popover API)
+    if (layersTrigger && layersPanel) {
+      const supportsNativePopover = Object.hasOwn(HTMLElement.prototype, 'popover');
+      if (supportsNativePopover) {
+        const onPopoverToggle = (ev: Event) => {
+          const isOpen = (ev as ToggleEvent).newState === 'open';
+          layersTrigger.setAttribute('aria-expanded', String(isOpen));
+        };
+        layersPanel.addEventListener('toggle', onPopoverToggle);
+        cleanups.push(() => layersPanel.removeEventListener('toggle', onPopoverToggle));
+      } else {
+        const closeFallback = () => {
+          layersPanel.classList.remove('is-fallback-open');
+          layersTrigger.setAttribute('aria-expanded', 'false');
+        };
+        const onTriggerFallback = (e: MouseEvent) => {
+          e.stopPropagation();
+          const open = layersPanel.classList.toggle('is-fallback-open');
+          layersTrigger.setAttribute('aria-expanded', String(open));
+        };
+        const onDocClick = (e: MouseEvent) => {
+          const target = e.target as Node;
+          if (!layersPanel.contains(target) && !layersTrigger.contains(target)) {
+            closeFallback();
           }
-        }
-      } catch {
-        exitLink.href = homeHref;
+        };
+        const onEsc = (e: KeyboardEvent) => {
+          if (e.key === 'Escape') closeFallback();
+        };
+        layersTrigger.addEventListener('click', onTriggerFallback);
+        document.addEventListener('click', onDocClick);
+        window.addEventListener('keydown', onEsc);
+        cleanups.push(() => {
+          layersTrigger.removeEventListener('click', onTriggerFallback);
+          document.removeEventListener('click', onDocClick);
+          window.removeEventListener('keydown', onEsc);
+        });
       }
     }
 
-    const onClassicClick = (e: MouseEvent) => {
-      e.stopPropagation();
-      window.dispatchEvent(new CustomEvent('upii:open-u3-classic-menu'));
-    };
-    classicBtn?.addEventListener('click', onClassicClick);
-    cleanups.push(() => classicBtn?.removeEventListener('click', onClassicClick));
-
-    // 2. Estado acumulativo de capas (Textura -> + Audio -> + Escena 3D / RA-RV)
+    // 2. Estado acumulativo de capas (Textura UPII -> + Audio -> + Escena 3D / RA-RV)
     const audioEngine = new AmbientAudioEngine();
     let xrStage: Unit3XRStage | null = null;
     let xrLoading = false;
@@ -466,6 +535,7 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
       volumeInput.style.setProperty('--attr-max', volumeInput.max || '100');
       volumeInput.style.setProperty('--control-value', volumeInput.value);
       volumeInput.setAttribute('aria-valuetext', `${volumeInput.value} por ciento`);
+      if (volumePctEl) volumePctEl.textContent = `${volumeInput.value} %`;
     };
     syncVolumeSlider();
 
@@ -473,9 +543,17 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
       root.dataset.layerTexture = layers.texture ? 'on' : 'off';
       root.dataset.layerAudio = layers.audio ? 'on' : 'off';
       root.dataset.layerXr = layers.xr ? 'on' : 'off';
-      textureChip?.setAttribute('aria-pressed', String(layers.texture));
-      audioChip?.setAttribute('aria-pressed', String(layers.audio));
-      xrChip?.setAttribute('aria-pressed', String(layers.xr));
+
+      textureSwitch?.setAttribute('aria-checked', String(layers.texture));
+      audioSwitch?.setAttribute('aria-checked', String(layers.audio));
+      xrSwitch?.setAttribute('aria-checked', String(layers.xr));
+
+      if (dotTexture) dotTexture.dataset.active = String(layers.texture);
+      if (dotAudio) dotAudio.dataset.active = String(layers.audio);
+      if (dotXr) dotXr.dataset.active = String(layers.xr);
+
+      const activeCount = Number(layers.texture) + Number(layers.audio) + Number(layers.xr);
+      if (layersCountEl) layersCountEl.textContent = `${activeCount}/3`;
     };
 
     const setXrLaunchLabel = (text: string) => {
@@ -488,15 +566,17 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
       if (result === 'playing') {
         layers.audio = true;
         manualOff.audio = false;
-        if (audioStatusEl) audioStatusEl.textContent = `${Math.round(vol * 100)} %`;
+        if (audioStatusEl) audioStatusEl.textContent = `Reproduciendo · ${Math.round(vol * 100)} %`;
       } else if (result === 'blocked') {
         layers.audio = false;
         if (audioStatusEl) {
-          audioStatusEl.textContent = explicitUserGesture ? 'Pulsa 3.2 Audio' : 'Toca 3.2 Audio';
+          audioStatusEl.textContent = explicitUserGesture
+            ? 'Pulsa el interruptor para iniciar'
+            : 'Abre Capas para activar el audio';
         }
       } else {
         layers.audio = false;
-        if (audioStatusEl) audioStatusEl.textContent = 'Sin audio';
+        if (audioStatusEl) audioStatusEl.textContent = 'Web Audio no disponible';
       }
       syncLayerUI();
     };
@@ -505,7 +585,7 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
       audioEngine.disable();
       layers.audio = false;
       if (byUser) manualOff.audio = true;
-      if (audioStatusEl) audioStatusEl.textContent = 'Silencio';
+      if (audioStatusEl) audioStatusEl.textContent = 'En silencio';
       syncLayerUI();
     };
 
@@ -596,16 +676,16 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
       syncLayerUI();
     };
 
-    const onTextureChip = () => {
+    const onTextureSwitch = () => {
       layers.texture = !layers.texture;
       manualOff.texture = !layers.texture;
       syncLayerUI();
     };
-    const onAudioChip = () => {
+    const onAudioSwitch = () => {
       if (layers.audio) deactivateAudio(true);
       else void activateAudio(true);
     };
-    const onXrChip = () => {
+    const onXrSwitch = () => {
       if (layers.xr) deactivateXR(true);
       else void activateXR();
     };
@@ -619,18 +699,18 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
         void activateAudio(true);
       } else {
         audioEngine.setVolume(vol);
-        if (audioStatusEl) audioStatusEl.textContent = `${Math.round(vol * 100)} %`;
+        if (audioStatusEl) audioStatusEl.textContent = `Reproduciendo · ${Math.round(vol * 100)} %`;
       }
     };
 
-    textureChip?.addEventListener('click', onTextureChip);
-    audioChip?.addEventListener('click', onAudioChip);
-    xrChip?.addEventListener('click', onXrChip);
+    textureSwitch?.addEventListener('click', onTextureSwitch);
+    audioSwitch?.addEventListener('click', onAudioSwitch);
+    xrSwitch?.addEventListener('click', onXrSwitch);
     volumeInput?.addEventListener('input', onVolumeInput);
     cleanups.push(() => {
-      textureChip?.removeEventListener('click', onTextureChip);
-      audioChip?.removeEventListener('click', onAudioChip);
-      xrChip?.removeEventListener('click', onXrChip);
+      textureSwitch?.removeEventListener('click', onTextureSwitch);
+      audioSwitch?.removeEventListener('click', onAudioSwitch);
+      xrSwitch?.removeEventListener('click', onXrSwitch);
       volumeInput?.removeEventListener('input', onVolumeInput);
     });
 
@@ -657,7 +737,7 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
       xrFsBtn?.removeEventListener('click', onXrFs);
     });
 
-    // 3. Marcadores de navegación
+    // 3. Marcadores inferiores de navegación
     markersNav.replaceChildren();
     const markerButtons = slides.map((slide, idx) => {
       const btn = document.createElement('button');
@@ -694,9 +774,6 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
     const syncChromeForSlide = (idx: number) => {
       if (counterEl) {
         counterEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
-      }
-      if (railCaptionEl) {
-        railCaptionEl.textContent = slides[idx]?.dataset.railCaption || '';
       }
     };
 
@@ -935,19 +1012,31 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
       });
     });
 
-    // 5. Sincronización inicial silenciosa (respetando #3-1 / #3-2 / #3-3)
-    const initialHash = window.location.hash.replace(/^#/, '');
-    const hashIdx = slides.findIndex((s) => s.dataset.sectionId === initialHash);
-    if (hashIdx > 0) {
-      settledSlideIdx = hashIdx;
-      scrollToSlide(hashIdx, true);
-      updateNavButtons(hashIdx);
-      applyCumulativeLayersForSlide(hashIdx, false);
-    } else {
+    // 5. Sincronización inicial y escucha de cambios de hash (#3-1 / #3-2 / #3-3)
+    const syncFromHash = (instant: boolean) => {
+      const hash = window.location.hash.replace(/^#/, '');
+      const idx = slides.findIndex((s) => s.dataset.sectionId === hash);
+      if (idx >= 0) {
+        settledSlideIdx = idx;
+        scrollToSlide(idx, instant);
+        updateNavButtons(idx);
+        applyCumulativeLayersForSlide(idx, !instant);
+        return true;
+      }
+      return false;
+    };
+
+    if (!syncFromHash(true)) {
       syncChromeForSlide(0);
       updateNavButtons(0);
       syncLayerUI();
     }
+
+    const onHashChange = () => {
+      syncFromHash(false);
+    };
+    window.addEventListener('hashchange', onHashChange);
+    cleanups.push(() => window.removeEventListener('hashchange', onHashChange));
 
     const onPageHide = () => {
       audioEngine.dispose();

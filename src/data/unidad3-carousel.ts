@@ -1,7 +1,7 @@
 /**
  * Datos estructurados del Carrusel Acumulativo RA/RV de la Unidad III (Bloque 9: U3X-01..U3X-04).
  * Agrupa los subtemas reales de Unidad III en tres secciones progresivas:
- *   - 3.1 -> Capa 1: Textura visual persistente
+ *   - 3.1 -> Capa 1: Textura emblemática persistente (inspirada en el emblema UPII)
  *   - 3.2 -> Capa 2: Textura + Audio ambiental (Web Audio API)
  *   - 3.3 -> Capa 3: Textura + Audio + Escena interactiva 3D / RA-RV (Three.js + WebXR)
  */
@@ -13,7 +13,8 @@ export interface CarouselSubtopic {
   title: string;
   summary: string;
   highlights: readonly string[];
-  href: string; // relativo a /es/unidad-3/experiencia/ (ej. ../3-1-1-edicion-video/)
+  /** Ruta relativa bajo /es/unidad-3/ (se resuelve con BASE_URL absoluto en el componente) */
+  pathSegment: string;
   ctaLabel: string;
   image?: {
     baseName: string; // relativo a /images/temas/u3/
@@ -33,6 +34,7 @@ export interface CarouselSection {
   title: string;
   subtitle: string;
   markerName: string;
+  markerShort: string;
   layerKey: 'texture' | 'audio' | 'xr';
   layerBadge: string;
   layerSummary: string;
@@ -48,11 +50,12 @@ export const UNIT3_CAROUSEL_SECTIONS: readonly CarouselSection[] = [
     title: 'Edición y Posproducción de Video Digital',
     subtitle: 'Montaje no lineal (NLE), parámetros de señal de video, composición nodal y automatización en servidor.',
     markerName: 'Ir a sección 3.1: Edición de video y Capa Textura',
+    markerShort: '3.1 · Edición',
     layerKey: 'texture',
-    layerBadge: 'Capa 1 · Textura',
+    layerBadge: 'Capa 1 · Textura UPII',
     layerSummary:
-      'Activa una retícula táctil y grano óptico editorial en el fondo del lienzo. Esta textura visual permanece encendida al avanzar hacia 3.2 y 3.3.',
-    activeLayersList: ['Textura visual'],
+      'Despliega una trama de escamas emplumadas y filigrana grabada del emblema UPII sobre el fondo, persistente al avanzar a 3.2 y 3.3.',
+    activeLayersList: ['Textura UPII'],
     subtopics: [
       {
         id: 'u3-tab-3-1-1',
@@ -66,7 +69,7 @@ export const UNIT3_CAROUSEL_SECTIONS: readonly CarouselSection[] = [
           'Corrección primaria y etalonaje asistidos por Histograma, Waveform y Vectorscopio.',
           'Streaming adaptativo (ABR) con escalera de bitrates y manifiestos .m3u8 / .mpd.',
         ],
-        href: '../3-1-1-edicion-video/',
+        pathSegment: '3-1-1-edicion-video',
         ctaLabel: 'Leer tema 3.1.1 completo',
         image: {
           baseName: '3-1-1-panel-etalonaje-davinci',
@@ -89,7 +92,7 @@ export const UNIT3_CAROUSEL_SECTIONS: readonly CarouselSection[] = [
           'Ecosistema abierto multiplataforma con Kdenlive, Shotcut, Natron y Blender VSE.',
           'Automatización backend con FFmpeg (libavcodec/libavformat) para transcodificación y empaquetado HLS/DASH.',
         ],
-        href: '../3-1-2-herramientas/',
+        pathSegment: '3-1-2-herramientas',
         ctaLabel: 'Leer tema 3.1.2 completo',
         image: {
           baseName: '3-1-2-editor-nle-kdenlive',
@@ -109,11 +112,12 @@ export const UNIT3_CAROUSEL_SECTIONS: readonly CarouselSection[] = [
     title: 'Autoría Multimedia, Originalidad y Registro Legal',
     subtitle: 'Sistemas de autoría visual, auditoría de código y activos criptográficos, y marco jurídico mexicano (LFDA / INDAUTOR).',
     markerName: 'Ir a sección 3.2: Autoría, registro y Capa Audio',
+    markerShort: '3.2 · Autoría',
     layerKey: 'audio',
     layerBadge: 'Capa 2 · + Audio',
     layerSummary:
-      'Conserva la textura visual de 3.1 y suma una atmósfera sonora ambiental generada en vivo con Web Audio API (con control de volumen y silencio).',
-    activeLayersList: ['Textura visual', 'Audio ambiental'],
+      'Conserva la textura emblemática de 3.1 y suma una atmósfera sonora ambiental generada en vivo con Web Audio API.',
+    activeLayersList: ['Textura UPII', 'Audio ambiental'],
     subtopics: [
       {
         id: 'u3-tab-3-2-1',
@@ -127,7 +131,7 @@ export const UNIT3_CAROUSEL_SECTIONS: readonly CarouselSection[] = [
           'Extensibilidad por scripting sin perder rapidez de prototipado visual.',
           'Alineación directa con el Mapa de Navegación y Fichas Técnicas de MEDESME.',
         ],
-        href: '../3-2-1-software-autoria/',
+        pathSegment: '3-2-1-software-autoria',
         ctaLabel: 'Leer tema 3.2.1 completo',
         image: {
           baseName: '3-2-1-autoria-nodal-3d',
@@ -150,7 +154,7 @@ export const UNIT3_CAROUSEL_SECTIONS: readonly CarouselSection[] = [
           'Huellas criptográficas inmutables SHA-256 frente a huellas perceptuales (pHash) resistentes a recompresión.',
           'Estándar abierto C2PA para firmar criptográficamente la cadena de creación y edición multimedia.',
         ],
-        href: '../3-2-2-software-originalidad/',
+        pathSegment: '3-2-2-software-originalidad',
         ctaLabel: 'Leer tema 3.2.2 completo',
         image: {
           baseName: '3-2-2-analisis-codigo-sonarqube',
@@ -174,7 +178,7 @@ export const UNIT3_CAROUSEL_SECTIONS: readonly CarouselSection[] = [
           'Expediente RPDA-01 ante INDAUTOR con código fuente, ejecutable y memoria descriptiva.',
           'Licenciamiento informado: Copyright, Creative Commons (BY/SA/NC/ND) y software libre (MIT, Apache 2.0, GPL v3).',
         ],
-        href: '../3-2-3-registro/',
+        pathSegment: '3-2-3-registro',
         ctaLabel: 'Leer tema 3.2.3 completo',
         image: {
           baseName: '3-2-3-biblioteca-vasconcelos-cdmx',
@@ -194,11 +198,12 @@ export const UNIT3_CAROUSEL_SECTIONS: readonly CarouselSection[] = [
     title: 'Planeación Disruptiva e Integración RA/RV',
     subtitle: 'Hoja de ruta MEDESME + ISO/IEC/IEEE + AESS, escenario 3D/WebXR interactivo en vivo y evaluación final en Realidad Aumentada.',
     markerName: 'Ir a sección 3.3: Planeación, escenario 3D/RA-RV y Cuestionario',
+    markerShort: '3.3 · RA/RV',
     layerKey: 'xr',
     layerBadge: 'Capa 3 · + RA/RV',
     layerSummary:
-      'Culmina la experiencia acumulativa: mantiene la textura de 3.1 y el audio de 3.2, sumando un escenario 3D Three.js interactivo reactivo al audio y compatible con WebXR RA/RV.',
-    activeLayersList: ['Textura visual', 'Audio ambiental', 'Escena 3D / RA-RV'],
+      'Culmina la experiencia acumulativa: conserva la textura UPII y el audio de 3.2, sumando el escenario 3D Three.js reactivo compatible con WebXR.',
+    activeLayersList: ['Textura UPII', 'Audio ambiental', 'Escena 3D / RA-RV'],
     subtopics: [
       {
         id: 'u3-tab-3-3-1',
@@ -212,7 +217,7 @@ export const UNIT3_CAROUSEL_SECTIONS: readonly CarouselSection[] = [
           'Etapas 4–6: Desarrollo iterativo con gobernanza AESS, pruebas piloto ISO 9241-11, registro INDAUTOR y despliegue CDN.',
           'Integra en un solo proyecto real todos los medios vistos en las Unidades I, II y III.',
         ],
-        href: '../3-2-bis-etapas-planeacion/',
+        pathSegment: '3-2-bis-etapas-planeacion',
         ctaLabel: 'Leer tema de planeación completo',
         image: {
           baseName: '3-2-bis-planeacion-agil-scrum',
@@ -235,8 +240,8 @@ export const UNIT3_CAROUSEL_SECTIONS: readonly CarouselSection[] = [
           'Retroalimentación pedagógica inmediata por pregunta y puntuación final.',
           'Compatible con sesión inmersiva de Realidad Aumentada en dispositivos WebXR o modo 2D universal.',
         ],
-        href: '../cuestionario/',
-        ctaLabel: '🥽 Iniciar Cuestionario Unidad III',
+        pathSegment: 'cuestionario',
+        ctaLabel: 'Iniciar Cuestionario Unidad III',
       },
     ],
   },

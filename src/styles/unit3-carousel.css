@@ -1,10 +1,10 @@
 /* ==========================================================================
    UNIDAD III — EXPERIENCIA CARRUSEL ACUMULATIVA RA/RV (Bloque 9: U3X-01..04)
-   Diseño arquitectónico de un solo viewport (inspirado en Agent Wave + craft):
-     - Sin barras laterales visibles (modo foco real, ancho limpio)
-     - Una barra de mando superior unificada + un escenario limpio por slide
-     - Cero tarjetas anidadas innecesarias, cero emojis como iconos (SVG inline)
-     - 3 capas acumulativas: 3.1 Textura -> 3.2 + Audio -> 3.3 + Escena 3D/WebXR
+   Diseño arquitectónico despejado en un solo viewport:
+     - Barra superior minimalista: identidad + disparador único "Capas" (popover) + Anterior/Siguiente
+     - Textura emblemática UPII: trama geométrica de escamas emplumadas + filigrana del nuevo logo
+     - Paneles de subtemas sin bloqueo de clics (hidden="until-found" con pointer-events: none)
+     - 3 capas acumulativas: 3.1 Textura UPII -> 3.2 + Audio -> 3.3 + Escena 3D/WebXR
    ========================================================================== */
 
 /* Modo foco sobre Starlight splash: anula tarjeta y topes de content.css/toc.css sin FOUC */
@@ -52,12 +52,12 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
    ========================================================================== */
 .u3x-shell {
   --u3-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --u3-bg: #F3F6F4;
-  --u3-surface: rgba(255, 255, 255, 0.84);
+  --u3-bg: #F1F6F3;
+  --u3-surface: rgba(255, 255, 255, 0.8);
   --u3-surface-solid: #FFFFFF;
-  --u3-surface-subtle: rgba(0, 100, 58, 0.055);
+  --u3-surface-subtle: rgba(0, 100, 58, 0.06);
   --u3-border: rgba(15, 23, 42, 0.11);
-  --u3-border-strong: rgba(0, 100, 58, 0.3);
+  --u3-border-strong: rgba(0, 100, 58, 0.32);
   --u3-accent: #00643A;
   --u3-accent-ink: #004728;
   --u3-gold: #B08511;
@@ -65,19 +65,22 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
   --u3-muted: #475569;
   --u3-track: #CBD5E1;
   --u3-shadow: 0 18px 44px rgba(0, 42, 24, 0.08), 0 1px 2px rgba(0, 42, 24, 0.05);
-  --u3-rim-a: rgba(0, 100, 58, 0.28);
-  --u3-rim-b: rgba(0, 100, 58, 0.06);
-  --u3-texture-line: rgba(0, 100, 58, 0.095);
-  --u3-texture-dot: rgba(176, 133, 17, 0.24);
+  --u3-rim-a: rgba(0, 100, 58, 0.3);
+  --u3-rim-b: rgba(0, 100, 58, 0.07);
+  --u3-scales-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none'%3E%3Cpath d='M0 48 A48 48 0 0 1 96 48 M-48 96 A48 48 0 0 1 48 96 M48 96 A48 48 0 0 1 144 96' stroke='%2300643A' stroke-opacity='0.14' stroke-width='1.15'/%3E%3Cpath d='M12 48 A36 36 0 0 1 84 48 M-36 96 A36 36 0 0 1 36 96 M60 96 A36 36 0 0 1 132 96' stroke='%23B08511' stroke-opacity='0.14' stroke-width='0.85' stroke-dasharray='3 4'/%3E%3Cpath d='M48 16 L54 28 L48 34 L42 28 Z M0 64 L6 76 L0 82 L-6 76 Z M96 64 L102 76 L96 82 L90 76 Z' stroke='%2300643A' stroke-opacity='0.11' stroke-width='0.9'/%3E%3Ccircle cx='48' cy='48' r='2' fill='%23B08511' fill-opacity='0.26'/%3E%3Ccircle cx='0' cy='96' r='2' fill='%23B08511' fill-opacity='0.26'/%3E%3Ccircle cx='96' cy='96' r='2' fill='%23B08511' fill-opacity='0.26'/%3E%3C/g%3E%3C/svg%3E");
+  --u3-ring-color: rgba(0, 100, 58, 0.22);
+  --u3-ring-gold: rgba(176, 133, 17, 0.28);
+  --u3-crest-opacity: 0.14;
+  --u3-crest-secondary-opacity: 0.085;
 
   position: relative;
   isolation: isolate;
   overflow-x: clip;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  gap: 0.45rem;
+  gap: 0.5rem;
   min-height: calc(100dvh - var(--sl-nav-height, 64px) - 44px);
-  padding: 0.45rem 0 0.85rem;
+  padding: 0.4rem 0 0.45rem;
   color: var(--u3-text);
   box-sizing: border-box;
   -webkit-font-smoothing: antialiased;
@@ -91,11 +94,11 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
 
 :root[data-theme='dark'] .u3x-shell {
   --u3-bg: #04100A;
-  --u3-surface: rgba(7, 22, 14, 0.8);
+  --u3-surface: rgba(7, 22, 14, 0.78);
   --u3-surface-solid: #081A10;
   --u3-surface-subtle: rgba(212, 175, 55, 0.09);
   --u3-border: rgba(244, 232, 193, 0.14);
-  --u3-border-strong: rgba(212, 175, 55, 0.45);
+  --u3-border-strong: rgba(212, 175, 55, 0.44);
   --u3-accent: #D4AF37;
   --u3-accent-ink: #F4E8C1;
   --u3-gold: #D4AF37;
@@ -105,25 +108,28 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
   --u3-shadow: 0 22px 54px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   --u3-rim-a: rgba(244, 232, 193, 0.34);
   --u3-rim-b: rgba(212, 175, 55, 0.08);
-  --u3-texture-line: rgba(212, 175, 55, 0.11);
-  --u3-texture-dot: rgba(16, 185, 129, 0.25);
+  --u3-scales-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none'%3E%3Cpath d='M0 48 A48 48 0 0 1 96 48 M-48 96 A48 48 0 0 1 48 96 M48 96 A48 48 0 0 1 144 96' stroke='%23D4AF37' stroke-opacity='0.14' stroke-width='1.1'/%3E%3Cpath d='M12 48 A36 36 0 0 1 84 48 M-36 96 A36 36 0 0 1 36 96 M60 96 A36 36 0 0 1 132 96' stroke='%2310B981' stroke-opacity='0.15' stroke-width='0.85' stroke-dasharray='3 4'/%3E%3Cpath d='M48 16 L54 28 L48 34 L42 28 Z M0 64 L6 76 L0 82 L-6 76 Z M96 64 L102 76 L96 82 L90 76 Z' stroke='%23D4AF37' stroke-opacity='0.12' stroke-width='0.9'/%3E%3Ccircle cx='48' cy='48' r='2' fill='%23D4AF37' fill-opacity='0.28'/%3E%3Ccircle cx='0' cy='96' r='2' fill='%23D4AF37' fill-opacity='0.28'/%3E%3Ccircle cx='96' cy='96' r='2' fill='%23D4AF37' fill-opacity='0.28'/%3E%3C/g%3E%3C/svg%3E");
+  --u3-ring-color: rgba(16, 185, 129, 0.22);
+  --u3-ring-gold: rgba(212, 175, 55, 0.3);
+  --u3-crest-opacity: 0.17;
+  --u3-crest-secondary-opacity: 0.1;
 }
 
 /* Coreografía sutil de entrada (visible siempre si JS o animaciones fallan) */
 @media (prefers-reduced-motion: no-preference) {
   .u3x-enter {
-    animation: u3xFadeUp 0.6s var(--u3-ease) both;
+    animation: u3xFadeUp 0.55s var(--u3-ease) both;
   }
 
   .u3x-enter--delay {
-    animation-delay: 0.09s;
+    animation-delay: 0.08s;
   }
 }
 
 @keyframes u3xFadeUp {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -132,23 +138,19 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
 }
 
 /* ==========================================================================
-   CAPA 1 (3.1): TEXTURA VISUAL PERSISTENTE + GRANO EDITORIAL
+   CAPA 1 (3.1): TEXTURA EMBLEMÁTICA UPII (ESCAMAS EMPLUMADAS + FILIGRANA)
    ========================================================================== */
 .u3x-texture-layer {
   position: fixed;
   inset: var(--sl-nav-height, 64px) 0 40px 0;
   z-index: -2;
   pointer-events: none;
+  overflow: hidden;
   opacity: 0;
   background-color: var(--u3-bg);
   background-image:
-    radial-gradient(ellipse 68% 55% at 15% 0%, rgba(0, 100, 58, 0.12), transparent 68%),
-    radial-gradient(ellipse 58% 48% at 88% 100%, rgba(212, 175, 55, 0.13), transparent 65%),
-    radial-gradient(var(--u3-texture-dot) 1.2px, transparent 1.2px),
-    linear-gradient(to right, var(--u3-texture-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--u3-texture-line) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 28px 28px, 56px 56px, 56px 56px;
-  background-position: 0 0, 0 0, 14px 14px, 0 0, 0 0;
+    radial-gradient(ellipse 68% 58% at 14% 8%, rgba(0, 100, 58, 0.13), transparent 68%),
+    radial-gradient(ellipse 60% 54% at 86% 90%, rgba(212, 175, 55, 0.15), transparent 66%);
 }
 
 .u3x-shell[data-layer-texture='on'] .u3x-texture-layer {
@@ -157,11 +159,103 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
 
 .u3x-shell[data-layer-audio='on'] .u3x-texture-layer {
   background-image:
-    radial-gradient(ellipse 72% 58% at 18% 0%, rgba(0, 135, 80, 0.17), transparent 68%),
-    radial-gradient(ellipse 62% 52% at 85% 96%, rgba(212, 175, 55, 0.2), transparent 66%),
-    radial-gradient(var(--u3-texture-dot) 1.2px, transparent 1.2px),
-    linear-gradient(to right, var(--u3-texture-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--u3-texture-line) 1px, transparent 1px);
+    radial-gradient(ellipse 72% 62% at 16% 8%, rgba(0, 138, 82, 0.19), transparent 68%),
+    radial-gradient(ellipse 64% 58% at 84% 88%, rgba(212, 175, 55, 0.22), transparent 66%);
+}
+
+/* Trama geométrica guilloché de escamas y plumas inspirada en la serpiente emplumada UPII */
+.u3x-texture-scales {
+  position: absolute;
+  inset: 0;
+  background-image: var(--u3-scales-svg);
+  background-size: 96px 96px;
+  background-position: center;
+  mask-image: radial-gradient(ellipse 92% 88% at 50% 50%, #000 45%, rgba(0, 0, 0, 0.35) 100%);
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 50%, #000 45%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+/* Filigrana monumental del nuevo emblema UPII integrada al lienzo de fondo */
+.u3x-texture-crest {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.u3x-texture-crest picture,
+.u3x-texture-crest img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.u3x-texture-crest--primary {
+  right: clamp(-70px, -2vw, -10px);
+  bottom: clamp(-60px, -3vh, -12px);
+  width: clamp(280px, 34vw, 440px);
+  height: clamp(280px, 34vw, 440px);
+}
+
+.u3x-texture-crest--primary img {
+  opacity: var(--u3-crest-opacity);
+  filter: saturate(0.8) contrast(1.06) drop-shadow(0 0 26px rgba(212, 175, 55, 0.22));
+  transition: opacity 0.55s ease, transform 0.7s var(--u3-ease);
+}
+
+.u3x-shell[data-layer-audio='on'] .u3x-texture-crest--primary img {
+  opacity: calc(var(--u3-crest-opacity) + 0.05);
+}
+
+.u3x-texture-crest--secondary {
+  left: clamp(-68px, -3vw, -16px);
+  top: clamp(-36px, -1.5vh, 4px);
+  width: clamp(180px, 21vw, 270px);
+  height: clamp(180px, 21vw, 270px);
+  transform: rotate(-10deg);
+}
+
+.u3x-texture-crest--secondary img {
+  opacity: var(--u3-crest-secondary-opacity);
+  filter: saturate(0.65) contrast(1.05);
+}
+
+/* Anillos concéntricos de trazo arquitectónico alrededor de la filigrana principal */
+.u3x-texture-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.u3x-texture-ring--outer {
+  inset: -6%;
+  border: 1.25px dashed var(--u3-ring-gold);
+}
+
+.u3x-texture-ring--inner {
+  inset: 6%;
+  border: 1px solid var(--u3-ring-color);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .u3x-texture-ring--outer {
+    animation: u3xRingOrbit 78s linear infinite;
+  }
+
+  .u3x-texture-layer,
+  .u3x-grain-layer {
+    transition: opacity 0.45s ease;
+  }
+}
+
+@keyframes u3xRingOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .u3x-grain-layer {
@@ -175,18 +269,11 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
 }
 
 .u3x-shell[data-layer-texture='on'] .u3x-grain-layer {
-  opacity: 0.22;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .u3x-texture-layer,
-  .u3x-grain-layer {
-    transition: opacity 0.45s ease;
-  }
+  opacity: 0.2;
 }
 
 /* ==========================================================================
-   BARRA DE MANDO UNIFICADA (1 sola fila limpia en escritorio)
+   BARRA SUPERIOR MINIMALISTA (IDENTIDAD + DISPARADOR "CAPAS" + FLECHAS)
    ========================================================================== */
 .u3x-command-bar {
   position: relative;
@@ -194,8 +281,8 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.65rem 1rem;
-  padding: 0.58rem 0.9rem;
+  gap: 0.6rem 1rem;
+  padding: 0.56rem 0.9rem;
   border-radius: 16px;
   background: var(--u3-surface);
   border: 1px solid var(--u3-border);
@@ -258,32 +345,33 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
   white-space: nowrap;
 }
 
-.u3x-layers-cluster {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.55rem 0.85rem;
-}
-
-.u3x-layers-pills {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.u3x-layer-chip {
+.u3x-command-controls {
   display: inline-flex;
   align-items: center;
-  gap: 0.38rem;
-  min-block-size: 2.1rem;
-  padding: 0.22rem 0.68rem;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.u3x-controls-sep {
+  inline-size: 1px;
+  block-size: 1.45rem;
+  background: var(--u3-border);
+  flex-shrink: 0;
+}
+
+/* Botón único compacto "Capas 1/3" que abre el popover de controles sensoriales */
+.u3x-layers-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  min-block-size: 2.35rem;
+  padding: 0.34rem 0.85rem;
   border-radius: 999px;
   border: 1px solid var(--u3-border-strong);
-  background: transparent;
-  color: var(--u3-muted);
+  background: var(--u3-surface-solid);
+  color: var(--u3-text);
   font-family: inherit;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 650;
   letter-spacing: -0.01em;
   cursor: pointer;
@@ -291,62 +379,246 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.u3x-layer-chip:hover {
-  color: var(--u3-text);
+.u3x-layers-trigger:hover {
   border-color: var(--u3-accent);
+  background: var(--u3-surface-subtle);
 }
 
-.u3x-layer-chip__dot {
-  inline-size: 0.45rem;
-  block-size: 0.45rem;
+.u3x-layers-trigger[aria-expanded='true'] {
+  border-color: var(--u3-accent);
+  background: var(--u3-surface-subtle);
+  color: var(--u3-accent-ink);
+}
+
+.u3x-layers-trigger__chevron {
+  transition: transform 0.22s var(--u3-ease);
+}
+
+.u3x-layers-trigger[aria-expanded='true'] .u3x-layers-trigger__chevron {
+  transform: rotate(180deg);
+}
+
+.u3x-layers-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+}
+
+.u3x-layers-dot {
+  inline-size: 0.44rem;
+  block-size: 0.44rem;
   border-radius: 50%;
-  background: currentColor;
-  opacity: 0.4;
+  background: var(--u3-track);
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.u3x-layer-chip[aria-pressed='true'] {
+.u3x-layers-dot[data-active='true'] {
+  background: var(--u3-accent);
+  transform: scale(1.1);
+}
+
+.u3x-layers-trigger__count {
+  font-family: var(--sl-font-mono);
+  font-size: 0.7rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  background: var(--u3-surface-subtle);
+  color: var(--u3-accent-ink);
+}
+
+/* ==========================================================================
+   PANEL FLOTANTE DE CAPAS (POPOVER API + ANCHOR POSITIONING CON FALLBACK)
+   ========================================================================== */
+.u3x-layers-popover {
+  width: min(20.5rem, calc(100vw - 1.5rem));
+  padding: 0.9rem 0.95rem;
+  border-radius: 16px;
+  border: 1px solid var(--u3-border-strong);
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--u3-text);
+  box-shadow: 0 22px 48px rgba(0, 36, 20, 0.18), 0 2px 6px rgba(0, 36, 20, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+:root[data-theme='dark'] .u3x-layers-popover {
+  background: rgba(7, 24, 15, 0.96);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Anclaje nativo condicionado a @supports (Modern Web Guidance: viewport-aware-dropdowns) */
+@supports (position-area: block-end) {
+  .u3x-layers-popover[popover] {
+    inset: auto;
+    margin: 0.45rem 0 0;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
+
+@supports not (position-area: block-end) {
+  .u3x-layers-popover[popover] {
+    position: fixed;
+    inset: auto 0.75rem 3.25rem auto;
+    margin: 0;
+  }
+}
+
+@supports not selector(:popover-open) {
+  .u3x-layers-popover[popover]:not(.is-fallback-open) {
+    display: none;
+  }
+
+  .u3x-layers-popover[popover].is-fallback-open {
+    display: block;
+    position: fixed;
+    inset: calc(var(--sl-nav-height, 64px) + 4.4rem) 1rem auto auto;
+    z-index: 120;
+  }
+}
+
+.u3x-layers-popover__head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.65rem;
+  border-bottom: 1px solid var(--u3-border);
+}
+
+.u3x-layers-popover__title {
+  font-size: 0.84rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  color: var(--u3-text);
+}
+
+.u3x-layers-popover__sub {
+  font-size: 0.72rem;
+  color: var(--u3-muted);
+}
+
+.u3x-layers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.68rem;
+}
+
+.u3x-layer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.u3x-layer-row--audio {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.45rem;
+  padding: 0.55rem 0.65rem;
+  margin-inline: -0.35rem;
+  border-radius: 12px;
+  background: var(--u3-surface-subtle);
+}
+
+.u3x-layer-row__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.u3x-layer-row__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.u3x-layer-row__name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--u3-text);
+}
+
+.u3x-layer-row__desc {
+  font-size: 0.7rem;
+  line-height: 1.3;
+  color: var(--u3-muted);
+}
+
+/* Interruptor accesible role="switch" con contraste sólido */
+.u3x-switch {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: 2.65rem;
+  block-size: 1.5rem;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1.5px solid var(--u3-border-strong);
+  background: var(--u3-track);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.u3x-switch__thumb {
+  display: block;
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  transform: translateX(0);
+  transition: transform 0.22s var(--u3-ease);
+}
+
+.u3x-switch[aria-checked='true'] {
   background: #00643A;
   border-color: #00643A;
-  color: #FFFFFF;
 }
 
-:root[data-theme='dark'] .u3x-layer-chip[aria-pressed='true'] {
+:root[data-theme='dark'] .u3x-switch[aria-checked='true'] {
   background: #D4AF37;
   border-color: #D4AF37;
-  color: #05130C;
 }
 
-.u3x-layer-chip[aria-pressed='true'] .u3x-layer-chip__dot {
-  opacity: 1;
+.u3x-switch[aria-checked='true'] .u3x-switch__thumb {
+  transform: translateX(1.12rem);
 }
 
-.u3x-layer-plus {
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--u3-muted);
-  opacity: 0.65;
+:root[data-theme='dark'] .u3x-switch[aria-checked='true'] .u3x-switch__thumb {
+  background: #05130C;
 }
 
 .u3x-volume-box {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.4rem;
-  padding-inline-start: 0.55rem;
-  border-inline-start: 1px solid var(--u3-border);
+  gap: 0.55rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--u3-border);
 }
 
 .u3x-volume-label {
   display: inline-flex;
   align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 600;
   color: var(--u3-muted);
+  white-space: nowrap;
 }
 
-.u3x-audio-status {
+.u3x-volume-pct {
   font-family: var(--sl-font-mono);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--u3-muted);
-  min-inline-size: 3.4rem;
+  color: var(--u3-accent-ink);
+  min-inline-size: 2.5rem;
+  text-align: right;
 }
 
 /* Native <input type="range"> siguiendo Modern Web Guidance (slider) */
@@ -361,8 +633,9 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
   --control-value: 35;
   --slider-progress: calc(progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%);
   appearance: none;
-  inline-size: 4.8rem;
-  block-size: 2rem;
+  flex: 1 1 auto;
+  min-inline-size: 4.5rem;
+  block-size: 1.85rem;
   margin: 0;
   padding: 0;
   border: 0;
@@ -417,12 +690,6 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
   background: var(--slider-fill-color);
 }
 
-.u3x-command-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
 /* ==========================================================================
    BOTONES PÍLDORA TÁCTILES (surfaces-and-buttons: sweep shine + arrow nudge)
    ========================================================================== */
@@ -434,7 +701,7 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  min-block-size: 2.3rem;
+  min-block-size: 2.35rem;
   padding: 0.4rem 0.95rem;
   border-radius: 999px;
   font-family: inherit;
@@ -453,17 +720,6 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
   min-block-size: 2.15rem;
   padding: 0.34rem 0.82rem;
   font-size: 0.76rem;
-}
-
-.u3x-pill-btn--ghost {
-  background: var(--u3-surface-solid);
-  border: 1px solid var(--u3-border-strong);
-  color: var(--u3-text);
-}
-
-.u3x-pill-btn--ghost:hover {
-  border-color: var(--u3-accent);
-  background: var(--u3-surface-subtle);
 }
 
 .u3x-pill-btn--solid {
@@ -499,7 +755,7 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
 }
 
 .u3x-cta-primary {
-  padding: 0.45rem 0.5rem 0.45rem 1.15rem;
+  padding: 0.44rem 0.5rem 0.44rem 1.15rem;
   gap: 0.75rem;
   min-block-size: 2.65rem;
   font-size: 0.85rem;
@@ -569,50 +825,16 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
    ========================================================================== */
 .u3-carousel {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto;
   gap: 0.5rem;
   min-width: 0;
   min-height: 0;
 }
 
-.u3-carousel-rail-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  padding: 0 0.25rem;
-}
-
-.u3-rail-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-width: 0;
-  flex: 1 1 260px;
-}
-
-.u3-rail-dot {
-  inline-size: 0.48rem;
-  block-size: 0.48rem;
-  border-radius: 50%;
-  background: var(--u3-accent);
-  flex-shrink: 0;
-}
-
-.u3-rail-hint {
-  font-size: 0.8rem;
-  color: var(--u3-muted);
-  line-height: 1.35;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .u3-carousel-controls {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.42rem;
   flex-shrink: 0;
 }
 
@@ -620,21 +842,19 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.38rem;
-  min-inline-size: 2.75rem;
+  gap: 0.35rem;
+  min-inline-size: 2.5rem;
   min-block-size: 2.35rem;
-  padding: 0.38rem 0.85rem;
+  padding: 0.35rem 0.82rem;
   border-radius: 999px;
   border: 1px solid var(--u3-border-strong);
-  background: var(--u3-surface);
+  background: var(--u3-surface-solid);
   color: var(--u3-text);
   font-family: inherit;
   font-size: 0.78rem;
   font-weight: 650;
   cursor: pointer;
   touch-action: manipulation;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
@@ -687,12 +907,12 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
   width: 100%;
   min-width: 100%;
   scroll-snap-align: start;
-  padding: clamp(1rem, 2vw, 1.45rem) clamp(1.1rem, 2.4vw, 1.95rem);
+  padding: clamp(0.85rem, 1.55vw, 1.2rem) clamp(1.05rem, 2.2vw, 1.8rem);
   border-radius: 22px;
   background: var(--u3-surface);
   border: 1px solid var(--u3-border);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .u3-slide::before {
@@ -791,15 +1011,9 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
   color: var(--u3-accent-ink);
 }
 
-.u3-slide__stack-tag {
-  font-size: 0.74rem;
-  color: var(--u3-muted);
-  margin-inline-start: auto;
-}
-
 .u3-slide__title {
-  margin: 0 0 0.3rem 0;
-  font-size: clamp(1.38rem, 2.35vw, 1.98rem);
+  margin: 0 0 0.22rem 0;
+  font-size: clamp(1.28rem, 2.1vw, 1.78rem);
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.03em;
@@ -809,9 +1023,9 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
 }
 
 .u3-slide__subtitle {
-  margin: 0 0 0.85rem 0;
-  font-size: 0.9rem;
-  line-height: 1.48;
+  margin: 0 0 0.6rem 0;
+  font-size: 0.88rem;
+  line-height: 1.44;
   color: var(--u3-muted);
   max-width: 62ch;
 }
@@ -822,7 +1036,7 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
 .u3-tabs {
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
+  gap: 0.68rem;
   min-width: 0;
   flex: 1;
 }
@@ -877,7 +1091,7 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
   border-block-end: 3px solid var(--u3-accent);
 }
 
-/* Todos los paneles comparten la misma celda Grid; cero bordes/padding en [role="tabpanel"] */
+/* Todos los paneles comparten la misma celda Grid; los ocultos NO deben interceptar clics */
 .u3-tabpanels {
   display: grid;
   min-width: 0;
@@ -887,6 +1101,12 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
 .u3-tabpanel {
   grid-area: 1 / 1;
   min-width: 0;
+}
+
+/* Evita que un panel hidden="until-found" posterior en el DOM tape clics sobre el panel activo */
+.u3-tabpanel[hidden] {
+  pointer-events: none;
+  align-self: start;
 }
 
 /* Sin borde/fondo duplicado: fluye directo sobre el lienzo de la diapositiva */
@@ -942,7 +1162,7 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem;
-  margin-top: 0.25rem;
+  margin-top: 0.3rem;
 }
 
 /* Plano visual fotográfico con scrim inferior limpio (media integration) */
@@ -1117,8 +1337,8 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
   align-items: center;
   justify-content: center;
   min-inline-size: 2.75rem;
-  min-block-size: 2.5rem;
-  padding: 0.36rem 1rem;
+  min-block-size: 2.45rem;
+  padding: 0.34rem 0.98rem;
   border-radius: 999px;
   border: 1px solid var(--u3-border-strong);
   background: var(--u3-surface);
@@ -1159,7 +1379,8 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
    ========================================================================== */
 .u3x-pill-btn:focus-visible,
 .u3x-icon-btn:focus-visible,
-.u3x-layer-chip:focus-visible,
+.u3x-layers-trigger:focus-visible,
+.u3x-switch:focus-visible,
 .u3x-volume-range:focus-visible,
 .u3-carousel-btn:focus-visible,
 .u3-carousel-track:focus-visible,
@@ -1197,48 +1418,35 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
   .u3-xr-stage {
     min-height: 270px;
   }
-
-  .u3x-volume-box {
-    border-inline-start: 0;
-    padding-inline-start: 0;
-  }
 }
 
 @media (max-width: 640px) {
   .u3x-command-bar {
-    padding: 0.65rem 0.75rem;
-    gap: 0.55rem;
+    padding: 0.6rem 0.75rem;
+    gap: 0.5rem;
   }
 
   .u3x-heading {
     white-space: normal;
-    font-size: 0.98rem;
+    font-size: 0.96rem;
   }
 
-  .u3x-command-actions {
+  .u3x-command-controls {
     width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    justify-content: space-between;
   }
 
-  .u3x-pill-btn {
-    min-block-size: 2.75rem;
+  .u3x-controls-sep {
+    display: none;
   }
 
-  .u3x-layer-chip {
-    min-block-size: 2.4rem;
-    padding: 0.22rem 0.58rem;
-    font-size: 0.73rem;
-  }
-
-  .u3-rail-hint {
-    white-space: normal;
-    font-size: 0.75rem;
+  .u3x-layers-trigger {
+    min-block-size: 2.65rem;
   }
 
   .u3-carousel-btn {
-    min-block-size: 2.75rem;
-    padding: 0.35rem 0.7rem;
+    min-block-size: 2.65rem;
+    padding: 0.35rem 0.72rem;
   }
 
   .u3-carousel-btn__text {
@@ -1253,10 +1461,6 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
   .u3-slide__ghost {
     font-size: 3.8rem;
     opacity: 0.04;
-  }
-
-  .u3-slide__stack-tag {
-    margin-inline-start: 0;
   }
 
   .u3-slide__title {
@@ -1277,6 +1481,10 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
     padding: 0.35rem 0.8rem;
     font-size: 0.75rem;
   }
+
+  .u3x-texture-crest--secondary {
+    display: none;
+  }
 }
 
 @media (forced-colors: active) {
@@ -1288,18 +1496,20 @@ main[data-pagefind-body]:has([data-u3x-root]) .sl-markdown-content {
   }
 
   .u3x-command-bar,
+  .u3x-layers-popover,
   .u3-slide,
   .u3-media-frame,
   .u3-xr-stage,
   .u3-carousel-btn,
   .u3-marker-btn,
-  .u3x-layer-chip,
+  .u3x-layers-trigger,
+  .u3x-switch,
   .u3x-pill-btn {
     border: 1px solid CanvasText;
   }
 
   .u3-marker-btn[aria-current='true'],
-  .u3x-layer-chip[aria-pressed='true'] {
+  .u3x-switch[aria-checked='true'] {
     background: Highlight;
     color: HighlightText;
     border-color: Highlight;
