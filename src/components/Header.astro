@@ -59,9 +59,18 @@ if (topicMatch) {
       <span class="hamburger-bar"></span>
     </button>
 
-    <a href={homeHref} class="header-logos sl-flex" title="Ir al Inicio" aria-label="Ir al Inicio">
-      <img src={siteBrand.ipnLogoUrl} alt={siteBrand.ipnLogoAlt} width="44" height="44" />
-      <img src={siteBrand.upiicsaLogoUrl} alt={siteBrand.upiicsaLogoAlt} width="44" height="44" />
+    <a href={homeHref} class="header-logos sl-flex" title="Ir al Inicio — UPII" aria-label="Ir al Inicio — UPII">
+      <picture class="header-upii-mark">
+        <source type="image/avif" srcset={siteBrand.upiiLogo96Avif} />
+        <source type="image/webp" srcset={siteBrand.upiiLogo96Webp} />
+        <img
+          src={siteBrand.upiiLogo96Webp}
+          alt={siteBrand.upiiLogoAlt}
+          width="46"
+          height="46"
+          decoding="async"
+        />
+      </picture>
     </a>
 
     <div class="brand-swap-slot">
@@ -780,25 +789,29 @@ if (topicMatch) {
   .header-logos {
     display: flex;
     align-items: center;
-    gap: 8px;
     text-decoration: none;
     flex-shrink: 0;
+    border-radius: 10px;
     transition: max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, transform 0.3s ease;
   }
 
-  .header-logos img {
-    width: 44px;
-    height: 44px;
-    object-fit: contain;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
-    padding: 2px;
-    box-sizing: border-box;
-    transition: transform 0.2s ease;
+  .header-upii-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  .header-logos img:hover {
+  .header-logos img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.38));
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+  }
+
+  .header-logos:hover img {
     transform: scale(1.08);
+    filter: drop-shadow(0 3px 10px rgba(212, 175, 55, 0.45));
   }
 
   .brand-swap-slot {
@@ -1357,15 +1370,12 @@ if (topicMatch) {
       overflow: hidden;
     }
     .header-logos {
-      gap: 4px;
-      flex-shrink: 0;
-      max-width: 74px;
+      max-width: 42px;
       overflow: hidden;
     }
     .header-logos img {
-      width: 34px;
-      height: 34px;
-      padding: 1px;
+      width: 38px;
+      height: 38px;
     }
     /* Al hacer scroll en móvil, los escudos se repliegan suavemente para dar ancho completo a la píldora de 2 líneas */
     :global(html[data-header-title='visible']) .header-logos {
@@ -1539,12 +1549,11 @@ if (topicMatch) {
       gap: 5px;
     }
     .header-logos {
-      gap: 3px;
-      max-width: 60px;
+      max-width: 36px;
     }
     .header-logos img {
-      width: 28px;
-      height: 28px;
+      width: 34px;
+      height: 34px;
     }
     :global(html[data-header-title='visible']) .header-logos {
       margin-inline-end: -5px;
@@ -1597,12 +1606,11 @@ if (topicMatch) {
       gap: 4px;
     }
     .header-logos {
-      gap: 2px;
-      max-width: 50px;
+      max-width: 32px;
     }
     .header-logos img {
-      width: 24px;
-      height: 24px;
+      width: 30px;
+      height: 30px;
     }
     :global(html[data-header-title='visible']) .header-logos {
       margin-inline-end: -4px;

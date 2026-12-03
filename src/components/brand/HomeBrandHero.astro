@@ -1,0 +1,164 @@
+---
+import UpiiEmblem3D from './UpiiEmblem3D.astro';
+---
+
+<section class="upii-home-hero not-content" aria-label="Presentación de UPII">
+  <div class="upii-home-hero__copy">
+    <span class="upii-home-hero__eyebrow">UPIICSA · Instituto Politécnico Nacional</span>
+    <p class="upii-home-hero__lead">
+      Espacio académico digital dedicado a la unidad de aprendizaje <strong>Herramientas Multimedia</strong>: desde la digitalización de imagen, audio y video hasta recorridos 360°, autoría interactiva y entornos inmersivos (<code>WebGL</code> / <code>WebXR</code>).
+    </p>
+    <div class="upii-home-hero__actions">
+      <a href="./unidad-1/1-1-1-elementos/" class="upii-home-btn upii-home-btn--solid">
+        <span>Comenzar en Unidad I</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+      <a href="./unidad-3/experiencia/" class="upii-home-btn upii-home-btn--ghost">
+        <span>Experiencia Carrusel U-III</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="upii-home-hero__visual">
+    <UpiiEmblem3D size="hero" showHint={true} />
+  </div>
+</section>
+
+<style>
+  .upii-home-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(1.2rem, 3vw, 2.2rem);
+    margin: 0.4rem 0 1.65rem;
+    padding: clamp(1.25rem, 2.6vw, 1.9rem);
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(0, 100, 58, 0.06) 0%, rgba(212, 175, 55, 0.07) 100%);
+    border: 1px solid rgba(0, 100, 58, 0.2);
+  }
+
+  :global(:root[data-theme='dark']) .upii-home-hero {
+    background: linear-gradient(135deg, rgba(0, 100, 58, 0.22) 0%, rgba(6, 23, 14, 0.72) 100%);
+    border-color: rgba(212, 175, 55, 0.28);
+  }
+
+  .upii-home-hero__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    min-width: 0;
+  }
+
+  .upii-home-hero__eyebrow {
+    font-family: var(--sl-font-mono);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #00643A;
+  }
+
+  :global(:root[data-theme='dark']) .upii-home-hero__eyebrow {
+    color: #D4AF37;
+  }
+
+  .upii-home-hero__lead {
+    margin: 0;
+    font-size: clamp(0.95rem, 1.3vw, 1.04rem);
+    line-height: 1.62;
+    color: #1E293B;
+  }
+
+  :global(:root[data-theme='dark']) .upii-home-hero__lead {
+    color: #E2E8F0;
+  }
+
+  .upii-home-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.25rem;
+  }
+
+  .upii-home-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-block-size: 2.6rem;
+    padding: 0.5rem 1.15rem;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .upii-home-btn--solid {
+    background: #00643A;
+    border: 1px solid #00643A;
+    color: #FFFFFF;
+  }
+
+  .upii-home-btn--solid:hover {
+    background: #004D2C;
+    transform: translateY(-1px);
+  }
+
+  :global(:root[data-theme='dark']) .upii-home-btn--solid {
+    background: #D4AF37;
+    border-color: #D4AF37;
+    color: #06170E;
+  }
+
+  :global(:root[data-theme='dark']) .upii-home-btn--solid:hover {
+    background: #E5C453;
+  }
+
+  .upii-home-btn--ghost {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(0, 100, 58, 0.34);
+    color: #004D2C;
+  }
+
+  .upii-home-btn--ghost:hover {
+    border-color: #00643A;
+    background: rgba(0, 100, 58, 0.08);
+  }
+
+  :global(:root[data-theme='dark']) .upii-home-btn--ghost {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(212, 175, 55, 0.38);
+    color: #F4E8C1;
+  }
+
+  :global(:root[data-theme='dark']) .upii-home-btn--ghost:hover {
+    background: rgba(212, 175, 55, 0.14);
+    border-color: #D4AF37;
+  }
+
+  .upii-home-btn:focus-visible {
+    outline: 2.5px solid #D4AF37;
+    outline-offset: 2px;
+  }
+
+  .upii-home-hero__visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  @media (max-width: 760px) {
+    .upii-home-hero {
+      grid-template-columns: minmax(0, 1fr);
+      text-align: left;
+    }
+
+    .upii-home-hero__visual {
+      order: -1;
+    }
+  }
+</style>

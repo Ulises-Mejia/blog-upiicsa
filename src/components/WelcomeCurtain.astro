@@ -1,5 +1,6 @@
 ---
 import { siteBrand } from '../config/site';
+import UpiiEmblem3D from './brand/UpiiEmblem3D.astro';
 
 interface Props {
   isEn?: boolean;
@@ -26,31 +27,9 @@ const copyrightText = isEn
 
   <div class="curtain-container">
     <div class="curtain-card">
-      <!-- Anillos y Logos Centrales (IPN y UPIICSA) -->
-      <div class="curtain-logos-group">
-        <div class="curtain-logo-wrapper" title="Instituto Politécnico Nacional">
-          <div class="curtain-logo-glow" aria-hidden="true"></div>
-          <img
-            src={siteBrand.ipnLogoUrl}
-            alt={siteBrand.ipnLogoAlt}
-            width="88"
-            height="88"
-            class="curtain-logo"
-          />
-        </div>
-
-        <div class="curtain-logos-divider" aria-hidden="true"></div>
-
-        <div class="curtain-logo-wrapper" title="UPIICSA">
-          <div class="curtain-logo-glow" aria-hidden="true"></div>
-          <img
-            src={siteBrand.upiicsaLogoUrl}
-            alt={siteBrand.upiicsaLogoAlt}
-            width="88"
-            height="88"
-            class="curtain-logo"
-          />
-        </div>
+      <!-- Emblema 3D interactivo oficial de UPII -->
+      <div class="curtain-emblem-slot">
+        <UpiiEmblem3D size="welcome" showHint={true} />
       </div>
 
       <!-- Título Principal Simplificado -->
@@ -372,56 +351,11 @@ const copyrightText = isEn
     }
   }
 
-  /* Contenedor de Logos Institucionales */
-  .curtain-logos-group {
+  /* Emblema 3D central de UPII */
+  .curtain-emblem-slot {
     display: flex;
-    align-items: center;
     justify-content: center;
-    gap: 1.25rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .curtain-logos-divider {
-    width: 2px;
-    height: 48px;
-    background: linear-gradient(to bottom, transparent, rgba(212, 175, 55, 0.7), transparent);
-  }
-
-  /* Anillo y Logo */
-  .curtain-logo-wrapper {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 108px;
-    height: 108px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.06);
-    border: 2px solid rgba(212, 175, 55, 0.45);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  .curtain-logo-wrapper:hover {
-    transform: scale(1.06);
-  }
-
-  .curtain-logo-glow {
-    position: absolute;
-    inset: -6px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(212, 175, 55, 0.25) 0%, transparent 70%);
-    filter: blur(8px);
-    z-index: 0;
-  }
-
-  .curtain-logo {
-    position: relative;
-    z-index: 1;
-    width: 86px;
-    height: 86px;
-    object-fit: contain;
-    border-radius: 50%;
+    margin-bottom: 0.9rem;
   }
 
   /* Título */
@@ -495,7 +429,6 @@ const copyrightText = isEn
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .curtain-logo-wrapper,
     .enter-btn {
       transition: background-color 0.2s ease, color 0.2s ease !important;
       transform: none !important;
@@ -503,20 +436,8 @@ const copyrightText = isEn
   }
 
   @media (max-width: 600px) {
-    .curtain-logos-group {
-      gap: 0.85rem;
-      margin-bottom: 1rem;
-    }
-    .curtain-logo-wrapper {
-      width: 88px;
-      height: 88px;
-    }
-    .curtain-logo {
-      width: 70px;
-      height: 70px;
-    }
-    .curtain-logos-divider {
-      height: 38px;
+    .curtain-emblem-slot {
+      margin-bottom: 0.7rem;
     }
     .curtain-card {
       padding: 1.75rem 1.25rem;

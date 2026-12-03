@@ -15,7 +15,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'UPII',
-      favicon: '/upiicsa_logo.svg',
+      favicon: '/favicon-upii.png',
       pagefind: true,
       disable404Route: true,
       head: [
@@ -43,6 +43,13 @@ export default defineConfig({
           attrs: {
             name: 'base-url',
             content: BASE_PATH,
+          },
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'apple-touch-icon',
+            href: `${BASE_PATH}/apple-touch-icon.png`,
           },
         },
       ],

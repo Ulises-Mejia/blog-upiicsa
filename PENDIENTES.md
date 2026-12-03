@@ -2,7 +2,7 @@
 
 > Documento vivo de seguimiento técnico y editorial de **UPII — Herramientas Multimedia (UPIICSA — IPN)**.  
 > **Última actualización:** 2026-12-03  
-> **Rama base:** `main` (commit de referencia: `02541d4`)  
+> **Rama base:** `main` (commit de referencia: `553c3d4`)  
 > **Relacionado:** Ver también `CONTEXTO_RV.md` para detalles históricos y decisiones específicas de la Sala RV.
 
 ---
@@ -18,11 +18,11 @@
 | **5. Mejoras de UX y secciones** | ✨ Iterativo | 1 | 0 | 3 |
 | **6. Modernización Web (`modern-web-guidance`)** | 🌐 Estándares | 0 | 0 | 7 |
 | **7. Enriquecimiento visual en temas** | 🖼️ Visual | 0 | 0 | 3 |
-| **8. Identidad visual `UPII` y mascota** | 🐍 Marca | 4 | 0 | 0 |
+| **8. Identidad visual `UPII` y mascota** | 🐍 Marca | 0 | 0 | 4 |
 | **9. Carrusel acumulativo RA/RV (Unidad III)** | 🎠 Inmersivo | 0 | 0 | 4 |
 | **10. Ampliación de contenido y laboratorios interactivos** | 📚 Editorial | 1 | 0 | 3 |
 | **11. Rediseño editorial dinámico (texto + imagen integrados)** | 🧩 Maquetación | 0 | 1 | 2 |
-| **Total** | — | **7** | **1** | **43** |
+| **Total** | — | **3** | **1** | **47** |
 
 **Leyenda de estados:** `[ ]` Pendiente · `[-]` En progreso · `[!]` Bloqueado / requiere decisión o hardware · `[x]` Completado
 
@@ -231,21 +231,21 @@ Al retomar este proyecto en una nueva sesión o al abrir este archivo, seguir es
 
 ## 🐍 Bloque 8 — Identidad Visual Integral de `UPII` y Mascota (Serpiente Emplumada)
 
-- [ ] **ID-01 — Exploración e iteración de propuestas de logotipo `UPII` + serpiente emplumada**
-  - **Ubicación:** Mesa de exploración visual (borradores/prototipos antes de integrar al repositorio)
-  - **Objetivo:** Iterar múltiples direcciones de diseño de logotipo y mascota inspiradas en la **serpiente emplumada** (mascota de UPIICSA) para **UPII** —por ejemplo, emblema geométrico sobrio, monograma `UPII` con trazo emplumado, isotipo moderno minimalista y versión ilustrada de mascota— evaluando legibilidad en tamaños pequeños, modo claro y modo oscuro hasta consensuar la dirección definitiva.
+- [x] **ID-01 — Exploración e iteración de propuestas de logotipo `UPII` + serpiente emplumada**
+  - **Ubicación:** Evaluación técnica y visual 3D sobre el modelo de serpiente emplumada con monograma `UP` en jade/oro
+  - **Resuelto:** Auditado el modelo 3D oficial (`dragon symbol 3d model.glb`, originalmente `145.9 MB` / `4.89 M` triángulos), validado multi-ángulo en modo claro/oscuro y tamaños reales (`48/44/32/24/16 px`), definiendo arquitectura híbrida (renders de estudio ligeros + modelo 3D optimizado).
 
-- [ ] **ID-02 — Sistema de identidad visual completo alrededor de `UPII` y su mascota**
-  - **Ubicación:** `src/styles/tokens.css`, `src/config/site.ts`, guía de identidad (`IDENTIDAD_UPII.md` o sección en `README.md`)
-  - **Objetivo:** Definir un sistema coherente más allá del logotipo aislado: variantes oficiales (isotipo, imagotipo horizontal, versión compacta/favicon y monocromática), paleta cromática extendida compatible con modo claro/oscuro y contraste WCAG, usos permitidos de la serpiente emplumada (pose principal, variantes contextuales y reglas de sobriedad) y coherencia con los escudos institucionales IPN/UPIICSA.
+- [x] **ID-02 — Sistema de identidad visual completo alrededor de `UPII` y su mascota**
+  - **Ubicación:** `src/config/site.ts`, `astro.config.mjs`
+  - **Resuelto:** Centralizadas las rutas de identidad de marca en `siteBrand` (renders `96/256/512` AVIF/WebP, medallón circular para favicon/touch icon y modelo `.glb`), sustituyendo los dos escudos previos en cabecera, bienvenida y favicon mientras se conservan los escudos oficiales para la página `Identidad Institucional IPN`.
 
-- [ ] **ID-03 — Producción de activos optimizados de marca y mascota (SVG / AVIF / WebP / iconos)**
-  - **Ubicación:** `public/images/brand/`, `public/`, `astro.config.mjs`
-  - **Objetivo:** Generar y optimizar el paquete final de activos de **UPII**: logotipo vectorial SVG limpio (adaptable a claro/oscuro), favicon e iconos de pestaña, imagen social (Open Graph) y recursos ligeros de la mascota para puntos clave de interacción sin penalizar rendimiento.
+- [x] **ID-03 — Producción de activos optimizados de marca y mascota (GLB / AVIF / WebP / iconos)**
+  - **Ubicación:** `public/models/upii-emblem.glb`, `public/images/brand/`, `public/favicon-upii.png`, `public/apple-touch-icon.png`
+  - **Resuelto:** Comprimido el modelo 3D de `145.90 MB` → **`424 KB`** (`-99.7 %`, malla simplificada + texturas PBR optimizadas + Meshopt) y generados renders transparentes de estudio (`upii-emblem-96/256/512.{avif,webp}`, desde `3.9 KB` para cabecera) más favicon circular verde/oro (`9.6 KB`) y `apple-touch-icon.png` (`51 KB`).
 
-- [ ] **ID-04 — Integración de la nueva identidad visual y mascota en todo el sitio**
-  - **Ubicación:** `src/components/WelcomeCurtain.astro`, `src/components/Header.astro`, `src/components/PageFrame.astro`, `src/content/docs/es/index.md`, `src/pages/404.astro`, `src/components/quiz/`
-  - **Objetivo:** Integrar el nuevo logotipo, favicon y apariciones sutiles y coherentes de la serpiente emplumada en la cortina de bienvenida, cabecera, portada `/es/`, página `404` y estados de retroalimentación de los cuestionarios, garantizando armonía en modo claro, modo oscuro, `forced-colors` y `prefers-reduced-motion`.
+- [x] **ID-04 — Integración de la nueva identidad visual y mascota en todo el sitio**
+  - **Ubicación:** `src/components/brand/UpiiEmblem3D.astro`, `src/components/brand/emblem-viewer.ts`, `src/components/brand/HomeBrandHero.astro`, `src/components/Header.astro`, `src/components/WelcomeCurtain.astro`, `src/content/docs/es/index.mdx`, `src/pages/404.astro`
+  - **Resuelto:** Integrado el emblema ligero (`AVIF/WebP`) en `Header.astro` y `404.astro`, el favicon medallón en `astro.config.mjs`, y el visor 3D interactivo diferido (`UpiiEmblem3D.astro` con `Three.js` + `MeshoptDecoder` + `RoomEnvironment`, respaldo inmediato `AVIF/WebP`, respeto a `prefers-reduced-motion` y liberación de WebGL al cerrar) en `WelcomeCurtain.astro` y la portada `index.mdx`.
 
 ---
 
@@ -313,11 +313,7 @@ Al retomar este proyecto en una nueva sesión o al abrir este archivo, seguir es
 
 ## ❓ Decisiones Abiertas por Confirmar
 
-- **Bloque 8 (`ID-01`..`ID-04`):** Antes de generar las primeras iteraciones de logotipo y sistema visual, definir:
-  1. **Estilo gráfico de la serpiente emplumada:** ¿geometría prehispánica minimalista/editorial, emblema universitario moderno o mascota ilustrada con variaciones de expresión?
-  2. **Convivencia con escudos oficiales:** ¿el nuevo logo de **UPII** acompañará a los escudos IPN y UPIICSA o sustituirá alguno en cabecera/favicon?
-  3. **Presencia de la mascota en el sitio:** ¿solo en identidad/portada/bienvenida/404 o también como guía discreta en resultados de cuestionarios y transiciones?
-- **`UX-04` (barras superior e inferior):** Antes de implementar, confirmar el grado de transparencia/difuminado deseado, la dirección cromática de los degradados en modo claro y oscuro, y qué elementos de la nueva identidad visual de **UPII** (Bloque 8) se añadirán en ambas barras.
+- **`UX-04` (barras superior e inferior):** Antes de implementar, confirmar el grado de transparencia/difuminado deseado y la dirección cromática de los degradados en modo claro y oscuro armonizados con el nuevo emblema **UPII**.
 - **`RV-06`:** Prueba física en visor VR real cuando se disponga de hardware.
 
 ---
@@ -394,8 +390,12 @@ Al retomar este proyecto en una nueva sesión o al abrir este archivo, seguir es
   - Integrados 12 nuevas fotografías/capturas técnicas reales (48 archivos AVIF/WebP en `public/images/temas/u2/`), 1 clip de video 3D arquitectónico libre con `loading="lazy"`, 13 tablas comparativas responsivas accesibles (`2.1–2.13`) y maquetación dinámica `55/45` en los 13 temas de Unidad II. Queda pendiente replicar en Unidad III (`CONT-04` + cierre de `LAY-03`).
 
 ### 2026-12-03
-- **Bloque 9 completado (`U3X-01`..`U3X-04` — `main`, Carrusel Acumulativo RA/RV de Unidad III):**
-  - `U3X-01`: creada ruta dedicada `src/pages/es/unidad-3/experiencia.astro` en modo foco (sin barras laterales visibles por defecto), entrada directa desde el desplegable de Unidad III en `Header.astro`, atajo `Carrusel U-III` en `PageSidebar.astro` e `index.md`, y controles visibles `☰ Lista clásica U-III` y `✕ Salir del carrusel`.
-  - `U3X-02`: implementado `Unit3Carousel.astro` y `src/styles/unit3-carousel.css` con scroll-snap nativo accesible (`carousel`, `scroll-snap-state-sync`), subtemas anidados con `tabs` (`focusgroup="tablist nomemory"` + `hidden="until-found"`), y Capa 1 de textura visual editorial persistente adaptable a claro/oscuro y `forced-colors`.
+- **Bloque 9 completado (`U3X-01`..`U3X-04` — commits `2772429` y `553c3d4`, Carrusel Acumulativo RA/RV de Unidad III):**
+  - `U3X-01`: creada ruta dedicada `src/pages/es/unidad-3/experiencia.astro` en modo foco (sin barras laterales visibles por defecto), entrada directa desde el desplegable de Unidad III en `Header.astro`, atajo `Carrusel U-III` en `PageSidebar.astro` e `index.mdx`, y controles visibles `Lista clásica` y `Salir`.
+  - `U3X-02`: implementado `Unit3Carousel.astro` y `src/styles/unit3-carousel.css` con scroll-snap nativo accesible (`carousel`, `scroll-snap-state-sync`), subtemas anidados con `tabs` (`focusgroup="tablist nomemory"` + `hidden="until-found"`), layout de un solo viewport y Capa 1 de textura visual editorial persistente.
   - `U3X-03`: implementado `src/components/carousel/ambient-audio.ts` (Web Audio API procedimental con fades suaves, control de silencio/volumen y `AnalyserNode` acoplado a la Capa 3).
-  - `U3X-04`: implementado `src/components/carousel/xr-stage.ts` (Three.js + WebXR `immersive-ar`/`immersive-vr` cargado en chunk diferido solo al entrar a `3.3`, reactivo al audio y con limpieza total de WebGL/XR al salir). Verificado con `npm run check` (`31` archivos, `0` errores), `npm run clean && npm run build` (`41` páginas, `42` HTML) y auditoría automatizada de `dist/`.
+  - `U3X-04`: implementado `src/components/carousel/xr-stage.ts` (Three.js + WebXR `immersive-ar`/`immersive-vr` cargado en chunk diferido solo al entrar a `3.3`, promovido a columna protagonista y con limpieza total de WebGL/XR al salir).
+- **Bloque 8 completado (`ID-01`..`ID-04` — Identidad visual híbrida 3D de `UPII`):**
+  - Optimizado el emblema 3D de serpiente emplumada (`145.90 MB` → `424 KB` en `public/models/upii-emblem.glb` con Meshopt) y generados renders transparentes de estudio (`public/images/brand/upii-emblem-96/256/512.{avif,webp}`), `public/favicon-upii.png` y `public/apple-touch-icon.png`.
+  - Creado visor 3D diferido `src/components/brand/UpiiEmblem3D.astro` + `emblem-viewer.ts` (`Three.js` + `MeshoptDecoder` + `RoomEnvironment` con respaldo inmediato `AVIF/WebP`, respeto a `prefers-reduced-motion` y limpieza WebGL al cerrar) e integrado en `WelcomeCurtain.astro` y la portada `src/content/docs/es/index.mdx` (`HomeBrandHero.astro`).
+  - Sustituidos los dos escudos previos por el nuevo emblema **UPII** en `Header.astro`, `WelcomeCurtain.astro`, `404.astro`, `astro.config.mjs` y `src/config/site.ts`. Verificado con `npm run check` (`34` archivos, `0` errores), `npm run clean && npm run build` (`41` páginas) e inspección visual de capturas en escritorio y móvil.
