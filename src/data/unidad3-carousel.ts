@@ -196,13 +196,13 @@ export const UNIT3_CAROUSEL_SECTIONS: readonly CarouselSection[] = [
     id: '3-3',
     code: '3.3',
     title: 'Planeación Disruptiva e Integración RA/RV',
-    subtitle: 'Hoja de ruta MEDESME + ISO/IEC/IEEE + AESS, escenario 3D/WebXR interactivo en vivo y evaluación final en Realidad Aumentada.',
-    markerName: 'Ir a sección 3.3: Planeación, escenario 3D/RA-RV y Cuestionario',
+    subtitle: 'Hoja de ruta MEDESME + AESS, visor RV (Emblema UPII) y RA móvil (Escudo 3D UPIICSA), más evaluación en Realidad Aumentada.',
+    markerName: 'Ir a sección 3.3: Planeación, escenario RV/RA y Cuestionario',
     markerShort: '3.3 · RA/RV',
     layerKey: 'xr',
-    layerBadge: 'Capa 3 · + RA/RV',
+    layerBadge: 'Capa 3 · + RV / RA',
     layerSummary:
-      'Culmina la experiencia acumulativa: conserva la textura UPII y el audio de 3.2, sumando el escenario 3D Three.js reactivo compatible con WebXR.',
+      'Culmina la experiencia acumulativa: conserva la textura UPII y el audio de 3.2, sumando el Emblema UPII en RV y el Escudo 3D UPIICSA animado para RA móvil.',
     activeLayersList: ['Textura UPII', 'Audio ambiental', 'Escena 3D / RA-RV'],
     subtopics: [
       {

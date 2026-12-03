@@ -16,6 +16,7 @@ export const siteBrand = {
   upiiLogo512Webp: `${base}/images/brand/upii-emblem-512.webp`,
   upiiMedallionUrl: `${base}/images/brand/upii-medallion-256.png`,
   upiiModelUrl: `${base}/models/upii-emblem.glb`,
+  upiicsaArModelUrl: `${base}/models/upiicsa-ar.glb`,
   upiiLogoAlt: 'Emblema oficial UPII — Serpiente emplumada (UPIICSA — IPN)',
 
   // Escudos institucionales (conservados para la sección de Identidad IPN)

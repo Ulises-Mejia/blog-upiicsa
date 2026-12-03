@@ -11,6 +11,8 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
 <div
   class="u3x-shell not-content"
   data-u3x-root
+  data-vr-model={siteBrand.upiiModelUrl}
+  data-ar-model={siteBrand.upiicsaArModelUrl}
   data-layer-texture="on"
   data-layer-audio="off"
   data-layer-xr="off"
@@ -343,26 +345,56 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
               </div>
             </div>
 
-            {/* Columna protagonista de 3.3: Escenario 3D Three.js + WebXR visible arriba del pliegue */}
+            {/* Columna protagonista de 3.3: Escenario dual RV (Emblema UPII) + RA móvil (Escudo UPIICSA) */}
             {sec.layerKey === 'xr' && (
               <div class="u3-xr-showcase" data-u3-xr-panel>
                 <div
                   class="u3-xr-stage"
                   tabindex="0"
                   role="application"
-                  aria-label="Visor tridimensional interactivo de la Unidad III. Arrastra con el puntero o usa las teclas de flecha para rotar; pulsa R para reiniciar la vista."
+                  aria-label="Visor tridimensional interactivo RV y RA de la Unidad III. Cambia entre RV (Emblema UPII) y RA (Escudo UPIICSA); arrastra o usa flechas para rotar y pulsa R para reiniciar."
+                  data-xr-mode="vr"
+                  data-xr-camera="off"
                   data-u3-xr-stage
                 >
+                  <video
+                    class="u3-xr-camera"
+                    playsinline
+                    autoplay
+                    muted
+                    hidden
+                    aria-hidden="true"
+                    data-u3-xr-video
+                  ></video>
                   <canvas class="u3-xr-canvas" data-u3-xr-canvas></canvas>
 
-                  <div class="u3-xr-top-hud" aria-hidden="true">
-                    <span class="u3-xr-badge">THREE.JS + WEBXR · CAPA 3</span>
-                    <span class="u3-xr-badge u3-xr-badge--soft">Arrastra · Flechas · R</span>
+                  <div class="u3-xr-top-hud">
+                    <div class="u3-xr-mode-switch" role="group" aria-label="Modo de visualización RV o RA">
+                      <button
+                        type="button"
+                        class="u3-xr-mode-btn"
+                        data-u3-mode="vr"
+                        aria-pressed="true"
+                        title="Realidad Virtual: Emblema 3D interactivo UPII"
+                      >
+                        RV · UPII
+                      </button>
+                      <button
+                        type="button"
+                        class="u3-xr-mode-btn"
+                        data-u3-mode="ar"
+                        aria-pressed="false"
+                        title="Realidad Aumentada móvil: Escudo 3D animado UPIICSA"
+                      >
+                        RA · UPIICSA
+                      </button>
+                    </div>
+                    <span class="u3-xr-badge u3-xr-badge--soft" aria-hidden="true">Arrastra · R</span>
                   </div>
 
                   <div class="u3-xr-bottom-hud">
                     <p class="u3-xr-status" data-u3-xr-status>
-                      Escena 3D lista (carga diferida al llegar a 3.3)
+                      Escenario RV/RA listo (carga diferida al llegar a 3.3)
                     </p>
                     <div class="u3-xr-actions">
                       <button
@@ -376,7 +408,7 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
                           <circle cx="8" cy="11.5" r="1.5" />
                           <circle cx="16" cy="11.5" r="1.5" />
                         </svg>
-                        <span data-u3-xr-launch-label>Detectando WebXR…</span>
+                        <span data-u3-xr-launch-label>Detectando XR…</span>
                       </button>
                       <button
                         type="button"
@@ -465,11 +497,15 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
 
     const xrStageEl = root.querySelector<HTMLElement>('[data-u3-xr-stage]');
     const xrCanvasEl = root.querySelector<HTMLCanvasElement>('[data-u3-xr-canvas]');
+    const xrVideoEl = root.querySelector<HTMLVideoElement>('[data-u3-xr-video]');
     const xrStatusEl = root.querySelector<HTMLElement>('[data-u3-xr-status]');
     const xrLaunchBtn = root.querySelector<HTMLButtonElement>('[data-u3-xr-launch]');
     const xrLaunchLabel = root.querySelector<HTMLElement>('[data-u3-xr-launch-label]');
     const xrResetBtn = root.querySelector<HTMLButtonElement>('[data-u3-xr-reset]');
     const xrFsBtn = root.querySelector<HTMLButtonElement>('[data-u3-xr-fullscreen]');
+    const xrModeBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-u3-mode]'));
+    const vrModelUrl = root.dataset.vrModel || '';
+    const arModelUrl = root.dataset.arModel || '';
 
     if (!track || !prevBtn || !nextBtn || !markersNav) return;
 
@@ -520,11 +556,19 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
       }
     }
 
-    // 2. Estado acumulativo de capas (Textura UPII -> + Audio -> + Escena 3D / RA-RV)
+    // 2. Estado acumulativo de capas (Textura UPII -> + Audio -> + Escena dual RV/RA)
     const audioEngine = new AmbientAudioEngine();
     let xrStage: Unit3XRStage | null = null;
     let xrLoading = false;
-    let xrCapability: 'immersive-ar' | 'immersive-vr' | 'none' = 'none';
+    let preferredXrMode: 'vr' | 'ar' = 'vr';
+
+    const syncXrModeButtons = (mode: 'vr' | 'ar') => {
+      preferredXrMode = mode;
+      if (xrStageEl) xrStageEl.dataset.xrMode = mode;
+      xrModeBtns.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.u3Mode === mode));
+      });
+    };
 
     const layers = { texture: true, audio: false, xr: false };
     const manualOff = { texture: false, audio: false, xr: false };
@@ -589,48 +633,43 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
       syncLayerUI();
     };
 
-    const activateXR = async () => {
+    const activateXR = async (requestedMode?: 'vr' | 'ar') => {
       if (!xrStageEl || !xrCanvasEl) return;
+      const targetMode = requestedMode ?? preferredXrMode;
       if (xrStage) {
         layers.xr = true;
         manualOff.xr = false;
         syncLayerUI();
+        if (targetMode !== xrStage.getMode()) {
+          await xrStage.setMode(targetMode);
+        }
         return;
       }
       if (xrLoading) return;
       xrLoading = true;
-      if (xrStatusEl) xrStatusEl.textContent = 'Cargando motor 3D Three.js…';
+      if (xrStatusEl) xrStatusEl.textContent = 'Cargando escenario 3D RV/RA…';
 
       try {
         const { Unit3XRStage } = await import('./xr-stage');
         const stage = new Unit3XRStage(xrStageEl, xrCanvasEl, {
+          vrModelUrl,
+          arModelUrl,
+          videoEl: xrVideoEl,
           getAudioEnergy: () => audioEngine.getEnergy(),
           onStatusChange: (msg) => {
             if (xrStatusEl) xrStatusEl.textContent = msg;
           },
-          onXRCapability: (mode) => {
-            xrCapability = mode;
-            if (!xrLaunchBtn) return;
-            if (mode === 'immersive-ar') {
-              xrLaunchBtn.disabled = false;
-              setXrLaunchLabel('Lanzar en RA');
-            } else if (mode === 'immersive-vr') {
-              xrLaunchBtn.disabled = false;
-              setXrLaunchLabel('Lanzar en RV');
-            } else {
-              xrLaunchBtn.disabled = true;
-              setXrLaunchLabel('Modo 3D activo');
-            }
+          onModeChange: (mode) => {
+            syncXrModeButtons(mode);
           },
-          onXRSessionState: (inSession) => {
+          onCameraState: (active) => {
+            xrStageEl.dataset.xrCamera = active ? 'on' : 'off';
+          },
+          onActionState: (action) => {
             if (!xrLaunchBtn) return;
-            if (inSession) {
-              setXrLaunchLabel('Salir de XR');
-            } else if (xrCapability === 'immersive-ar') {
-              setXrLaunchLabel('Lanzar en RA');
-            } else if (xrCapability === 'immersive-vr') {
-              setXrLaunchLabel('Lanzar en RV');
-            }
+            xrLaunchBtn.disabled = action.disabled;
+            xrLaunchBtn.dataset.active = String(action.active);
+            setXrLaunchLabel(action.label);
           },
         });
         const ok = stage.init();
@@ -638,6 +677,9 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
           xrStage = stage;
           layers.xr = true;
           manualOff.xr = false;
+          if (targetMode !== 'vr') {
+            await stage.setMode(targetMode);
+          }
         } else {
           layers.xr = false;
         }
@@ -655,11 +697,13 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
         xrStage.dispose();
         xrStage = null;
       }
+      if (xrStageEl) xrStageEl.dataset.xrCamera = 'off';
       layers.xr = false;
       if (byUser) manualOff.xr = true;
       if (xrStatusEl) xrStatusEl.textContent = 'Escena 3D pausada (WebGL liberado)';
       if (xrLaunchBtn) {
         xrLaunchBtn.disabled = true;
+        xrLaunchBtn.dataset.active = 'false';
         setXrLaunchLabel('Capa 3 pausada');
       }
       syncLayerUI();
@@ -715,7 +759,7 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
     });
 
     const onXrLaunch = () => {
-      void xrStage?.toggleXRSession();
+      void xrStage?.triggerPrimaryAction();
     };
     const onXrReset = () => {
       xrStage?.resetView();
@@ -728,6 +772,15 @@ const totalSlides = UNIT3_CAROUSEL_SECTIONS.length;
         xrStageEl.requestFullscreen().catch(() => {});
       }
     };
+    xrModeBtns.forEach((btn) => {
+      const onModeClick = () => {
+        const mode = btn.dataset.u3Mode === 'ar' ? 'ar' : 'vr';
+        syncXrModeButtons(mode);
+        void activateXR(mode);
+      };
+      btn.addEventListener('click', onModeClick);
+      cleanups.push(() => btn.removeEventListener('click', onModeClick));
+    });
     xrLaunchBtn?.addEventListener('click', onXrLaunch);
     xrResetBtn?.addEventListener('click', onXrReset);
     xrFsBtn?.addEventListener('click', onXrFs);
