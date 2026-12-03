@@ -109,9 +109,7 @@ header.header {
 }
 
 :root[data-theme='dark'] .header-logos img {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1.5px solid rgba(212, 175, 55, 0.4);
-  box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
+  filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.34));
 }
 
 /* Ocultar botón circular flotante de Starlight (reemplazado por nuestro menú sandwich en el header) */

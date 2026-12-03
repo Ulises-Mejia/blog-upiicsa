@@ -1,9 +1,10 @@
 /**
  * Visor 3D ligero para el emblema oficial de UPII (upii-emblem.glb con Meshopt).
- * - Rig jerárquico: pivot (entrada + sway) > spin (arrastre + inercia) > holder (centrado/escala)
- * - Iluminación de estudio: RoomEnvironment (PMREM) + ACESFilmicToneMapping
- * - Pausa automática fuera de pantalla o pestaña oculta, respeto a prefers-reduced-motion
- *   y liberación completa de memoria WebGL en dispose().
+ * - Espera MeshoptDecoder.ready antes de decodificar la malla.
+ * - Usa preserveDrawingBuffer: true para que el lienzo nunca se borre a transparente
+ *   al pausar el bucle o bajo prefers-reduced-motion.
+ * - Evita IntersectionObserver dentro de <dialog> top-layer y revela el canvas solo
+ *   tras confirmar dimensiones reales y 2 frames renderizados.
  */
 
 import * as THREE from 'three';
@@ -13,6 +14,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 
 export interface EmblemViewerOptions {
   modelUrl: string;
+  inDialog?: boolean;
   onReady?: () => void;
   onError?: () => void;
 }
@@ -42,6 +44,9 @@ export class UpiiEmblemViewer {
   private visible = true;
   private disposed = false;
   private reducedMotion = false;
+  private modelLoaded = false;
+  private readySent = false;
+  private initialFramesDone = false;
 
   private dragging = false;
   private lastX = 0;
@@ -62,7 +67,7 @@ export class UpiiEmblemViewer {
     this.opts = opts;
   }
 
-  public init(): void {
+  public async init(): Promise<void> {
     if (this.disposed) return;
 
     let renderer: THREE.WebGLRenderer;
@@ -71,6 +76,7 @@ export class UpiiEmblemViewer {
         canvas: this.canvas,
         antialias: true,
         alpha: true,
+        preserveDrawingBuffer: true,
         powerPreference: 'low-power',
       });
     } catch {
@@ -135,6 +141,18 @@ export class UpiiEmblemViewer {
     this.canvas.addEventListener('webglcontextlost', onContextLost);
     this.cleanups.push(() => this.canvas.removeEventListener('webglcontextlost', onContextLost));
 
+    // Asegurar que el decodificador WASM Meshopt esté listo antes de cargar el GLB
+    try {
+      if (MeshoptDecoder && 'ready' in MeshoptDecoder && MeshoptDecoder.ready) {
+        await MeshoptDecoder.ready;
+      }
+    } catch {
+      if (!this.disposed) this.opts.onError?.();
+      return;
+    }
+
+    if (this.disposed) return;
+
     const loader = new GLTFLoader();
     loader.setMeshoptDecoder(MeshoptDecoder);
     loader.load(
@@ -152,7 +170,6 @@ export class UpiiEmblemViewer {
         model.position.set(-center.x * scale, -center.y * scale, -center.z * scale);
         model.scale.setScalar(scale);
         holder.add(model);
-        // Pose inicial ligeramente 3/4 (+9°) para acentuar el volumen del emblema
         spin.quaternion.setFromAxisAngle(AXIS_Y, 0.16);
 
         this.resize();
@@ -160,15 +177,21 @@ export class UpiiEmblemViewer {
         this.introProgress = this.reducedMotion ? 1 : 0;
         this.lastFrameTs = performance.now();
         this.lastInputTs = performance.now() - 2000;
+        this.modelLoaded = true;
 
-        // Pre-compilar shaders antes de mostrar el canvas para evitar saltos
         renderer.compile(scene, camera);
         this.renderOnce();
-        this.opts.onReady?.();
 
-        if (!this.reducedMotion) {
-          this.startLoop();
-        }
+        // Revelar el canvas únicamente después de 2 frames pintados con caja visible real
+        window.requestAnimationFrame(() => {
+          if (this.disposed) return;
+          this.resize();
+          window.requestAnimationFrame(() => {
+            if (this.disposed) return;
+            this.initialFramesDone = true;
+            this.tryMarkReady();
+          });
+        });
       },
       undefined,
       () => {
@@ -270,7 +293,8 @@ export class UpiiEmblemViewer {
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(this.stage);
 
-    if ('IntersectionObserver' in window) {
+    // Dentro de un <dialog> top-layer no dependemos de IntersectionObserver (evita falsos negativos)
+    if (!this.opts.inDialog && 'IntersectionObserver' in window) {
       this.io = new IntersectionObserver(
         (entries) => {
           this.visible = entries.some((e) => e.isIntersecting);
@@ -294,14 +318,27 @@ export class UpiiEmblemViewer {
     this.spin.quaternion.premultiply(Q_DELTA_Y).premultiply(Q_DELTA_X).normalize();
   }
 
+  private tryMarkReady(): void {
+    if (this.disposed || this.readySent || !this.modelLoaded) return;
+    if (this.stage.clientWidth <= 0 || this.stage.clientHeight <= 0) return;
+    this.readySent = true;
+    this.renderOnce();
+    this.opts.onReady?.();
+    if (!this.reducedMotion && this.visible && !document.hidden) {
+      this.startLoop();
+    }
+  }
+
   private resize(): void {
     if (!this.renderer || !this.camera) return;
-    const w = this.stage.clientWidth || 240;
-    const h = this.stage.clientHeight || 240;
+    const w = this.stage.clientWidth;
+    const h = this.stage.clientHeight;
+    if (w <= 0 || h <= 0) return;
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h, false);
     this.renderOnce();
+    if (this.initialFramesDone) this.tryMarkReady();
   }
 
   private renderOnce(): void {
@@ -319,7 +356,6 @@ export class UpiiEmblemViewer {
       this.lastFrameTs = now;
 
       if (this.pivot && this.spin) {
-        // Coreografía inicial de entrada (0.9 s expo-out)
         if (this.introProgress < 1) {
           this.introProgress = Math.min(1, this.introProgress + dt / 1.15);
           const eased = 1 - Math.pow(2, -10 * this.introProgress);
@@ -327,7 +363,6 @@ export class UpiiEmblemViewer {
           this.pivot.rotation.y = -0.55 * (1 - eased);
         }
 
-        // Inercia tras soltar arrastre
         if (!this.dragging && (Math.abs(this.velY) > 0.01 || Math.abs(this.velX) > 0.01)) {
           this.applyScreenRotation(this.velY * dt, this.velX * dt);
           const decay = Math.exp(-3.6 * dt);
@@ -335,7 +370,6 @@ export class UpiiEmblemViewer {
           this.velX *= decay;
         }
 
-        // Balanceo ambiental suave tras 1.6 s sin interacción
         if (!this.dragging && now - this.lastInputTs > 1600) {
           this.idleTime += dt;
           const swayYaw = Math.sin(this.idleTime * 0.62) * 0.24;
@@ -345,7 +379,6 @@ export class UpiiEmblemViewer {
           this.pivot.rotation.x += (swayPitch - this.pivot.rotation.x) * Math.min(1, dt * 2.4);
           this.pivot.position.y += (lift - this.pivot.position.y) * Math.min(1, dt * 2.4);
 
-          // Volver suavemente hacia pose vertical limpia manteniendo presencia frontal
           Q_UPRIGHT.setFromAxisAngle(AXIS_Y, 0.16);
           this.spin.quaternion.slerp(Q_UPRIGHT, Math.min(1, dt * 0.55));
         }

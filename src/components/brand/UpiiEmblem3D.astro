@@ -38,6 +38,7 @@ const {
         width="512"
         height="512"
         decoding="async"
+        draggable="false"
         fetchpriority={size === 'welcome' ? 'high' : 'auto'}
       />
     </picture>
@@ -92,12 +93,16 @@ const {
 
       const mount3D = async () => {
         if (!document.contains(root) || mounted.has(root)) return;
+        const parentDialog = root.closest('dialog');
+        if (parentDialog && !parentDialog.open) return;
+
         try {
           const { UpiiEmblemViewer } = await import('./emblem-viewer');
-          if (!document.contains(root)) return;
+          if (!document.contains(root) || mounted.has(root)) return;
 
           const viewer = new UpiiEmblemViewer(stage, canvas, {
             modelUrl,
+            inDialog: Boolean(parentDialog),
             onReady: () => {
               root.classList.add('is-3d-ready');
             },
@@ -108,8 +113,6 @@ const {
             },
           });
 
-          // Si vive dentro de un <dialog> (como WelcomeCurtain), liberar WebGL al cerrarse
-          const parentDialog = root.closest('dialog');
           const onDialogClose = () => disposeEntry(root);
           parentDialog?.addEventListener('close', onDialogClose, { once: true });
 
@@ -125,31 +128,52 @@ const {
             },
           });
 
-          viewer.init();
+          void viewer.init();
         } catch {
           if (hint) hint.hidden = true;
         }
       };
 
-      // Si está dentro de un <dialog> cerrado, esperar hasta que esté abierto o no montar
       const parentDialog = root.closest('dialog');
-      if (parentDialog && !parentDialog.open) {
+      if (parentDialog) {
+        // Dentro de la cortina <dialog>: montar directamente al estar abierto (sin IntersectionObserver)
+        if (parentDialog.open) {
+          void mount3D();
+        } else {
+          const mo = new MutationObserver(() => {
+            if (parentDialog.open) {
+              mo.disconnect();
+              void mount3D();
+            }
+          });
+          mo.observe(parentDialog, { attributes: true, attributeFilter: ['open'] });
+        }
         return;
       }
 
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            if (entries.some((e) => e.isIntersecting)) {
-              io.disconnect();
-              void mount3D();
-            }
-          },
-          { rootMargin: '160px 0px' },
-        );
-        io.observe(root);
+      // En portada (/es/): si la cortina de bienvenida está abierta, esperar a que cierre para evitar 2 contextos WebGL simultáneos
+      const activeCurtain = document.getElementById('welcomeCurtain') as HTMLDialogElement | null;
+      const scheduleHeroMount = () => {
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              if (entries.some((e) => e.isIntersecting)) {
+                io.disconnect();
+                void mount3D();
+              }
+            },
+            { rootMargin: '160px 0px' },
+          );
+          io.observe(root);
+        } else {
+          void mount3D();
+        }
+      };
+
+      if (activeCurtain && activeCurtain.open) {
+        activeCurtain.addEventListener('close', () => scheduleHeroMount(), { once: true });
       } else {
-        void mount3D();
+        scheduleHeroMount();
       }
     });
   }

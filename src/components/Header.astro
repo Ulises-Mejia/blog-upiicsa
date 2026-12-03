@@ -1377,13 +1377,17 @@ if (topicMatch) {
       width: 38px;
       height: 38px;
     }
-    /* Al hacer scroll en móvil, los escudos se repliegan suavemente para dar ancho completo a la píldora de 2 líneas */
+    /* En móvil al hacer scroll, el emblema único UPII se mantiene siempre visible y compacto junto al título */
     :global(html[data-header-title='visible']) .header-logos {
-      max-width: 0;
-      opacity: 0;
-      transform: scale(0.8);
-      pointer-events: none;
-      margin-inline-end: -7px;
+      max-width: 34px;
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+      margin-inline-end: 0;
+    }
+    :global(html[data-header-title='visible']) .header-logos img {
+      width: 32px;
+      height: 32px;
     }
     .brand-swap-slot {
       flex: 1 1 auto;
@@ -1556,7 +1560,12 @@ if (topicMatch) {
       height: 34px;
     }
     :global(html[data-header-title='visible']) .header-logos {
-      margin-inline-end: -5px;
+      max-width: 30px;
+      margin-inline-end: 0;
+    }
+    :global(html[data-header-title='visible']) .header-logos img {
+      width: 28px;
+      height: 28px;
     }
     .brand-title {
       font-size: 0.86rem;
@@ -1613,7 +1622,12 @@ if (topicMatch) {
       height: 30px;
     }
     :global(html[data-header-title='visible']) .header-logos {
-      margin-inline-end: -4px;
+      max-width: 28px;
+      margin-inline-end: 0;
+    }
+    :global(html[data-header-title='visible']) .header-logos img {
+      width: 26px;
+      height: 26px;
     }
     .brand-title {
       font-size: 0.78rem;
