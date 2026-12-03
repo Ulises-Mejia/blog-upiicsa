@@ -204,6 +204,30 @@
   content: 'U-III';
 }
 
+/* Indicador discreto de experiencia carrusel en Unidad III */
+.sidebar-content .top-level > li details:has(a[href*="/unidad-3/"]) summary[data-u3-carousel-trigger="true"] .group-label::after {
+  content: 'Carrusel';
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  background: rgba(212, 175, 55, 0.18);
+  border: 1px solid rgba(212, 175, 55, 0.48);
+  color: #F4E8C1;
+  flex-shrink: 0;
+}
+
+:root[data-theme='light'] .sidebar-content .top-level > li details:has(a[href*="/unidad-3/"]) summary[data-u3-carousel-trigger="true"] .group-label::after {
+  background: rgba(0, 100, 58, 0.12);
+  border-color: rgba(0, 100, 58, 0.34);
+  color: #004D2C;
+}
+
 /* Flechas / Chevrons animados */
 .sidebar-content .top-level details summary .caret {
   color: #D4AF37 !important;

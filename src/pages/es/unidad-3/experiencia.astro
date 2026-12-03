@@ -1,0 +1,18 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Unit3Carousel from '../../../components/carousel/Unit3Carousel.astro';
+---
+
+<StarlightPage
+  hasSidebar={true}
+  frontmatter={{
+    title: 'Unidad III: Experiencia Acumulativa RA/RV',
+    description:
+      'Carrusel interactivo en modo foco de la Unidad III (3.1 Textura visual, 3.2 Audio ambiental Web Audio API y 3.3 Escena 3D/WebXR) con subtemas anidados y acceso al Cuestionario RA/RV.',
+    template: 'splash',
+    prev: false,
+    next: false,
+  }}
+>
+  <Unit3Carousel />
+</StarlightPage>

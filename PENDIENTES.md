@@ -1,8 +1,8 @@
 # 📋 Registro de Pendientes y Seguimiento — `blog-upiicsa`
 
 > Documento vivo de seguimiento técnico y editorial de **UPII — Herramientas Multimedia (UPIICSA — IPN)**.  
-> **Última actualización:** 2026-12-01  
-> **Rama base:** `main` (commit de referencia: `bdb0a68`)  
+> **Última actualización:** 2026-12-03  
+> **Rama base:** `main` (commit de referencia: `02541d4`)  
 > **Relacionado:** Ver también `CONTEXTO_RV.md` para detalles históricos y decisiones específicas de la Sala RV.
 
 ---
@@ -19,10 +19,10 @@
 | **6. Modernización Web (`modern-web-guidance`)** | 🌐 Estándares | 0 | 0 | 7 |
 | **7. Enriquecimiento visual en temas** | 🖼️ Visual | 0 | 0 | 3 |
 | **8. Identidad visual `UPII` y mascota** | 🐍 Marca | 4 | 0 | 0 |
-| **9. Carrusel acumulativo RA/RV (Unidad III)** | 🎠 Inmersivo | 4 | 0 | 0 |
+| **9. Carrusel acumulativo RA/RV (Unidad III)** | 🎠 Inmersivo | 0 | 0 | 4 |
 | **10. Ampliación de contenido y laboratorios interactivos** | 📚 Editorial | 1 | 0 | 3 |
 | **11. Rediseño editorial dinámico (texto + imagen integrados)** | 🧩 Maquetación | 0 | 1 | 2 |
-| **Total** | — | **11** | **1** | **39** |
+| **Total** | — | **7** | **1** | **43** |
 
 **Leyenda de estados:** `[ ]` Pendiente · `[-]` En progreso · `[!]` Bloqueado / requiere decisión o hardware · `[x]` Completado
 
@@ -253,21 +253,21 @@ Al retomar este proyecto en una nueva sesión o al abrir este archivo, seguir es
 
 > **Concepto rector:** Al abrir el desplegable de temas de la **Unidad III** en la barra lateral, se guardan/ocultan las barras laterales y se despliega un carrusel con las secciones **`3.1`**, **`3.2`** y **`3.3`** anidadas. Cada sección suma una capa sensorial/tecnológica **sin retirar la anterior**, construyendo progresivamente una experiencia completa de **RA/RV**.
 
-- [ ] **U3X-01 — Modo foco (ocultar barras laterales) y estructura anidada `3.1`, `3.2` y `3.3` desde el menú de Unidad III**
-  - **Ubicación:** `src/components/Header.astro`, `src/components/PageFrame.astro`, `src/components/PageSidebar.astro`, `src/config/units.ts`, `astro.config.mjs`
-  - **Objetivo:** Habilitar la transición desde el desplegable de la Unidad III hacia el modo foco (ocultando barra lateral izquierda e índice derecho con opción clara de salir/restaurar) y anidar los subtemas de la unidad en los tres bloques del carrusel (`3.1`, `3.2` y `3.3`).
+- [x] **U3X-01 — Modo foco (ocultar barras laterales) y estructura anidada `3.1`, `3.2` y `3.3` desde el menú de Unidad III**
+  - **Ubicación:** `src/pages/es/unidad-3/experiencia.astro`, `src/data/unidad3-carousel.ts`, `src/components/Header.astro`, `src/components/PageSidebar.astro`, `src/config/units.ts`, `src/styles/sidebar.css`, `src/content/docs/es/index.md`
+  - **Resuelto:** Creada ruta dedicada `/es/unidad-3/experiencia/` en modo foco (`template: 'splash'` + `hasSidebar: true` cerrado por defecto, sin panel derecho TOC). Al hacer clic en **Unidad III** en el sidebar desde cualquier página, cierra el menú y entra directo al carrusel con los subtemas agrupados en `3.1` (`3-1-1`, `3-1-2`), `3.2` (`3-2-1`..`3-2-3`) y `3.3` (`3-2-bis` + Cuestionario RA/RV); incluye botones visibles **`☰ Lista clásica U-III`** (despliega el menú real de temas de Unidad III) y **`✕ Salir del carrusel`**, además de atajo `🎠 Carrusel U-III` en `PageSidebar.astro`.
 
-- [ ] **U3X-02 — Carrusel interactivo y Capa 1 (`3.1`: fondo con textura visual persistente)**
-  - **Ubicación:** Nuevo componente modular de carrusel Unidad III y hoja de estilos asociada en `src/styles/`
-  - **Objetivo:** Implementar el carrusel accesible (teclado, táctil, flechas e indicadores de capas activas, conforme a `modern-web-guidance`, modo claro/oscuro y `prefers-reduced-motion`) cuya primera sección (**`3.1`**) active como fondo una **textura visual optimizada** que permanece encendida al avanzar.
+- [x] **U3X-02 — Carrusel interactivo y Capa 1 (`3.1`: fondo con textura visual persistente)**
+  - **Ubicación:** `src/components/carousel/Unit3Carousel.astro`, `src/styles/unit3-carousel.css`
+  - **Resuelto:** Carrusel horizontal accesible con `scroll-snap-type: x mandatory`, `overscroll-behavior-x: contain`, redirección de foco al deshabilitar extremos, sincronización `scrollsnapchange`/`scrollend` con fallback debounced, marcadores con indicador de forma+borde, subtemas anidados con `tabs` (`focusgroup="tablist nomemory"` + `hidden="until-found"` + `beforematch`), y Capa 1 fija de textura editorial táctil (retícula geométrica + grano óptico SVG inline adaptable a claro/oscuro y oculta en `forced-colors`) que permanece encendida al avanzar.
 
-- [ ] **U3X-03 — Capa acumulativa 2 (`3.2`: textura previa + capa de audio ambiental/espacial)**
-  - **Ubicación:** Componente del carrusel Unidad III y recurso optimizado en `public/audios/`
-  - **Objetivo:** Al ingresar a la sección **`3.2`**, conservar la textura de `3.1` y **sumar una capa de audio** (con fade suave vía Web Audio API, control visible de silenciar/volumen y cumplimiento de políticas de autoplay por interacción del usuario), deteniendo y liberando el audio limpiamente al salir.
+- [x] **U3X-03 — Capa acumulativa 2 (`3.2`: textura previa + capa de audio ambiental/espacial)**
+  - **Ubicación:** `src/components/carousel/ambient-audio.ts`, `src/components/carousel/Unit3Carousel.astro`
+  - **Resuelto:** Motor procedimental Web Audio API (`AmbientAudioEngine`) que conserva la textura de `3.1` y suma una atmósfera armónica suave con filtro paso-bajo modulado por LFO, fades sin clics, control de silencio/activación, deslizador de volumen accesible (`slider`), manejo seguro de políticas de autoplay, `AnalyserNode` para acoplar energía sonora a la Capa 3 y cierre limpio (`dispose()`) en `pagehide`.
 
-- [ ] **U3X-04 — Capa acumulativa 3 (`3.3`: textura + audio + añadido interactivo de RA/RV)**
-  - **Ubicación:** Componente del carrusel Unidad III e integración modular 3D/WebXR (`Three.js` / `WebXR`)
-  - **Objetivo:** Al ingresar a la sección **`3.3`**, conservar tanto la textura (`3.1`) como el audio (`3.2`) y **sumar un componente interactivo de Realidad Aumentada / Realidad Virtual (`RA/RV`)** —con carga diferida (*lazy*) para no afectar el rendimiento global, fallback interactivo 3D en dispositivos sin WebXR y liberación completa del contexto WebGL al salir—, culminando en una experiencia inmersiva completa.
+- [x] **U3X-04 — Capa acumulativa 3 (`3.3`: textura + audio + añadido interactivo de RA/RV)**
+  - **Ubicación:** `src/components/carousel/xr-stage.ts`, `src/components/carousel/Unit3Carousel.astro`
+  - **Resuelto:** Escena 3D Three.js cargada dinámicamente solo al llegar a `3.3` (chunk diferido `xr-stage`), conservando Textura + Audio e integrando un artefacto poliédrico institucional con 3 anillos orbitales (reactivos al audio de la Capa 2) y 6 nodos `MEDESME/AESS`, control por puntero/teclado/pantalla completa, soporte WebXR nativo (`immersive-ar` / `immersive-vr`) cuando está disponible, respeto a `prefers-reduced-motion`, acceso al Cuestionario RA/RV y liberación total de WebGL/XR en `dispose()`.
 
 ---
 
@@ -317,10 +317,6 @@ Al retomar este proyecto en una nueva sesión o al abrir este archivo, seguir es
   1. **Estilo gráfico de la serpiente emplumada:** ¿geometría prehispánica minimalista/editorial, emblema universitario moderno o mascota ilustrada con variaciones de expresión?
   2. **Convivencia con escudos oficiales:** ¿el nuevo logo de **UPII** acompañará a los escudos IPN y UPIICSA o sustituirá alguno en cabecera/favicon?
   3. **Presencia de la mascota en el sitio:** ¿solo en identidad/portada/bienvenida/404 o también como guía discreta en resultados de cuestionarios y transiciones?
-- **Bloque 9 (`U3X-01`..`U3X-04`):** Antes de implementar el carrusel acumulativo de Unidad III, confirmar:
-  1. **Mapeo de `3.3`:** Hoy la Unidad III tiene `3.1` (`3-1-1`, `3-1-2`), `3.2` (`3-2-1`, `3-2-2`, `3-2-3`) y `3-2-bis-etapas-planeacion` (+ Cuestionario); definir si `3.3` agrupará *Etapas de Planeación* (y/o el acceso al cuestionario RA/RV).
-  2. **Comportamiento del desplegable en sidebar:** ¿al hacer clic en `Unidad III` en la barra lateral entra directo al carrusel ocultando barras laterales, o muestra también un acceso rápido para lista tradicional?
-  3. **Contenido concreto de cada capa:** tipo de textura para `3.1` (p. ej. retícula/material táctil sutil), atmósfera de audio para `3.2` (sintetizado procedimental en Web Audio API o pista ligera) y tipo de experiencia RA/RV en `3.3` (objeto 3D interactivo + botón activar cámara RA / modo VR).
 - **`UX-04` (barras superior e inferior):** Antes de implementar, confirmar el grado de transparencia/difuminado deseado, la dirección cromática de los degradados en modo claro y oscuro, y qué elementos de la nueva identidad visual de **UPII** (Bloque 8) se añadirán en ambas barras.
 - **`RV-06`:** Prueba física en visor VR real cuando se disponga de hardware.
 
@@ -393,6 +389,13 @@ Al retomar este proyecto en una nueva sesión o al abrir este archivo, seguir es
 - **Refinamiento de `CONT-01` (`3bcde48`) y Bloque 11 (`LAY-01` y `LAY-02` — estructura editorial `55/45` en Unidad I):**
   - `3bcde48`: simplificado `ImageFormatLab.astro` con deslizador directo sobre toda el área de la imagen, zoom rápido `1×–8×` iniciando en `4×` y muestras de mayor contraste visual (`JPEG Q12` y rasters `240×160` vs. `SVG`).
   - `LAY-01` y `LAY-02` (`bdb0a68`): creado sistema editorial dinámico `55 % / 45 %` en `src/styles/content.css` (`@container editorial-flow`, `.editorial-split`, `--reverse`, `--sticky` y `.media-pair` con `subgrid`) y aplicado en los 13 temas de Unidad I.
-- **Bloque 10 (`CONT-03`) + Bloque 11 (`LAY-03` parcial — Unidad II ampliada y maquetada en `55/45`):**
+- **Bloque 10 (`CONT-03`) + Bloque 11 (`LAY-03` parcial — commit `02541d4`, Unidad II ampliada y maquetada en `55/45`):**
   - Implementado `src/components/labs/Panorama360Lab.astro` (visor esférico `360°` en Three.js con carga diferida `IntersectionObserver`, 4 *hotspots*, brújula y control de `FOV`) en `2-2-1-recorridos.mdx`.
   - Integrados 12 nuevas fotografías/capturas técnicas reales (48 archivos AVIF/WebP en `public/images/temas/u2/`), 1 clip de video 3D arquitectónico libre con `loading="lazy"`, 13 tablas comparativas responsivas accesibles (`2.1–2.13`) y maquetación dinámica `55/45` en los 13 temas de Unidad II. Queda pendiente replicar en Unidad III (`CONT-04` + cierre de `LAY-03`).
+
+### 2026-12-03
+- **Bloque 9 completado (`U3X-01`..`U3X-04` — `main`, Carrusel Acumulativo RA/RV de Unidad III):**
+  - `U3X-01`: creada ruta dedicada `src/pages/es/unidad-3/experiencia.astro` en modo foco (sin barras laterales visibles por defecto), entrada directa desde el desplegable de Unidad III en `Header.astro`, atajo `Carrusel U-III` en `PageSidebar.astro` e `index.md`, y controles visibles `☰ Lista clásica U-III` y `✕ Salir del carrusel`.
+  - `U3X-02`: implementado `Unit3Carousel.astro` y `src/styles/unit3-carousel.css` con scroll-snap nativo accesible (`carousel`, `scroll-snap-state-sync`), subtemas anidados con `tabs` (`focusgroup="tablist nomemory"` + `hidden="until-found"`), y Capa 1 de textura visual editorial persistente adaptable a claro/oscuro y `forced-colors`.
+  - `U3X-03`: implementado `src/components/carousel/ambient-audio.ts` (Web Audio API procedimental con fades suaves, control de silencio/volumen y `AnalyserNode` acoplado a la Capa 3).
+  - `U3X-04`: implementado `src/components/carousel/xr-stage.ts` (Three.js + WebXR `immersive-ar`/`immersive-vr` cargado en chunk diferido solo al entrar a `3.3`, reactivo al audio y con limpieza total de WebGL/XR al salir). Verificado con `npm run check` (`31` archivos, `0` errores), `npm run clean && npm run build` (`41` páginas, `42` HTML) y auditoría automatizada de `dist/`.

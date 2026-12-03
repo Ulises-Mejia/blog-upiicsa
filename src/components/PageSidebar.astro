@@ -1,7 +1,7 @@
 ---
 import MobileTableOfContents from '@astrojs/starlight/components/MobileTableOfContents.astro';
 import TableOfContents from '@astrojs/starlight/components/TableOfContents.astro';
-import { getUnitByPath, getUnitQuizHref } from '../config/units';
+import { getUnitByPath, getUnitCarouselHref, getUnitQuizHref } from '../config/units';
 
 const { toc, sidebar, pagination, entry } = Astro.locals.starlightRoute;
 const pathname = Astro.url.pathname;
@@ -23,6 +23,7 @@ const currentUnit = getUnitByPath(pathname);
 const unitLabel = currentUnit?.label ?? '';
 const unitShort = currentUnit?.short ?? '';
 const quizHref = currentUnit ? getUnitQuizHref(currentUnit, base) : '';
+const carouselHref = currentUnit ? getUnitCarouselHref(currentUnit, base) : null;
 
 type SidebarEntry = (typeof sidebar)[number];
 function collectLinks(entries: SidebarEntry[]): Array<Extract<SidebarEntry, { type: 'link' }>> {
@@ -71,6 +72,11 @@ const nextLink = pagination?.next;
             <span class="js-toc-pct-mirror">0 %</span>
           </div>
           <div class="mobile-toc-footer__actions">
+            {carouselHref && (
+              <a href={carouselHref} class="mobile-toc-top-btn">
+                🎠 Carrusel {unitShort}
+              </a>
+            )}
             {quizHref && (
               <a href={quizHref} class="mobile-toc-quiz-btn">
                 🥽 Cuestionario {unitShort}
@@ -117,6 +123,13 @@ const nextLink = pagination?.next;
                   <div class="toc-unit-bar__fill" style={`width: ${unitPct}%`}></div>
                 </div>
               </div>
+            )}
+
+            {carouselHref && (
+              <a href={carouselHref} class="toc-carousel-link" title={`Abrir experiencia carrusel de ${unitLabel}`}>
+                <span aria-hidden="true">🎠</span>
+                <span>Carrusel {unitShort} (RA/RV)</span>
+              </a>
             )}
 
             {quizHref && (
@@ -540,6 +553,41 @@ const nextLink = pagination?.next;
     grid-column: 1 / -1;
   }
 
+  .toc-carousel-link {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.48rem 0.68rem;
+    border-radius: 9px;
+    background: rgba(0, 100, 58, 0.1);
+    border: 1px solid rgba(0, 100, 58, 0.34);
+    color: #004D2C !important;
+    font-size: 0.78rem !important;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none !important;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+
+  :global(:root[data-theme='dark']) .toc-carousel-link {
+    background: rgba(212, 175, 55, 0.12);
+    border-color: rgba(212, 175, 55, 0.42);
+    color: #F4E8C1 !important;
+  }
+
+  .toc-carousel-link:hover {
+    background: rgba(0, 100, 58, 0.18);
+    border-color: #00643A;
+    transform: translateY(-1px);
+  }
+
+  :global(:root[data-theme='dark']) .toc-carousel-link:hover {
+    background: rgba(212, 175, 55, 0.22);
+    border-color: #D4AF37;
+  }
+
+  .toc-carousel-link:focus-visible,
   .toc-quiz-link:focus-visible,
   .toc-quick-btn:focus-visible {
     outline: 2.5px solid #D4AF37;

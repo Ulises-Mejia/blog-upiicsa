@@ -1,0 +1,914 @@
+/* ==========================================================================
+   UNIDAD III — EXPERIENCIA CARRUSEL ACUMULATIVA RA/RV (Bloque 9: U3X-01..04)
+   Modo foco (sin barras laterales visibles) + 3 capas sensoriales acumulativas:
+     - Capa 1 (3.1): Textura editorial táctil persistente en fondo
+     - Capa 2 (3.2): + Atmósfera sonora procedimental (Web Audio API)
+     - Capa 3 (3.3): + Escena 3D Three.js reactiva al audio y soporte WebXR
+   ========================================================================== */
+
+/* Modo foco sobre Starlight splash: aprovecha ancho limpio sin encabezado redundante */
+:root[data-u3-focus='true'] .main-pane {
+  width: 100%;
+  max-width: 100%;
+}
+
+:root[data-u3-focus='true'] .content-panel:first-of-type {
+  display: none;
+}
+
+:root[data-u3-focus='true'] .content-panel {
+  border-top: none !important;
+  padding: 0 !important;
+}
+
+:root[data-u3-focus='true'] .sl-container {
+  max-width: min(1240px, 100%) !important;
+  margin-inline: auto !important;
+  padding-inline: clamp(0.75rem, 2.2vw, 1.75rem) !important;
+}
+
+/* ==========================================================================
+   CONTENEDOR RAÍZ Y TOKENS TEMÁTICOS (CLARO / OSCURO)
+   ========================================================================== */
+.u3x-shell {
+  --u3-bg: #F6F9F7;
+  --u3-surface: rgba(255, 255, 255, 0.9);
+  --u3-surface-solid: #FFFFFF;
+  --u3-surface-soft: rgba(0, 100, 58, 0.055);
+  --u3-border: rgba(0, 100, 58, 0.2);
+  --u3-border-strong: rgba(0, 100, 58, 0.42);
+  --u3-accent: #00643A;
+  --u3-accent-strong: #004728;
+  --u3-gold: #B68B14;
+  --u3-text: #0F172A;
+  --u3-muted: #475569;
+  --u3-track: #CBD5E1;
+  --u3-shadow: 0 12px 32px rgba(0, 45, 26, 0.08);
+  --u3-texture-line: rgba(0, 100, 58, 0.11);
+  --u3-texture-dot: rgba(182, 139, 20, 0.22);
+
+  position: relative;
+  isolation: isolate;
+  padding: clamp(0.85rem, 2vw, 1.35rem) 0 clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--u3-text);
+}
+
+:root[data-theme='dark'] .u3x-shell {
+  --u3-bg: #05130C;
+  --u3-surface: rgba(8, 25, 16, 0.86);
+  --u3-surface-solid: #091D13;
+  --u3-surface-soft: rgba(212, 175, 55, 0.09);
+  --u3-border: rgba(212, 175, 55, 0.24);
+  --u3-border-strong: rgba(212, 175, 55, 0.56);
+  --u3-accent: #D4AF37;
+  --u3-accent-strong: #F4E8C1;
+  --u3-gold: #D4AF37;
+  --u3-text: #F1F5F9;
+  --u3-muted: #B8CBC2;
+  --u3-track: rgba(212, 175, 55, 0.26);
+  --u3-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+  --u3-texture-line: rgba(212, 175, 55, 0.12);
+  --u3-texture-dot: rgba(16, 185, 129, 0.24);
+}
+
+/* ==========================================================================
+   CAPA 1 (3.1): TEXTURA VISUAL PERSISTENTE EN EL FONDO DEL LIENZO
+   ========================================================================== */
+.u3x-texture-layer {
+  position: fixed;
+  inset: var(--sl-nav-height, 64px) 0 40px 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background-color: var(--u3-bg);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(0, 100, 58, 0.12), transparent 44%),
+    radial-gradient(circle at 88% 82%, rgba(212, 175, 55, 0.14), transparent 46%),
+    radial-gradient(var(--u3-texture-dot) 1.25px, transparent 1.25px),
+    linear-gradient(to right, var(--u3-texture-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--u3-texture-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px, 56px 56px, 56px 56px;
+  background-position: 0 0, 0 0, 14px 14px, 0 0, 0 0;
+}
+
+.u3x-texture-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.24;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+.u3x-shell[data-layer-texture='on'] .u3x-texture-layer {
+  opacity: 1;
+}
+
+/* Halo cálido sutil adicional cuando se suma Capa 2 (Audio) o Capa 3 (RA/RV) */
+.u3x-shell[data-layer-audio='on'] .u3x-texture-layer {
+  background-image:
+    radial-gradient(circle at 18% 16%, rgba(0, 135, 80, 0.16), transparent 46%),
+    radial-gradient(circle at 84% 78%, rgba(212, 175, 55, 0.2), transparent 50%),
+    radial-gradient(var(--u3-texture-dot) 1.25px, transparent 1.25px),
+    linear-gradient(to right, var(--u3-texture-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--u3-texture-line) 1px, transparent 1px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .u3x-texture-layer {
+    transition: opacity 0.45s ease;
+  }
+}
+
+/* ==========================================================================
+   BARRA SUPERIOR DE MODO FOCO Y CONTROL ACUMULATIVO DE CAPAS
+   ========================================================================== */
+.u3x-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.8rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: 14px;
+  background: var(--u3-surface);
+  border: 1px solid var(--u3-border);
+  box-shadow: var(--u3-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.u3x-topbar__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.u3x-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--u3-accent);
+}
+
+.u3x-heading {
+  margin: 0 !important;
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem) !important;
+  line-height: 1.2 !important;
+  color: var(--u3-text) !important;
+  border: 0 !important;
+  padding: 0 !important;
+  text-wrap: balance;
+}
+
+.u3x-topbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.u3x-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-inline-size: 2.5rem;
+  min-block-size: 2.4rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 9px;
+  border: 1px solid var(--u3-border-strong);
+  background: var(--u3-surface-solid);
+  color: var(--u3-text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.u3x-action-btn:hover {
+  border-color: var(--u3-accent);
+  background: var(--u3-surface-soft);
+}
+
+.u3x-action-btn--primary {
+  background: #00643A;
+  border-color: #00643A;
+  color: #FFFFFF;
+}
+
+.u3x-action-btn--primary:hover {
+  background: #004D2C;
+  border-color: #004D2C;
+  color: #FFFFFF;
+}
+
+:root[data-theme='dark'] .u3x-action-btn--primary {
+  background: #D4AF37;
+  border-color: #D4AF37;
+  color: #06170E;
+}
+
+:root[data-theme='dark'] .u3x-action-btn--primary:hover {
+  background: #E5C453;
+  border-color: #E5C453;
+  color: #06170E;
+}
+
+/* ==========================================================================
+   CINTA ACUMULATIVA DE CAPAS (3.1 TEXTURA + 3.2 AUDIO + 3.3 RA/RV)
+   ========================================================================== */
+.u3x-layers-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem 1rem;
+  padding: 0.65rem 0.95rem;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  background: var(--u3-surface);
+  border: 1px solid var(--u3-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.u3x-layers-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.u3x-layers-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--u3-muted);
+  margin-inline-end: 0.2rem;
+}
+
+.u3x-layer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-block-size: 2.15rem;
+  padding: 0.3rem 0.72rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--u3-border);
+  background: var(--u3-surface-solid);
+  color: var(--u3-muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.u3x-layer-chip__dot {
+  inline-size: 0.52rem;
+  block-size: 0.52rem;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.u3x-layer-chip[aria-pressed='true'] {
+  background: #00643A;
+  border-color: #00643A;
+  color: #FFFFFF;
+}
+
+:root[data-theme='dark'] .u3x-layer-chip[aria-pressed='true'] {
+  background: #D4AF37;
+  border-color: #D4AF37;
+  color: #06170E;
+}
+
+.u3x-layer-chip[aria-pressed='true'] .u3x-layer-chip__dot {
+  opacity: 1;
+}
+
+.u3x-layer-plus {
+  color: var(--u3-muted);
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+
+.u3x-audio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.u3x-audio-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--u3-muted);
+}
+
+.u3x-volume-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--u3-text);
+}
+
+/* Native <input type="range"> siguiendo Modern Web Guidance (slider) */
+.u3x-volume-range {
+  --slider-track-size: 0.38rem;
+  --slider-thumb-size: 1rem;
+  --slider-track-color: var(--u3-track);
+  --slider-fill-color: var(--u3-accent);
+  --slider-direction: to right;
+  --attr-min: 0;
+  --attr-max: 100;
+  --control-value: 35;
+  --slider-progress: calc(progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%);
+  appearance: none;
+  inline-size: 5.8rem;
+  block-size: 2rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+@supports not (opacity: progress(1, 0, 100)) {
+  .u3x-volume-range {
+    --slider-progress: calc((var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%);
+  }
+}
+
+.u3x-volume-range::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border-radius: 999px;
+  background: linear-gradient(
+    var(--slider-direction),
+    var(--slider-fill-color) var(--slider-progress),
+    var(--slider-track-color) var(--slider-progress)
+  );
+}
+
+.u3x-volume-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  background: var(--slider-fill-color);
+}
+
+.u3x-volume-range::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border-radius: 999px;
+  background: var(--slider-track-color);
+}
+
+.u3x-volume-range::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: 999px;
+  background: var(--slider-fill-color);
+}
+
+.u3x-volume-range::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  background: var(--slider-fill-color);
+}
+
+/* ==========================================================================
+   CARRUSEL HORIZONTAL NATIVO (Modern Web Guidance: carousel)
+   ========================================================================== */
+.u3-carousel {
+  position: relative;
+}
+
+.u3-carousel-stage {
+  position: relative;
+}
+
+.u3-carousel-controls {
+  position: absolute;
+  inset-inline: -0.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.u3-carousel-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--u3-border-strong);
+  background: var(--u3-surface-solid);
+  color: var(--u3-accent-strong);
+  font-size: 1.15rem;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.u3-carousel-btn:hover:not(:disabled) {
+  background: var(--u3-accent);
+  border-color: var(--u3-accent);
+  color: #FFFFFF;
+}
+
+:root[data-theme='dark'] .u3-carousel-btn:hover:not(:disabled) {
+  color: #06170E;
+}
+
+.u3-carousel-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.u3-carousel-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  /* Solo en el eje del carrusel para no bloquear el scroll vertical de la página */
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: manipulation;
+  border-radius: 16px;
+}
+
+.u3-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .u3-carousel-track {
+    scroll-behavior: smooth;
+  }
+}
+
+.u3-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  box-sizing: border-box;
+  padding: clamp(1rem, 2.4vw, 1.65rem) clamp(1rem, 3.2vw, 3.3rem);
+  border-radius: 16px;
+  background: var(--u3-surface);
+  border: 1px solid var(--u3-border);
+  box-shadow: var(--u3-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.u3-slide__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--u3-border);
+}
+
+.u3-slide__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.3rem;
+}
+
+.u3-slide__code {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.55rem;
+  border-radius: 6px;
+  font-family: var(--sl-font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  background: var(--u3-accent);
+  color: #FFFFFF;
+}
+
+:root[data-theme='dark'] .u3-slide__code {
+  color: #06170E;
+}
+
+.u3-slide__layer-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  border: 1px solid var(--u3-border-strong);
+  background: var(--u3-surface-soft);
+  color: var(--u3-accent-strong);
+}
+
+.u3-slide__title {
+  margin: 0 0 0.25rem 0 !important;
+  font-size: clamp(1.18rem, 2.1vw, 1.55rem) !important;
+  line-height: 1.24 !important;
+  color: var(--u3-text) !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+.u3-slide__subtitle {
+  margin: 0 !important;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--u3-muted);
+  max-width: 68ch;
+}
+
+.u3-slide__layer-note {
+  max-width: 34ch;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  background: var(--u3-surface-soft);
+  border: 1px solid var(--u3-border);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--u3-text);
+}
+
+.u3-slide__layer-note strong {
+  color: var(--u3-accent-strong);
+}
+
+/* ==========================================================================
+   PESTAÑAS DE SUBTEMAS ANIDADOS (Modern Web Guidance: tabs)
+   ========================================================================== */
+.u3-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.u3-tablist {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scroll-snap-type: inline proximity;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--u3-border);
+}
+
+.u3-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.u3-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  min-block-size: 2.5rem;
+  padding: 0.5rem 0.9rem;
+  border: 0;
+  background: transparent;
+  color: var(--u3-muted);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+
+.u3-tab:hover {
+  color: var(--u3-text);
+}
+
+/* Indicador basado en borde sobre pseudo-elemento (WCAG 1.4.1 + forced-colors) */
+.u3-tab[aria-selected='true'] {
+  color: var(--u3-accent-strong);
+}
+
+.u3-tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--u3-accent);
+}
+
+/* Todos los paneles comparten la misma celda Grid para evitar huecos con hidden="until-found" */
+.u3-tabpanels {
+  display: grid;
+}
+
+/* Sin padding, borde, margen ni fondo en el elemento [role="tabpanel"] mismo */
+.u3-tabpanel {
+  grid-area: 1 / 1;
+}
+
+.u3-tabpanel-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2.2vw, 1.65rem);
+  align-items: start;
+  padding: 0.95rem 1rem;
+  border-radius: 12px;
+  background: var(--u3-surface-solid);
+  border: 1px solid var(--u3-border);
+}
+
+.u3-tabpanel-inner--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.u3-topic-copy h4 {
+  margin: 0 0 0.45rem 0 !important;
+  font-size: 1.05rem !important;
+  line-height: 1.3 !important;
+  color: var(--u3-accent-strong) !important;
+}
+
+.u3-topic-copy p {
+  margin: 0 0 0.7rem 0 !important;
+  font-size: 0.89rem;
+  line-height: 1.56;
+  color: var(--u3-text);
+}
+
+.u3-topic-points {
+  margin: 0 0 0.95rem 0 !important;
+  padding-inline-start: 1.15rem !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--u3-muted);
+}
+
+.u3-topic-figure {
+  margin: 0 !important;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--u3-border);
+  background: var(--u3-surface-soft);
+}
+
+.u3-topic-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.u3-topic-figure--bright img {
+  background: #FFFFFF;
+}
+
+.u3-topic-figure figcaption {
+  padding: 0.55rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--u3-muted);
+}
+
+.u3-topic-figure__credit {
+  display: block;
+  margin-top: 0.18rem;
+  font-size: 0.7rem;
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   CAPA 3 (3.3): VISOR INTERACTIVO 3D THREE.JS + WEBXR
+   ========================================================================== */
+.u3-xr-panel {
+  margin-top: 1rem;
+  padding: 0.95rem 1rem;
+  border-radius: 14px;
+  background: var(--u3-surface-solid);
+  border: 1.5px solid var(--u3-border-strong);
+}
+
+.u3-xr-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.u3-xr-head h4 {
+  margin: 0 0 0.15rem 0 !important;
+  font-size: 0.98rem !important;
+  color: var(--u3-accent-strong) !important;
+}
+
+.u3-xr-head p {
+  margin: 0 !important;
+  font-size: 0.8rem;
+  color: var(--u3-muted);
+}
+
+.u3-xr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.u3-xr-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(230px, 32vh, 320px);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--u3-border);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(0, 100, 58, 0.22), rgba(5, 19, 12, 0.92) 72%);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+:root[data-theme='light'] .u3-xr-stage {
+  background:
+    radial-gradient(circle at 50% 45%, rgba(0, 100, 58, 0.16), rgba(226, 238, 232, 0.95) 74%);
+}
+
+.u3-xr-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.u3-xr-canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.u3-xr-hud {
+  position: absolute;
+  inset-inline: 0.65rem;
+  bottom: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem;
+  pointer-events: none;
+}
+
+.u3-xr-pill {
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(6, 22, 14, 0.84);
+  color: #F4E8C1;
+  border: 1px solid rgba(212, 175, 55, 0.36);
+}
+
+/* ==========================================================================
+   MARCADORES DE NAVEGACIÓN DEL CARRUSEL (WCAG 1.4.1 + 2.5.8)
+   ========================================================================== */
+.u3-carousel-markers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.u3-marker-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-inline-size: 2.5rem;
+  min-block-size: 2.5rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--u3-border-strong);
+  background: var(--u3-surface);
+  color: var(--u3-text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.u3-marker-btn:hover {
+  border-color: var(--u3-accent);
+}
+
+/* Activo con cambio de forma/borde/relleno, nunca solo color */
+.u3-marker-btn[aria-current='true'] {
+  background: #00643A;
+  border-color: #00643A;
+  color: #FFFFFF;
+  outline: 2px solid rgba(212, 175, 55, 0.75);
+  outline-offset: 2px;
+  padding-inline: 1.15rem;
+}
+
+:root[data-theme='dark'] .u3-marker-btn[aria-current='true'] {
+  background: #D4AF37;
+  border-color: #D4AF37;
+  color: #06170E;
+  outline-color: rgba(244, 232, 193, 0.8);
+}
+
+/* ==========================================================================
+   FOCO VISIBLE, ACCESIBILIDAD, RESPONSIVIDAD Y ALTO CONTRASTE
+   ========================================================================== */
+.u3x-action-btn:focus-visible,
+.u3x-layer-chip:focus-visible,
+.u3x-volume-range:focus-visible,
+.u3-carousel-btn:focus-visible,
+.u3-carousel-track:focus-visible,
+.u3-marker-btn:focus-visible,
+.u3-tab:focus-visible,
+.u3-xr-stage:focus-visible {
+  outline: 2.5px solid var(--u3-accent);
+  outline-offset: 2px;
+}
+
+.u3-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 860px) {
+  .u3-tabpanel-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .u3-carousel-controls {
+    position: static;
+    transform: none;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .u3-slide {
+    padding: 1rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .u3x-texture-layer {
+    display: none;
+  }
+
+  .u3x-topbar,
+  .u3x-layers-bar,
+  .u3-slide,
+  .u3-tabpanel-inner,
+  .u3-xr-panel,
+  .u3-carousel-btn,
+  .u3-marker-btn,
+  .u3x-layer-chip {
+    border: 1px solid CanvasText;
+  }
+
+  .u3-marker-btn[aria-current='true'],
+  .u3x-layer-chip[aria-pressed='true'] {
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+}

@@ -11,6 +11,7 @@ export interface UnitConfig {
   sidebarLabel: string;
   directory: `unidad-${1 | 2 | 3}`;
   lastTopicSlug: string;
+  carouselPath?: string;
 }
 
 export const UNITS: readonly UnitConfig[] = [
@@ -40,6 +41,7 @@ export const UNITS: readonly UnitConfig[] = [
     sidebarLabel: 'Unidad III: Integración y Autoría',
     directory: 'unidad-3',
     lastTopicSlug: 'unidad-3/3-2-bis-etapas-planeacion',
+    carouselPath: 'unidad-3/experiencia',
   },
 ] as const;
 
@@ -53,4 +55,8 @@ export function getUnitByPath(pathname: string): UnitConfig | undefined {
 
 export function getUnitQuizHref(unit: UnitConfig, base: string): string {
   return `${base}/es/${unit.directory}/cuestionario/`;
+}
+
+export function getUnitCarouselHref(unit: UnitConfig, base: string): string | null {
+  return unit.carouselPath ? `${base}/es/${unit.carouselPath}/` : null;
 }
