@@ -1,9 +1,9 @@
 /**
  * Capa 3 (3.3): Escenario dual RV (Emblema 3D UPII) y RA (Escudo 3D UPIICSA) con Three.js + WebXR.
- * - Modo RV: Emblema 3D serpiente emplumada UPII (upii-emblem.glb) en entorno virtual orbital + WebXR immersive-vr.
- * - Modo RA: Escudo 3D UPIICSA (upiicsa-ar.glb) con animación procedural + WebXR immersive-ar
+ * - Modo RV: Emblema 3D serpiente emplumada UPII (upii-emblem.glb) limpio, sin aros ni líneas alrededor,
+ *   con iluminación de estudio PBR, pulso suave al ritmo lo-fi y soporte WebXR immersive-vr.
+ * - Modo RA: Escudo 3D UPIICSA (upiicsa-ar.glb) limpio con animación procedural + WebXR immersive-ar
  *   y respaldo universal de cámara móvil (getUserMedia + lienzo WebGL transparente).
- * - Carga diferida (lazy) solo al entrar en 3.3 o activar la Capa 3; libera GPU, sesiones XR y cámara en dispose().
  */
 
 import * as THREE from 'three';
@@ -47,10 +47,6 @@ export class Unit3XRStage {
   private arGroup: THREE.Group | null = null;
   private vrModelAnchor: THREE.Group | null = null;
   private arModelAnchor: THREE.Group | null = null;
-  private vrRings: THREE.Mesh[] = [];
-  private vrNodesGroup: THREE.Group | null = null;
-  private arHaloRing: THREE.Mesh | null = null;
-  private arReticle: THREE.Group | null = null;
   private ambientLight: THREE.AmbientLight | null = null;
   private keyLight: THREE.DirectionalLight | null = null;
 
@@ -67,18 +63,15 @@ export class Unit3XRStage {
   private activeStream: MediaStream | null = null;
   private cameraActive = false;
 
-  private geometries: THREE.BufferGeometry[] = [];
-  private materials: THREE.Material[] = [];
-
   private ro: ResizeObserver | null = null;
   private themeObserver: MutationObserver | null = null;
   private reducedMotionQuery: MediaQueryList | null = null;
   private reducedMotion = false;
 
   private rotY = 0.22;
-  private rotX = 0.08;
+  private rotX = 0.06;
   private targetRotY = 0.22;
-  private targetRotX = 0.08;
+  private targetRotX = 0.06;
   private userScale = 1;
   private targetScale = 1;
   private dragging = false;
@@ -135,131 +128,33 @@ export class Unit3XRStage {
     const scene = new THREE.Scene();
     scene.environment = envRT.texture;
 
-    const camera = new THREE.PerspectiveCamera(40, 16 / 9, 0.05, 40);
-    camera.position.set(0, 0.08, 4.15);
+    const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.05, 40);
+    camera.position.set(0, -0.06, 4.15);
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
-    const keyLight = new THREE.DirectionalLight(0xfff5dd, 1.85);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.88);
+    const keyLight = new THREE.DirectionalLight(0xfff5dd, 1.9);
     keyLight.position.set(3.2, 4.2, 4.8);
     const rimLight = new THREE.DirectionalLight(0x6ee7b7, 1.0);
     rimLight.position.set(-3.8, 1.8, -2.6);
-    const fillLight = new THREE.DirectionalLight(0xf4e8c1, 0.55);
+    const fillLight = new THREE.DirectionalLight(0xf4e8c1, 0.58);
     fillLight.position.set(-2.2, -2.4, 3.0);
     scene.add(ambientLight, keyLight, rimLight, fillLight);
 
     const rig = new THREE.Group();
     scene.add(rig);
 
-    // ------------------------------------------------------------------
-    // Grupo RV: Emblema 3D UPII + anillos orbitales y 6 nodos MEDESME/AESS
-    // ------------------------------------------------------------------
+    // Grupo RV: únicamente el Emblema 3D UPII limpio (sin aros ni líneas)
     const vrGroup = new THREE.Group();
     rig.add(vrGroup);
-
     const vrModelAnchor = new THREE.Group();
     vrGroup.add(vrModelAnchor);
 
-    const ringConfigs = [
-      { radius: 1.36, tube: 0.017, color: 0x008750, tiltX: 1.24, tiltZ: 0.22 },
-      { radius: 1.62, tube: 0.015, color: 0xd4af37, tiltX: -0.96, tiltZ: 0.48 },
-    ];
-    const vrRings: THREE.Mesh[] = [];
-    for (const cfg of ringConfigs) {
-      const rGeo = new THREE.TorusGeometry(cfg.radius, cfg.tube, 14, 72);
-      const rMat = new THREE.MeshStandardMaterial({
-        color: cfg.color,
-        roughness: 0.28,
-        metalness: 0.62,
-        emissive: cfg.color,
-        emissiveIntensity: 0.22,
-        transparent: true,
-        opacity: 0.86,
-      });
-      const rMesh = new THREE.Mesh(rGeo, rMat);
-      rMesh.rotation.set(cfg.tiltX, 0, cfg.tiltZ);
-      vrGroup.add(rMesh);
-      vrRings.push(rMesh);
-      this.geometries.push(rGeo);
-      this.materials.push(rMat);
-    }
-
-    const vrNodesGroup = new THREE.Group();
-    const nodeGeo = new THREE.OctahedronGeometry(0.068, 0);
-    const nodeMat = new THREE.MeshStandardMaterial({
-      color: 0xf4e8c1,
-      roughness: 0.2,
-      metalness: 0.45,
-      emissive: 0xd4af37,
-      emissiveIntensity: 0.4,
-    });
-    for (let i = 0; i < 6; i++) {
-      const angle = (i / 6) * Math.PI * 2;
-      const node = new THREE.Mesh(nodeGeo, nodeMat);
-      node.position.set(
-        Math.cos(angle) * 1.56,
-        Math.sin(angle * 2) * 0.28,
-        Math.sin(angle) * 1.56,
-      );
-      vrNodesGroup.add(node);
-    }
-    vrGroup.add(vrNodesGroup);
-
-    const pedestalGeo = new THREE.RingGeometry(0.68, 1.04, 48);
-    const pedestalMat = new THREE.MeshBasicMaterial({
-      color: 0xd4af37,
-      transparent: true,
-      opacity: 0.22,
-      side: THREE.DoubleSide,
-    });
-    const pedestal = new THREE.Mesh(pedestalGeo, pedestalMat);
-    pedestal.rotation.x = -Math.PI / 2;
-    pedestal.position.y = -1.12;
-    vrGroup.add(pedestal);
-    this.geometries.push(nodeGeo, pedestalGeo);
-    this.materials.push(nodeMat, pedestalMat);
-
-    // ------------------------------------------------------------------
-    // Grupo RA: Escudo 3D UPIICSA + halo sutil y retícula de anclaje espacial
-    // ------------------------------------------------------------------
+    // Grupo RA: únicamente el Escudo 3D UPIICSA limpio (sin aros ni retículas)
     const arGroup = new THREE.Group();
     arGroup.visible = false;
     rig.add(arGroup);
-
     const arModelAnchor = new THREE.Group();
     arGroup.add(arModelAnchor);
-
-    const arHaloGeo = new THREE.TorusGeometry(1.28, 0.013, 12, 72);
-    const arHaloMat = new THREE.MeshStandardMaterial({
-      color: 0xd4af37,
-      roughness: 0.25,
-      metalness: 0.7,
-      emissive: 0xd4af37,
-      emissiveIntensity: 0.28,
-      transparent: true,
-      opacity: 0.65,
-    });
-    const arHaloRing = new THREE.Mesh(arHaloGeo, arHaloMat);
-    arHaloRing.position.z = -0.22;
-    arGroup.add(arHaloRing);
-
-    const arReticle = new THREE.Group();
-    const retOuterGeo = new THREE.RingGeometry(0.92, 0.96, 48);
-    const retInnerGeo = new THREE.RingGeometry(0.42, 0.45, 36);
-    const retMat = new THREE.MeshBasicMaterial({
-      color: 0x34d399,
-      transparent: true,
-      opacity: 0.34,
-      side: THREE.DoubleSide,
-    });
-    const retOuter = new THREE.Mesh(retOuterGeo, retMat);
-    const retInner = new THREE.Mesh(retInnerGeo, retMat);
-    retOuter.rotation.x = -Math.PI / 2;
-    retInner.rotation.x = -Math.PI / 2;
-    arReticle.position.y = -1.16;
-    arReticle.add(retOuter, retInner);
-    arGroup.add(arReticle);
-    this.geometries.push(arHaloGeo, retOuterGeo, retInnerGeo);
-    this.materials.push(arHaloMat, retMat);
 
     this.renderer = renderer;
     this.pmrem = pmrem;
@@ -271,10 +166,6 @@ export class Unit3XRStage {
     this.arGroup = arGroup;
     this.vrModelAnchor = vrModelAnchor;
     this.arModelAnchor = arModelAnchor;
-    this.vrRings = vrRings;
-    this.vrNodesGroup = vrNodesGroup;
-    this.arHaloRing = arHaloRing;
-    this.arReticle = arReticle;
     this.ambientLight = ambientLight;
     this.keyLight = keyLight;
 
@@ -328,7 +219,6 @@ export class Unit3XRStage {
   public async setMode(mode: ExperienceMode): Promise<void> {
     if (this.disposed || mode === this.activeMode) return;
 
-    // Al cambiar de modo, finalizar sesión XR o cámara activa para transición limpia
     if (this.activeXRSession) {
       await this.activeXRSession.end().catch(() => {});
     }
@@ -392,7 +282,7 @@ export class Unit3XRStage {
       const center = box.getCenter(new THREE.Vector3());
       const size = box.getSize(new THREE.Vector3());
       const maxDim = Math.max(size.x, size.y, size.z) || 1;
-      const targetSize = mode === 'vr' ? 2.05 : 2.15;
+      const targetSize = mode === 'vr' ? 2.2 : 2.22;
       const scale = targetSize / maxDim;
 
       model.position.set(-center.x * scale, -center.y * scale, -center.z * scale);
@@ -432,13 +322,12 @@ export class Unit3XRStage {
 
   private syncTheme(): void {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.86 : 0.96;
-    if (this.keyLight) this.keyLight.intensity = isDark ? 1.9 : 1.75;
+    if (this.ambientLight) this.ambientLight.intensity = isDark ? 0.88 : 0.98;
+    if (this.keyLight) this.keyLight.intensity = isDark ? 1.92 : 1.78;
   }
 
   private bindInteractions(): void {
     const onPointerDown = (e: PointerEvent) => {
-      // No interceptar clics sobre los botones del HUD dentro del contenedor
       if ((e.target as HTMLElement)?.closest('button')) return;
 
       this.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -538,8 +427,7 @@ export class Unit3XRStage {
     const h = this.container.clientHeight || 340;
     const aspect = w / h;
     this.camera.aspect = aspect;
-    // En encuadres cuadrados o móviles, elevar ligeramente el encuadre para despejar el HUD inferior
-    this.camera.position.set(0, aspect < 1.05 ? -0.18 : -0.06, aspect < 1.05 ? 4.65 : 4.25);
+    this.camera.position.set(0, aspect < 1.05 ? -0.18 : -0.06, aspect < 1.05 ? 4.6 : 4.2);
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h, false);
   }
@@ -558,11 +446,9 @@ export class Unit3XRStage {
       this.elapsed += dt;
       if (!this.dragging && now - this.lastInputTs > 1500) {
         if (this.activeMode === 'vr') {
-          // Modo RV: órbita continua suave del Emblema UPII
-          this.targetRotY += dt * (0.34 + audioEnergy * 0.45);
-          this.targetRotX += (0.08 - this.targetRotX) * Math.min(1, dt * 1.4);
+          this.targetRotY += dt * (0.34 + audioEnergy * 0.42);
+          this.targetRotX += (0.06 - this.targetRotX) * Math.min(1, dt * 1.4);
         } else {
-          // Modo RA: balanceo escultural frontal para lucir el relieve del escudo UPIICSA sin perder lectura
           const swayY = Math.sin(this.elapsed * 0.85) * 0.44;
           const swayX = Math.sin(this.elapsed * 0.52) * 0.08;
           this.targetRotY += (swayY - this.targetRotY) * Math.min(1, dt * 1.8);
@@ -576,7 +462,7 @@ export class Unit3XRStage {
     this.rotX += (this.targetRotX - this.rotX) * ease;
     this.userScale += (this.targetScale - this.userScale) * ease;
 
-    const pulse = this.reducedMotion ? 1 : 1 + audioEnergy * 0.09;
+    const pulse = this.reducedMotion ? 1 : 1 + audioEnergy * 0.075;
     const bob = this.reducedMotion ? 0 : Math.sin(this.elapsed * 1.35) * 0.065;
 
     if (this.activeMode === 'vr' && this.vrModelAnchor) {
@@ -584,26 +470,11 @@ export class Unit3XRStage {
       this.vrModelAnchor.rotation.x = this.rotX;
       this.vrModelAnchor.position.y = bob;
       this.vrModelAnchor.scale.setScalar(this.userScale * pulse);
-
-      if (!this.reducedMotion) {
-        if (this.vrRings[0]) this.vrRings[0].rotation.z += dt * (0.28 + audioEnergy * 0.55);
-        if (this.vrRings[1]) this.vrRings[1].rotation.y -= dt * (0.34 + audioEnergy * 0.65);
-        if (this.vrNodesGroup) this.vrNodesGroup.rotation.y -= dt * 0.32;
-      }
     } else if (this.activeMode === 'ar' && this.arModelAnchor) {
       this.arModelAnchor.rotation.y = this.rotY;
       this.arModelAnchor.rotation.x = this.rotX;
-      this.arModelAnchor.position.y = bob * 1.15;
+      this.arModelAnchor.position.y = bob * 1.12;
       this.arModelAnchor.scale.setScalar(this.userScale * pulse);
-
-      if (this.arHaloRing && !this.reducedMotion) {
-        this.arHaloRing.rotation.z -= dt * (0.24 + audioEnergy * 0.5);
-        this.arHaloRing.scale.setScalar(1 + Math.sin(this.elapsed * 1.8) * 0.03 + audioEnergy * 0.08);
-      }
-      if (this.arReticle) {
-        this.arReticle.visible = !this.activeXRSession;
-        if (!this.reducedMotion) this.arReticle.rotation.y += dt * 0.25;
-      }
     }
 
     this.renderer.render(this.scene, this.camera);
@@ -660,7 +531,6 @@ export class Unit3XRStage {
       return;
     }
 
-    // Modo RV
     if (this.supportsVR) {
       this.callbacks.onActionState?.({
         label: 'Lanzar en RV',
@@ -738,7 +608,6 @@ export class Unit3XRStage {
           : 'Sesión WebXR RV activa · Emblema UPII inmersivo.',
       );
     } catch {
-      // Si WebXR AR falla en algún móvil, ofrecer cámara RA directamente
       if (sessionMode === 'immersive-ar' && this.supportsCamera) {
         await this.startCameraOverlay();
       } else {
@@ -805,7 +674,7 @@ export class Unit3XRStage {
 
   public resetView(): void {
     this.targetRotY = this.activeMode === 'vr' ? 0.22 : 0;
-    this.targetRotX = this.activeMode === 'vr' ? 0.08 : 0.04;
+    this.targetRotX = this.activeMode === 'vr' ? 0.06 : 0.04;
     this.targetScale = 1;
     this.lastInputTs = performance.now() - 1200;
   }
@@ -846,12 +715,6 @@ export class Unit3XRStage {
       });
     }
 
-    for (const g of this.geometries) g.dispose();
-    for (const m of this.materials) m.dispose();
-    this.geometries = [];
-    this.materials = [];
-    this.vrRings = [];
-
     this.envRT?.dispose();
     this.pmrem?.dispose();
     if (this.renderer) {
@@ -869,8 +732,5 @@ export class Unit3XRStage {
     this.arGroup = null;
     this.vrModelAnchor = null;
     this.arModelAnchor = null;
-    this.vrNodesGroup = null;
-    this.arHaloRing = null;
-    this.arReticle = null;
   }
 }

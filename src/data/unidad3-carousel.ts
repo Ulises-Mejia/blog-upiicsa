@@ -114,10 +114,10 @@ export const UNIT3_CAROUSEL_SECTIONS: readonly CarouselSection[] = [
     markerName: 'Ir a sección 3.2: Autoría, registro y Capa Audio',
     markerShort: '3.2 · Autoría',
     layerKey: 'audio',
-    layerBadge: 'Capa 2 · + Audio',
+    layerBadge: 'Capa 2 · + Lo-Fi',
     layerSummary:
-      'Conserva la textura emblemática de 3.1 y suma una atmósfera sonora ambiental generada en vivo con Web Audio API.',
-    activeLayersList: ['Textura UPII', 'Audio ambiental'],
+      'Conserva la textura emblemática de 3.1 y suma un beat chill lo-fi generado en vivo con Web Audio API (piano Rhodes, ritmo suave y textura de vinilo).',
+    activeLayersList: ['Textura UPII', 'Audio lo-fi'],
     subtopics: [
       {
         id: 'u3-tab-3-2-1',
